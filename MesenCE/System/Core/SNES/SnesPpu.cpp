@@ -147,7 +147,7 @@ void SnesPpu::GetTilemapData(uint8_t layerIndex, uint8_t columnIndex)
 	LayerConfig& config = _state.Layers[layerIndex];
 
 	uint16_t vScroll = config.VScroll;
-	uint16_t hScroll = hiResMode ? (config.HScroll << 1) : config.HScroll;
+	uint16_t hScroll = config.HScroll;
 	if(_hOffset || _vOffset) {
 		uint16_t enableBit = layerIndex == 0 ? 0x2000 : 0x4000;
 		if(_state.BgMode == 4) {
@@ -165,9 +165,6 @@ void SnesPpu::GetTilemapData(uint8_t layerIndex, uint8_t columnIndex)
 				vScroll = (_vOffset & 0x3FF);
 			}
 		}
-	}
-	if(hiResMode) {
-		hScroll >>= 1;
 	}
 
 	uint16_t realY = IsDoubleHeight() ? (_oddFrame ? ((_scanline << 1) + 1) : (_scanline << 1)) : _scanline;
@@ -1240,8 +1237,8 @@ void SnesPpu::RenderTilemapMode7()
 	int16_t yStep = _state.Mode7.Matrix[2];
 	if(_state.Mode7.HorizontalMirroring) {
 		//Calculate the value at the end of the scanline, and then start going backwards
-		xValue += xStep * _drawEndX;
-		yValue += yStep * _drawEndX;
+		xValue += xStep * 255;
+		yValue += yStep * 255;
 		xStep = -xStep;
 		yStep = -yStep;
 	}

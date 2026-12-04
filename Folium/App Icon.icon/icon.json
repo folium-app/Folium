@@ -6,78 +6,17 @@
     {
       "layers" : [
         {
-          "image-name" : "leaf.circle.fill.png",
-          "name" : "leaf.circle.fill"
+          "image-name" : "leaf.circle.fill.svg",
+          "name" : "leaf.circle.fill",
+          "position" : {
+            "scale" : 0.8,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
         }
       ],
-      "position" : {
-        "scale" : 1.1,
-        "translation-in-points" : [
-          0,
-          0
-        ]
-      },
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
-      },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.3
-      }
-    },
-    {
-      "blend-mode" : "multiply",
-      "blur-material" : 0.5,
-      "layers" : [
-        {
-          "image-name" : "circle.fill.png",
-          "name" : "circle.fill"
-        }
-      ],
-      "position" : {
-        "scale" : 1.1,
-        "translation-in-points" : [
-          0,
-          0
-        ]
-      },
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
-      },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.3
-      }
-    },
-    {
-      "blend-mode" : "multiply",
-      "layers" : [
-        {
-          "image-name" : "app.grid.png",
-          "name" : "app.grid",
-          "position-specializations" : [
-            {
-              "idiom" : "watchOS",
-              "value" : {
-                "scale" : 1.55,
-                "translation-in-points" : [
-                  0,
-                  0
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "position" : {
-        "scale" : 1.8,
-        "translation-in-points" : [
-          0,
-          0
-        ]
-      },
       "shadow" : {
         "kind" : "neutral",
         "opacity" : 0.5

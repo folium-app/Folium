@@ -91,51 +91,56 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         
         _ = Task {
-            try await directoryManager.initializeSystemDirectoriesForInitialLaunch()
-            
-            await cherrySystem.initializePaths()
-            await cherrySystem.initializeSystem()
-            
-            await cytrusSystem.initializeLogging()
-            await setSettingsForCytrus()
-            
-            await durianSystem.initializePaths()
-            await durianSystem.initializeSystem()
-            await setSettingsForDurian()
-            
-            await grapeSystem.initializePaths()
-            await grapeSystem.initializeSystem()
-            await setSettingsForGrape()
-            
-            await kiwiSystem.initializePaths()
-            await kiwiSystem.initializeSystem()
-            await setSettingsForKiwi()
-            
-            await lycheeSystem.initializePaths()
-            await lycheeSystem.initializeSystem()
-            
-            await mandarineSystem.initializePaths()
-            await mandarineSystem.initializeMemoryCards()
-            await mandarineSystem.initializeSystem()
-            
-            await mangoSystem.initializePaths()
-            await mangoSystem.initializeSystem()
-            
-            await plumSystem.initializePaths()
-            await plumSystem.initializeSystem()
-            
-            await tomatoSystem.initializePaths()
-            await tomatoSystem.initializeSystem()
-            await setSettingsForTomato()
-            
-            let session: AVAudioSession = AVAudioSession.sharedInstance()
-            DispatchQueue.global(qos: .background).async {
-                do {
-                    try session.setCategory(.playback, options: [.mixWithOthers])
-                    try session.setActive(true)
-                } catch {
-                    print(error, error.localizedDescription)
+            do {
+                try await directoryManager.initializeSystemDirectoriesForInitialLaunch()
+                
+                await cherrySystem.initializePaths()
+                await cherrySystem.initializeSystem()
+                
+                await cytrusSystem.initializeLogging()
+                await setSettingsForCytrus()
+                
+                await durianSystem.initializePaths()
+                await durianSystem.initializeSystem()
+                await setSettingsForDurian()
+                
+                await grapeSystem.initializePaths()
+                await grapeSystem.initializeSystem()
+                await setSettingsForGrape()
+                
+                await kiwiSystem.initializePaths()
+                await kiwiSystem.initializeSystem()
+                await setSettingsForKiwi()
+                
+                await lycheeSystem.initializePaths()
+                await lycheeSystem.initializeSystem()
+                
+                await mandarineSystem.initializePaths()
+                await mandarineSystem.initializeMemoryCards()
+                await mandarineSystem.initializeSystem()
+                print("initialise system")
+                
+                await mangoSystem.initializePaths()
+                await mangoSystem.initializeSystem()
+                
+                await plumSystem.initializePaths()
+                await plumSystem.initializeSystem()
+                
+                await tomatoSystem.initializePaths()
+                await tomatoSystem.initializeSystem()
+                await setSettingsForTomato()
+                
+                let session: AVAudioSession = AVAudioSession.sharedInstance()
+                DispatchQueue.global(qos: .background).async {
+                    do {
+                        try session.setCategory(.playback, options: [.mixWithOthers])
+                        try session.setActive(true)
+                    } catch {
+                        print(error, error.localizedDescription)
+                    }
                 }
+            } catch {
+                print(error.localizedDescription)
             }
         }
         

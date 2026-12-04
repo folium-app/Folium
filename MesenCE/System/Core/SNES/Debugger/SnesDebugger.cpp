@@ -36,7 +36,7 @@
 #include "Utilities/HexUtilities.h"
 #include "Utilities/FolderUtilities.h"
 #include "Utilities/Patches/IpsPatcher.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 #include "Shared/MemoryOperationType.h"
 
 SnesDebugger::SnesDebugger(Debugger* debugger, CpuType cpuType) : IDebugger(debugger->GetEmulator())

@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "NES/Loaders/iNesLoader.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 #include "Utilities/HexUtilities.h"
 #include "Utilities/StringUtilities.h"
 #include "NES/MapperFactory.h"

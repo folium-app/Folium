@@ -4,7 +4,7 @@
 #include "NES/RomData.h"
 #include "NES/GameDatabase.h"
 #include "Shared/MessageManager.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 #include "Utilities/HexUtilities.h"
 
 void UnifLoader::Read(uint8_t*& data, uint8_t& dest)

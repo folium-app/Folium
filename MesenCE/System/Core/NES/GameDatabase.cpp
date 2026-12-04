@@ -4,7 +4,7 @@
 #include "NES/Loaders/UnifLoader.h"
 #include "NES/Loaders/UnifBoards.h"
 #include "Shared/MessageManager.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 #include "Utilities/FolderUtilities.h"
 #include "Utilities/StringUtilities.h"
 #include "Utilities/HexUtilities.h"

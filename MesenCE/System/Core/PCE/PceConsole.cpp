@@ -18,7 +18,7 @@
 #include "PCE/PceSf2RomMapper.h"
 #include "PCE/HesFileData.h"
 #include "Utilities/Serializer.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 #include "Shared/MemoryType.h"
 #include "Shared/FirmwareHelper.h"
 
