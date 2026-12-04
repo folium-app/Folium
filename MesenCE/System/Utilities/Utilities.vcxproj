@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
@@ -212,7 +212,7 @@
     <ClInclude Include="Base64.h" />
     <ClInclude Include="BitUtilities.h" />
     <ClInclude Include="CompressionHelper.h" />
-    <ClInclude Include="CRC32.h" />
+    <ClInclude Include="MesenCE_CRC32.h" />
     <ClInclude Include="FastString.h" />
     <ClInclude Include="kissfft.h" />
     <ClInclude Include="FolderUtilities.h" />
@@ -263,6 +263,9 @@
     <ClInclude Include="Video\gif.h" />
     <ClInclude Include="Video\GifRecorder.h" />
     <ClInclude Include="Video\IVideoRecorder.h" />
+    <ClInclude Include="Video\librashader.h" />
+    <ClInclude Include="Video\LibrashaderUtilities.h" />
+    <ClInclude Include="Video\librashader_ld.h" />
     <ClInclude Include="Video\RawCodec.h" />
     <ClInclude Include="Video\ZmbvCodec.h" />
     <ClInclude Include="VirtualFile.h" />

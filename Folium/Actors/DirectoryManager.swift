@@ -179,7 +179,9 @@ actor DirectoryManager {
             let systemDirectoryURL = documentDirectoryURL.appending(component: await system.string)
             
             try createDirectoryIfNeeded(from: systemDirectoryURL)
-            try fixSubfolders(for: systemDirectoryURL)
+            if system != .cytrus {
+                try fixSubfolders(for: systemDirectoryURL)
+            }
             
             if let subfoldersForSystem = subfoldersForSystems[system] {
                 try loop(subfolders: subfoldersForSystem, for: systemDirectoryURL) { subfolderName in

@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <unordered_set>
 #include "Utilities/FolderUtilities.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 #include "Utilities/ArchiveReader.h"
 #include "Utilities/VirtualFile.h"
 

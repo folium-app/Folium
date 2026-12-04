@@ -82,7 +82,9 @@ actor GamePopulationManager {
         for url in filteredURLs {
             switch T.self {
             case is CherryGame.Type:
-                if let game = CherryGame(cherrySystem, url, system, cherrySystem.boxartURLString(for: url)) as? T {
+                let game = CherryGame(cherrySystem, url, system, cherrySystem.boxartURLString(for: url))
+                
+                if let game: T = game as? T {
                     games.append(game)
                 }
                 

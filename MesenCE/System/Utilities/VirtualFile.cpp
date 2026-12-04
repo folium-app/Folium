@@ -9,7 +9,7 @@
 #include "Utilities/Patches/BpsPatcher.h"
 #include "Utilities/Patches/IpsPatcher.h"
 #include "Utilities/Patches/UpsPatcher.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 
 // clang-format off
 const std::initializer_list<string> VirtualFile::RomExtensions = {

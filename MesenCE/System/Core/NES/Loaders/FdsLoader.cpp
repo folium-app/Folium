@@ -8,7 +8,7 @@
 #include "Shared/RomInfo.h"
 #include "Shared/EmuSettings.h"
 #include "Utilities/FolderUtilities.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 #include "Utilities/sha1.h"
 #include "Utilities/HexUtilities.h"
 #include "Utilities/StringUtilities.h"

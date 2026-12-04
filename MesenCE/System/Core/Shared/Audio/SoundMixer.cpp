@@ -47,20 +47,22 @@ void SoundMixer::UnregisterAudioProvider(IAudioProvider* provider)
 
 AudioStatistics SoundMixer::GetStatistics()
 {
-	if(_audioDevice) {
-		return _audioDevice->GetStatistics();
+	shared_ptr<IAudioDevice> soundManager = _emu->GetSoundManager();
+	if(soundManager) {
+		return soundManager->GetStatistics();
 	} else {
-		return AudioStatistics();
+		return {};
 	}
 }
 
 void SoundMixer::StopAudio(bool clearBuffer)
 {
-	if(_audioDevice) {
+	shared_ptr<IAudioDevice> soundManager = _emu->GetSoundManager();
+	if(soundManager) {
 		if(clearBuffer) {
-			_audioDevice->Stop();
+			soundManager->Stop();
 		} else {
-			_audioDevice->Pause();
+			soundManager->Pause();
 		}
 	}
 }
@@ -78,13 +80,14 @@ void SoundMixer::PlayAudioBuffer(int16_t* samples, uint32_t sampleCount, uint32_
 
 	uint32_t masterVolume = audioPlayer ? audioPlayer->GetVolume() : cfg.MasterVolume;
 	if(!isRecording) {
+		bool ffReduceVolume = cfg.ReduceSoundInFastForward && settings->CheckFlag(EmulationFlags::TurboOrRewind);
 		if(!audioPlayer && settings->CheckFlag(EmulationFlags::InBackground)) {
 			if(cfg.MuteSoundInBackground) {
 				masterVolume = 0;
-			} else if(cfg.ReduceSoundInBackground) {
+			} else if(cfg.ReduceSoundInBackground || ffReduceVolume) {
 				masterVolume = cfg.VolumeReduction == 100 ? 0 : masterVolume * (100 - cfg.VolumeReduction) / 100;
 			}
-		} else if(cfg.ReduceSoundInFastForward && settings->CheckFlag(EmulationFlags::TurboOrRewind)) {
+		} else if(ffReduceVolume) {
 			masterVolume = cfg.VolumeReduction == 100 ? 0 : masterVolume * (100 - cfg.VolumeReduction) / 100;
 		}
 	}

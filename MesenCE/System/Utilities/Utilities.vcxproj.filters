@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Patches">
@@ -168,7 +168,7 @@
     <ClInclude Include="UPnPPortMapper.h" />
     <ClInclude Include="UTF8Util.h" />
     <ClInclude Include="VirtualFile.h" />
-    <ClInclude Include="CRC32.h" />
+    <ClInclude Include="MesenCE_CRC32.h" />
     <ClInclude Include="sha1.h" />
     <ClInclude Include="magic_enum.hpp" />
     <ClInclude Include="pch.h" />
@@ -214,6 +214,15 @@
     </ClInclude>
     <ClInclude Include="Audio\BiquadCascadeFilter.h">
       <Filter>Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="Video\librashader_ld.h">
+      <Filter>Video</Filter>
+    </ClInclude>
+    <ClInclude Include="Video\librashader.h">
+      <Filter>Video</Filter>
+    </ClInclude>
+    <ClInclude Include="Video\LibrashaderUtilities.h">
+      <Filter>Video</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -25,7 +25,7 @@
 #include "Shared/FirmwareHelper.h"
 #include "Utilities/VirtualFile.h"
 #include "Utilities/Serializer.h"
-#include "Utilities/Mango_CRC32.h"
+#include "Utilities/MesenCE_CRC32.h"
 
 Gameboy::Gameboy(Emulator* emu, bool allowSgb)
 {

@@ -268,309 +268,7 @@
 		E69E5FDB305069BB00672845 /* Exceptions for "MesenCE" folder in "Mango" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				System/Core/Debugger/Base6502Assembler.cpp,
-				System/Core/Debugger/BaseEventManager.cpp,
-				System/Core/Debugger/Breakpoint.cpp,
-				System/Core/Debugger/BreakpointManager.cpp,
-				System/Core/Debugger/CallstackManager.cpp,
-				System/Core/Debugger/CdlManager.cpp,
-				System/Core/Debugger/CodeDataLogger.cpp,
-				System/Core/Debugger/Debugger.cpp,
-				System/Core/Debugger/Disassembler.cpp,
-				System/Core/Debugger/DisassemblyInfo.cpp,
-				System/Core/Debugger/DisassemblySearch.cpp,
-				System/Core/Debugger/ExpressionEvaluator.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Cx4.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Gameboy.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Gba.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Gsu.cpp,
-				System/Core/Debugger/ExpressionEvaluator.NecDsp.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Nes.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Pce.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Sms.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Snes.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Spc.cpp,
-				System/Core/Debugger/ExpressionEvaluator.St018.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Ws.cpp,
-				System/Core/Debugger/LabelManager.cpp,
-				System/Core/Debugger/LuaApi.cpp,
-				System/Core/Debugger/LuaCallHelper.cpp,
-				System/Core/Debugger/MemoryAccessCounter.cpp,
-				System/Core/Debugger/MemoryDumper.cpp,
-				System/Core/Debugger/PpuTools.cpp,
-				System/Core/Debugger/Profiler.cpp,
-				System/Core/Debugger/ScriptHost.cpp,
-				System/Core/Debugger/ScriptingContext.cpp,
-				System/Core/Debugger/ScriptManager.cpp,
-				System/Core/Debugger/StepBackManager.cpp,
-				System/Core/Gameboy/APU/GbApu.cpp,
-				System/Core/Gameboy/APU/GbNoiseChannel.cpp,
-				System/Core/Gameboy/APU/GbSquareChannel.cpp,
-				System/Core/Gameboy/APU/GbWaveChannel.cpp,
-				System/Core/Gameboy/Debugger/DummyGbCpu.cpp,
-				System/Core/Gameboy/Debugger/GameboyDisUtils.cpp,
-				System/Core/Gameboy/Debugger/GbAssembler.cpp,
-				System/Core/Gameboy/Debugger/GbDebugger.cpp,
-				System/Core/Gameboy/Debugger/GbEventManager.cpp,
-				System/Core/Gameboy/Debugger/GbPpuTools.cpp,
-				System/Core/Gameboy/Debugger/GbTraceLogger.cpp,
-				System/Core/Gameboy/Gameboy.cpp,
-				System/Core/Gameboy/GbControlManager.cpp,
-				System/Core/Gameboy/GbCpu.cpp,
-				System/Core/Gameboy/GbDefaultVideoFilter.cpp,
-				System/Core/Gameboy/GbDmaController.cpp,
-				System/Core/Gameboy/GbMemoryManager.cpp,
-				System/Core/Gameboy/GbPpu.cpp,
-				System/Core/Gameboy/GbTimer.cpp,
-				System/Core/GBA/APU/GbaApu.cpp,
-				System/Core/GBA/APU/GbaNoiseChannel.cpp,
-				System/Core/GBA/APU/GbaSquareChannel.cpp,
-				System/Core/GBA/APU/GbaWaveChannel.cpp,
-				System/Core/GBA/Cart/GbaCart.cpp,
-				System/Core/GBA/Cart/GbaGpio.cpp,
-				System/Core/GBA/Cart/GbaRtc.cpp,
-				System/Core/GBA/Debugger/DummyGbaCpu.cpp,
-				System/Core/GBA/Debugger/GbaDebugger.cpp,
-				System/Core/GBA/Debugger/GbaDisUtils.cpp,
-				System/Core/GBA/Debugger/GbaEventManager.cpp,
-				System/Core/GBA/Debugger/GbaPpuTools.cpp,
-				System/Core/GBA/Debugger/GbaTraceLogger.cpp,
-				System/Core/GBA/GbaConsole.cpp,
-				System/Core/GBA/GbaControlManager.cpp,
-				System/Core/GBA/GbaCpu.Arm.cpp,
-				System/Core/GBA/GbaCpu.cpp,
-				System/Core/GBA/GbaCpu.Thumb.cpp,
-				System/Core/GBA/GbaDefaultVideoFilter.cpp,
-				System/Core/GBA/GbaDmaController.cpp,
-				System/Core/GBA/GbaMemoryManager.cpp,
-				System/Core/GBA/GbaPpu.cpp,
-				System/Core/GBA/GbaTimer.cpp,
-				System/Core/NES/APU/DeltaModulationChannel.cpp,
-				System/Core/NES/APU/NesApu.cpp,
-				System/Core/NES/BaseMapper.cpp,
-				System/Core/NES/BaseNesPpu.cpp,
-				System/Core/NES/BisqwitNtscFilter.cpp,
-				System/Core/NES/Debugger/DummyNesCpu.cpp,
-				System/Core/NES/Debugger/NesAssembler.cpp,
-				System/Core/NES/Debugger/NesDebugger.cpp,
-				System/Core/NES/Debugger/NesDisUtils.cpp,
-				System/Core/NES/Debugger/NesEventManager.cpp,
-				System/Core/NES/Debugger/NesPpuTools.cpp,
-				System/Core/NES/Debugger/NesTraceLogger.cpp,
-				System/Core/NES/Epsm.cpp,
-				System/Core/NES/GameDatabase.cpp,
-				System/Core/NES/HdPacks/HdAudioDevice.cpp,
-				System/Core/NES/HdPacks/HdNesPack.cpp,
-				System/Core/NES/HdPacks/HdNesPpu.cpp,
-				System/Core/NES/HdPacks/HdPackBuilder.cpp,
-				System/Core/NES/HdPacks/HdPackLoader.cpp,
-				System/Core/NES/HdPacks/HdVideoFilter.cpp,
-				System/Core/NES/HdPacks/OggMixer.cpp,
-				System/Core/NES/HdPacks/OggReader.cpp,
-				System/Core/NES/Loaders/FdsLoader.cpp,
-				System/Core/NES/Loaders/iNesLoader.cpp,
-				System/Core/NES/Loaders/NsfLoader.cpp,
-				System/Core/NES/Loaders/RomLoader.cpp,
-				System/Core/NES/Loaders/StudyBoxLoader.cpp,
-				System/Core/NES/Loaders/UnifLoader.cpp,
-				System/Core/NES/MapperFactory.cpp,
-				System/Core/NES/Mappers/FDS/Fds.cpp,
-				System/Core/NES/Mappers/FDS/FdsAudio.cpp,
-				System/Core/NES/Mappers/FDS/FdsInputButtons.cpp,
-				System/Core/NES/Mappers/Homebrew/Rainbow.cpp,
-				System/Core/NES/Mappers/NSF/NsfMapper.cpp,
-				System/Core/NES/Mappers/VsSystem/VsControlManager.cpp,
-				System/Core/NES/NesConsole.cpp,
-				System/Core/NES/NesControlManager.cpp,
-				System/Core/NES/NesCpu.cpp,
-				System/Core/NES/NesDefaultVideoFilter.cpp,
-				System/Core/NES/NesHeader.cpp,
-				System/Core/NES/NesMemoryManager.cpp,
-				System/Core/NES/NesNtscFilter.cpp,
-				System/Core/NES/NesPpu.cpp,
-				System/Core/NES/NesSoundMixer.cpp,
-				System/Core/Netplay/GameClient.cpp,
-				System/Core/Netplay/GameClientConnection.cpp,
-				System/Core/Netplay/GameConnection.cpp,
-				System/Core/Netplay/GameServer.cpp,
-				System/Core/Netplay/GameServerConnection.cpp,
-				System/Core/PCE/CdRom/PceAdpcm.cpp,
-				System/Core/PCE/CdRom/PceArcadeCard.cpp,
-				System/Core/PCE/CdRom/PceAudioFader.cpp,
-				System/Core/PCE/CdRom/PceCdAudioPlayer.cpp,
-				System/Core/PCE/CdRom/PceCdRom.cpp,
-				System/Core/PCE/CdRom/PceScsiBus.cpp,
-				System/Core/PCE/Debugger/DummyPceCpu.cpp,
-				System/Core/PCE/Debugger/PceAssembler.cpp,
-				System/Core/PCE/Debugger/PceDebugger.cpp,
-				System/Core/PCE/Debugger/PceDisUtils.cpp,
-				System/Core/PCE/Debugger/PceEventManager.cpp,
-				System/Core/PCE/Debugger/PceTraceLogger.cpp,
-				System/Core/PCE/Debugger/PceVdcTools.cpp,
-				System/Core/PCE/Input/PceTurboTap.cpp,
-				System/Core/PCE/PceConsole.cpp,
-				System/Core/PCE/PceControlManager.cpp,
-				System/Core/PCE/PceCpu.cpp,
-				System/Core/PCE/PceCpu.Instructions.cpp,
-				System/Core/PCE/PceMemoryManager.cpp,
-				System/Core/PCE/PceNtscFilter.cpp,
-				System/Core/PCE/PcePsg.cpp,
-				System/Core/PCE/PcePsgChannel.cpp,
-				System/Core/PCE/PceSf2RomMapper.cpp,
-				System/Core/PCE/PceTimer.cpp,
-				System/Core/PCE/PceVce.cpp,
-				System/Core/PCE/PceVdc.cpp,
-				System/Core/PCE/PceVpc.cpp,
 				System/Core/pch.cpp,
-				System/Core/Shared/Audio/AudioPlayerHud.cpp,
-				System/Core/Shared/Audio/BaseSoundManager.cpp,
-				System/Core/Shared/Audio/PcmReader.cpp,
-				System/Core/Shared/Audio/SoundMixer.cpp,
-				System/Core/Shared/Audio/SoundResampler.cpp,
-				System/Core/Shared/Audio/WaveRecorder.cpp,
-				System/Core/Shared/BaseControlDevice.cpp,
-				System/Core/Shared/BaseControlManager.cpp,
-				System/Core/Shared/BatteryManager.cpp,
-				System/Core/Shared/CdReader.cpp,
-				System/Core/Shared/CheatManager.cpp,
-				System/Core/Shared/DebuggerRequest.cpp,
-				System/Core/Shared/Emulator.cpp,
-				System/Core/Shared/EmulatorLock.cpp,
-				System/Core/Shared/EmuSettings.cpp,
-				System/Core/Shared/HistoryViewer.cpp,
-				System/Core/Shared/InputHud.cpp,
-				System/Core/Shared/KeyManager.cpp,
-				System/Core/Shared/MessageManager.cpp,
-				System/Core/Shared/Movies/BizHawkMovie.cpp,
-				System/Core/Shared/Movies/MesenMovie.cpp,
-				System/Core/Shared/Movies/MovieManager.cpp,
-				System/Core/Shared/Movies/MovieRecorder.cpp,
-				System/Core/Shared/NotificationManager.cpp,
-				System/Core/Shared/RecordedRomTest.cpp,
-				System/Core/Shared/RewindData.cpp,
-				System/Core/Shared/RewindManager.cpp,
-				System/Core/Shared/SaveStateManager.cpp,
-				System/Core/Shared/ShortcutKeyHandler.cpp,
-				System/Core/Shared/Utilities/emu2413.cpp,
-				System/Core/Shared/Utilities/S3511ARtc.cpp,
-				System/Core/Shared/Video/BaseVideoFilter.cpp,
-				System/Core/Shared/Video/DebugHud.cpp,
-				System/Core/Shared/Video/DebugStats.cpp,
-				System/Core/Shared/Video/DrawStringCommand.cpp,
-				System/Core/Shared/Video/RotateFilter.cpp,
-				System/Core/Shared/Video/ScaleFilter.cpp,
-				System/Core/Shared/Video/SoftwareRenderer.cpp,
-				System/Core/Shared/Video/SystemHud.cpp,
-				System/Core/Shared/Video/VideoDecoder.cpp,
-				System/Core/Shared/Video/VideoRenderer.cpp,
-				System/Core/SMS/Carts/SmsCart.cpp,
-				System/Core/SMS/Debugger/DummySmsCpu.cpp,
-				System/Core/SMS/Debugger/SmsAssembler.cpp,
-				System/Core/SMS/Debugger/SmsDebugger.cpp,
-				System/Core/SMS/Debugger/SmsDisUtils.cpp,
-				System/Core/SMS/Debugger/SmsEventManager.cpp,
-				System/Core/SMS/Debugger/SmsTraceLogger.cpp,
-				System/Core/SMS/Debugger/SmsVdpTools.cpp,
-				System/Core/SMS/SmsBiosMapper.cpp,
-				System/Core/SMS/SmsConsole.cpp,
-				System/Core/SMS/SmsControlManager.cpp,
-				System/Core/SMS/SmsCpu.cpp,
-				System/Core/SMS/SmsFmAudio.cpp,
-				System/Core/SMS/SmsMemoryManager.cpp,
-				System/Core/SMS/SmsNtscFilter.cpp,
-				System/Core/SMS/SmsPsg.cpp,
-				System/Core/SMS/SmsVdp.cpp,
-				System/Core/SNES/AluMulDiv.cpp,
-				System/Core/SNES/BaseCartridge.cpp,
-				System/Core/SNES/Coprocessors/BSX/BsxCart.cpp,
-				System/Core/SNES/Coprocessors/BSX/BsxMemoryPack.cpp,
-				System/Core/SNES/Coprocessors/BSX/BsxSatellaview.cpp,
-				System/Core/SNES/Coprocessors/BSX/BsxStream.cpp,
-				System/Core/SNES/Coprocessors/CX4/Cx4.cpp,
-				System/Core/SNES/Coprocessors/CX4/Cx4.Instructions.cpp,
-				System/Core/SNES/Coprocessors/DSP/NecDsp.cpp,
-				System/Core/SNES/Coprocessors/GSU/Gsu.cpp,
-				System/Core/SNES/Coprocessors/GSU/Gsu.Instructions.cpp,
-				System/Core/SNES/Coprocessors/MSU1/Msu1.cpp,
-				System/Core/SNES/Coprocessors/OBC1/Obc1.cpp,
-				System/Core/SNES/Coprocessors/SA1/Sa1.cpp,
-				System/Core/SNES/Coprocessors/SA1/Sa1Cpu.cpp,
-				System/Core/SNES/Coprocessors/SDD1/Sdd1.cpp,
-				System/Core/SNES/Coprocessors/SDD1/Sdd1Decomp.cpp,
-				System/Core/SNES/Coprocessors/SDD1/Sdd1Mmc.cpp,
-				System/Core/SNES/Coprocessors/SGB/SuperGameboy.cpp,
-				System/Core/SNES/Coprocessors/SPC7110/Rtc4513.cpp,
-				System/Core/SNES/Coprocessors/SPC7110/Spc7110.cpp,
-				System/Core/SNES/Coprocessors/SPC7110/Spc7110Decomp.cpp,
-				System/Core/SNES/Coprocessors/ST018/ArmV3Cpu.cpp,
-				System/Core/SNES/Coprocessors/ST018/St018.cpp,
-				System/Core/SNES/Debugger/Cx4Debugger.cpp,
-				System/Core/SNES/Debugger/Cx4DisUtils.cpp,
-				System/Core/SNES/Debugger/DummyArmV3Cpu.cpp,
-				System/Core/SNES/Debugger/DummySnesCpu.cpp,
-				System/Core/SNES/Debugger/DummySpc.cpp,
-				System/Core/SNES/Debugger/GsuDebugger.cpp,
-				System/Core/SNES/Debugger/GsuDisUtils.cpp,
-				System/Core/SNES/Debugger/NecDspDebugger.cpp,
-				System/Core/SNES/Debugger/NecDspDisUtils.cpp,
-				System/Core/SNES/Debugger/SnesAssembler.cpp,
-				System/Core/SNES/Debugger/SnesDebugger.cpp,
-				System/Core/SNES/Debugger/SnesDisUtils.cpp,
-				System/Core/SNES/Debugger/SnesEventManager.cpp,
-				System/Core/SNES/Debugger/SnesPpuTools.cpp,
-				System/Core/SNES/Debugger/SpcDebugger.cpp,
-				System/Core/SNES/Debugger/SpcDisUtils.cpp,
-				System/Core/SNES/Debugger/St018Debugger.cpp,
-				System/Core/SNES/Debugger/St018DisUtils.cpp,
-				System/Core/SNES/Debugger/TraceLogger/Cx4TraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/GsuTraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/NecDspTraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/SnesCpuTraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/SpcTraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/St018TraceLogger.cpp,
-				System/Core/SNES/DSP/Dsp.cpp,
-				System/Core/SNES/DSP/DspVoice.cpp,
-				System/Core/SNES/Input/Multitap.cpp,
-				System/Core/SNES/Input/SnesBlueRetroController.cpp,
-				System/Core/SNES/Input/SnesController.cpp,
-				System/Core/SNES/Input/SnesNttDataKeypad.cpp,
-				System/Core/SNES/Input/SnesRumbleController.cpp,
-				System/Core/SNES/InternalRegisters.cpp,
-				System/Core/SNES/MemoryMappings.cpp,
-				System/Core/SNES/RegisterHandlerB.cpp,
-				System/Core/SNES/SnesConsole.cpp,
-				System/Core/SNES/SnesControlManager.cpp,
-				System/Core/SNES/SnesCpu.cpp,
-				System/Core/SNES/SnesDefaultVideoFilter.cpp,
-				System/Core/SNES/SnesDmaController.cpp,
-				System/Core/SNES/SnesMemoryManager.cpp,
-				System/Core/SNES/SnesNtscFilter.cpp,
-				System/Core/SNES/SnesPpu.cpp,
-				System/Core/SNES/Spc.cpp,
-				System/Core/SNES/Spc.Instructions.cpp,
-				System/Core/WS/APU/WsApu.cpp,
-				System/Core/WS/Carts/WsCart.cpp,
-				System/Core/WS/Carts/WsCartBandai2001.cpp,
-				System/Core/WS/Carts/WsCartBandai2003.cpp,
-				System/Core/WS/Carts/WsCartWonderWitch.cpp,
-				System/Core/WS/Carts/WsRtc.cpp,
-				System/Core/WS/Debugger/DummyWsCpu.cpp,
-				System/Core/WS/Debugger/WsDebugger.cpp,
-				System/Core/WS/Debugger/WsDisUtils.cpp,
-				System/Core/WS/Debugger/WsEventManager.cpp,
-				System/Core/WS/Debugger/WsPpuTools.cpp,
-				System/Core/WS/Debugger/WsTraceLogger.cpp,
-				System/Core/WS/WsConsole.cpp,
-				System/Core/WS/WsControlManager.cpp,
-				System/Core/WS/WsCpu.cpp,
-				System/Core/WS/WsCpuPrefetch.cpp,
-				System/Core/WS/WsDefaultVideoFilter.cpp,
-				System/Core/WS/WsDmaController.cpp,
-				System/Core/WS/WsEeprom.cpp,
-				System/Core/WS/WsMemoryManager.cpp,
-				System/Core/WS/WsPpu.cpp,
-				System/Core/WS/WsSerial.cpp,
-				System/Core/WS/WsTimer.cpp,
 				System/Lua/auxiliar.c,
 				System/Lua/buffer.c,
 				System/Lua/compat.c,
@@ -644,46 +342,13 @@
 				System/SevenZip/Ppmd7Dec.c,
 				System/SevenZip/Precomp.c,
 				System/Utilities/ArchiveReader.cpp,
-				System/Utilities/Audio/BiquadCascadeFilter.cpp,
-				System/Utilities/Audio/BiquadFilter.cpp,
-				System/Utilities/Audio/blip_buf.cpp,
-				System/Utilities/Audio/CrossFeedFilter.cpp,
-				System/Utilities/Audio/Equalizer.cpp,
-				System/Utilities/Audio/HermiteResampler.cpp,
-				System/Utilities/Audio/ReverbFilter.cpp,
-				System/Utilities/Audio/stb_vorbis.cpp,
-				System/Utilities/Audio/StereoCombFilter.cpp,
-				System/Utilities/Audio/StereoDelayFilter.cpp,
-				System/Utilities/Audio/StereoPanningFilter.cpp,
-				System/Utilities/Audio/WavReader.cpp,
-				System/Utilities/Audio/ymfm/ymfm_adpcm.cpp,
-				System/Utilities/Audio/ymfm/ymfm_misc.cpp,
-				System/Utilities/Audio/ymfm/ymfm_opn.cpp,
-				System/Utilities/Audio/ymfm/ymfm_ssg.cpp,
 				System/Utilities/AutoResetEvent.cpp,
 				System/Utilities/FolderUtilities.cpp,
 				System/Utilities/HexUtilities.cpp,
-				System/Utilities/HQX/hq2x.cpp,
-				System/Utilities/HQX/hq3x.cpp,
-				System/Utilities/HQX/hq4x.cpp,
-				System/Utilities/HQX/init.cpp,
-				System/Utilities/KreedSaiEagle/2xSai.cpp,
-				System/Utilities/KreedSaiEagle/Super2xSai.cpp,
-				System/Utilities/KreedSaiEagle/SuperEagle.cpp,
-				System/Utilities/Mango_CRC32.cpp,
 				System/Utilities/miniz.cpp,
-				System/Utilities/NTSC/nes_ntsc.cpp,
-				System/Utilities/NTSC/sms_ntsc.cpp,
-				System/Utilities/NTSC/snes_ntsc.cpp,
-				System/Utilities/Patches/BpsPatcher.cpp,
-				System/Utilities/Patches/IpsPatcher.cpp,
-				System/Utilities/Patches/UpsPatcher.cpp,
 				System/Utilities/pch.cpp,
 				System/Utilities/PlatformUtilities.cpp,
 				System/Utilities/PNGHelper.cpp,
-				System/Utilities/Scale2x/scale2x.cpp,
-				System/Utilities/Scale2x/scale3x.cpp,
-				System/Utilities/Scale2x/scalebit.cpp,
 				System/Utilities/Serializer.cpp,
 				System/Utilities/sha1.cpp,
 				System/Utilities/SimpleLock.cpp,
@@ -693,13 +358,7 @@
 				System/Utilities/Timer.cpp,
 				System/Utilities/UPnPPortMapper.cpp,
 				System/Utilities/UTF8Util.cpp,
-				System/Utilities/Video/AviRecorder.cpp,
-				System/Utilities/Video/AviWriter.cpp,
-				System/Utilities/Video/CamstudioCodec.cpp,
-				System/Utilities/Video/GifRecorder.cpp,
-				System/Utilities/Video/ZmbvCodec.cpp,
 				System/Utilities/VirtualFile.cpp,
-				System/Utilities/xBRZ/xbrz.cpp,
 				System/Utilities/ZipReader.cpp,
 				System/Utilities/ZipWriter.cpp,
 			);
@@ -708,309 +367,7 @@
 		E69E5FDC305069BB00672845 /* Exceptions for "MesenCE" folder in "MesenCE" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				System/Core/Debugger/Base6502Assembler.cpp,
-				System/Core/Debugger/BaseEventManager.cpp,
-				System/Core/Debugger/Breakpoint.cpp,
-				System/Core/Debugger/BreakpointManager.cpp,
-				System/Core/Debugger/CallstackManager.cpp,
-				System/Core/Debugger/CdlManager.cpp,
-				System/Core/Debugger/CodeDataLogger.cpp,
-				System/Core/Debugger/Debugger.cpp,
-				System/Core/Debugger/Disassembler.cpp,
-				System/Core/Debugger/DisassemblyInfo.cpp,
-				System/Core/Debugger/DisassemblySearch.cpp,
-				System/Core/Debugger/ExpressionEvaluator.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Cx4.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Gameboy.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Gba.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Gsu.cpp,
-				System/Core/Debugger/ExpressionEvaluator.NecDsp.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Nes.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Pce.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Sms.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Snes.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Spc.cpp,
-				System/Core/Debugger/ExpressionEvaluator.St018.cpp,
-				System/Core/Debugger/ExpressionEvaluator.Ws.cpp,
-				System/Core/Debugger/LabelManager.cpp,
-				System/Core/Debugger/LuaApi.cpp,
-				System/Core/Debugger/LuaCallHelper.cpp,
-				System/Core/Debugger/MemoryAccessCounter.cpp,
-				System/Core/Debugger/MemoryDumper.cpp,
-				System/Core/Debugger/PpuTools.cpp,
-				System/Core/Debugger/Profiler.cpp,
-				System/Core/Debugger/ScriptHost.cpp,
-				System/Core/Debugger/ScriptingContext.cpp,
-				System/Core/Debugger/ScriptManager.cpp,
-				System/Core/Debugger/StepBackManager.cpp,
-				System/Core/Gameboy/APU/GbApu.cpp,
-				System/Core/Gameboy/APU/GbNoiseChannel.cpp,
-				System/Core/Gameboy/APU/GbSquareChannel.cpp,
-				System/Core/Gameboy/APU/GbWaveChannel.cpp,
-				System/Core/Gameboy/Debugger/DummyGbCpu.cpp,
-				System/Core/Gameboy/Debugger/GameboyDisUtils.cpp,
-				System/Core/Gameboy/Debugger/GbAssembler.cpp,
-				System/Core/Gameboy/Debugger/GbDebugger.cpp,
-				System/Core/Gameboy/Debugger/GbEventManager.cpp,
-				System/Core/Gameboy/Debugger/GbPpuTools.cpp,
-				System/Core/Gameboy/Debugger/GbTraceLogger.cpp,
-				System/Core/Gameboy/Gameboy.cpp,
-				System/Core/Gameboy/GbControlManager.cpp,
-				System/Core/Gameboy/GbCpu.cpp,
-				System/Core/Gameboy/GbDefaultVideoFilter.cpp,
-				System/Core/Gameboy/GbDmaController.cpp,
-				System/Core/Gameboy/GbMemoryManager.cpp,
-				System/Core/Gameboy/GbPpu.cpp,
-				System/Core/Gameboy/GbTimer.cpp,
-				System/Core/GBA/APU/GbaApu.cpp,
-				System/Core/GBA/APU/GbaNoiseChannel.cpp,
-				System/Core/GBA/APU/GbaSquareChannel.cpp,
-				System/Core/GBA/APU/GbaWaveChannel.cpp,
-				System/Core/GBA/Cart/GbaCart.cpp,
-				System/Core/GBA/Cart/GbaGpio.cpp,
-				System/Core/GBA/Cart/GbaRtc.cpp,
-				System/Core/GBA/Debugger/DummyGbaCpu.cpp,
-				System/Core/GBA/Debugger/GbaDebugger.cpp,
-				System/Core/GBA/Debugger/GbaDisUtils.cpp,
-				System/Core/GBA/Debugger/GbaEventManager.cpp,
-				System/Core/GBA/Debugger/GbaPpuTools.cpp,
-				System/Core/GBA/Debugger/GbaTraceLogger.cpp,
-				System/Core/GBA/GbaConsole.cpp,
-				System/Core/GBA/GbaControlManager.cpp,
-				System/Core/GBA/GbaCpu.Arm.cpp,
-				System/Core/GBA/GbaCpu.cpp,
-				System/Core/GBA/GbaCpu.Thumb.cpp,
-				System/Core/GBA/GbaDefaultVideoFilter.cpp,
-				System/Core/GBA/GbaDmaController.cpp,
-				System/Core/GBA/GbaMemoryManager.cpp,
-				System/Core/GBA/GbaPpu.cpp,
-				System/Core/GBA/GbaTimer.cpp,
-				System/Core/NES/APU/DeltaModulationChannel.cpp,
-				System/Core/NES/APU/NesApu.cpp,
-				System/Core/NES/BaseMapper.cpp,
-				System/Core/NES/BaseNesPpu.cpp,
-				System/Core/NES/BisqwitNtscFilter.cpp,
-				System/Core/NES/Debugger/DummyNesCpu.cpp,
-				System/Core/NES/Debugger/NesAssembler.cpp,
-				System/Core/NES/Debugger/NesDebugger.cpp,
-				System/Core/NES/Debugger/NesDisUtils.cpp,
-				System/Core/NES/Debugger/NesEventManager.cpp,
-				System/Core/NES/Debugger/NesPpuTools.cpp,
-				System/Core/NES/Debugger/NesTraceLogger.cpp,
-				System/Core/NES/Epsm.cpp,
-				System/Core/NES/GameDatabase.cpp,
-				System/Core/NES/HdPacks/HdAudioDevice.cpp,
-				System/Core/NES/HdPacks/HdNesPack.cpp,
-				System/Core/NES/HdPacks/HdNesPpu.cpp,
-				System/Core/NES/HdPacks/HdPackBuilder.cpp,
-				System/Core/NES/HdPacks/HdPackLoader.cpp,
-				System/Core/NES/HdPacks/HdVideoFilter.cpp,
-				System/Core/NES/HdPacks/OggMixer.cpp,
-				System/Core/NES/HdPacks/OggReader.cpp,
-				System/Core/NES/Loaders/FdsLoader.cpp,
-				System/Core/NES/Loaders/iNesLoader.cpp,
-				System/Core/NES/Loaders/NsfLoader.cpp,
-				System/Core/NES/Loaders/RomLoader.cpp,
-				System/Core/NES/Loaders/StudyBoxLoader.cpp,
-				System/Core/NES/Loaders/UnifLoader.cpp,
-				System/Core/NES/MapperFactory.cpp,
-				System/Core/NES/Mappers/FDS/Fds.cpp,
-				System/Core/NES/Mappers/FDS/FdsAudio.cpp,
-				System/Core/NES/Mappers/FDS/FdsInputButtons.cpp,
-				System/Core/NES/Mappers/Homebrew/Rainbow.cpp,
-				System/Core/NES/Mappers/NSF/NsfMapper.cpp,
-				System/Core/NES/Mappers/VsSystem/VsControlManager.cpp,
-				System/Core/NES/NesConsole.cpp,
-				System/Core/NES/NesControlManager.cpp,
-				System/Core/NES/NesCpu.cpp,
-				System/Core/NES/NesDefaultVideoFilter.cpp,
-				System/Core/NES/NesHeader.cpp,
-				System/Core/NES/NesMemoryManager.cpp,
-				System/Core/NES/NesNtscFilter.cpp,
-				System/Core/NES/NesPpu.cpp,
-				System/Core/NES/NesSoundMixer.cpp,
-				System/Core/Netplay/GameClient.cpp,
-				System/Core/Netplay/GameClientConnection.cpp,
-				System/Core/Netplay/GameConnection.cpp,
-				System/Core/Netplay/GameServer.cpp,
-				System/Core/Netplay/GameServerConnection.cpp,
-				System/Core/PCE/CdRom/PceAdpcm.cpp,
-				System/Core/PCE/CdRom/PceArcadeCard.cpp,
-				System/Core/PCE/CdRom/PceAudioFader.cpp,
-				System/Core/PCE/CdRom/PceCdAudioPlayer.cpp,
-				System/Core/PCE/CdRom/PceCdRom.cpp,
-				System/Core/PCE/CdRom/PceScsiBus.cpp,
-				System/Core/PCE/Debugger/DummyPceCpu.cpp,
-				System/Core/PCE/Debugger/PceAssembler.cpp,
-				System/Core/PCE/Debugger/PceDebugger.cpp,
-				System/Core/PCE/Debugger/PceDisUtils.cpp,
-				System/Core/PCE/Debugger/PceEventManager.cpp,
-				System/Core/PCE/Debugger/PceTraceLogger.cpp,
-				System/Core/PCE/Debugger/PceVdcTools.cpp,
-				System/Core/PCE/Input/PceTurboTap.cpp,
-				System/Core/PCE/PceConsole.cpp,
-				System/Core/PCE/PceControlManager.cpp,
-				System/Core/PCE/PceCpu.cpp,
-				System/Core/PCE/PceCpu.Instructions.cpp,
-				System/Core/PCE/PceMemoryManager.cpp,
-				System/Core/PCE/PceNtscFilter.cpp,
-				System/Core/PCE/PcePsg.cpp,
-				System/Core/PCE/PcePsgChannel.cpp,
-				System/Core/PCE/PceSf2RomMapper.cpp,
-				System/Core/PCE/PceTimer.cpp,
-				System/Core/PCE/PceVce.cpp,
-				System/Core/PCE/PceVdc.cpp,
-				System/Core/PCE/PceVpc.cpp,
 				System/Core/pch.cpp,
-				System/Core/Shared/Audio/AudioPlayerHud.cpp,
-				System/Core/Shared/Audio/BaseSoundManager.cpp,
-				System/Core/Shared/Audio/PcmReader.cpp,
-				System/Core/Shared/Audio/SoundMixer.cpp,
-				System/Core/Shared/Audio/SoundResampler.cpp,
-				System/Core/Shared/Audio/WaveRecorder.cpp,
-				System/Core/Shared/BaseControlDevice.cpp,
-				System/Core/Shared/BaseControlManager.cpp,
-				System/Core/Shared/BatteryManager.cpp,
-				System/Core/Shared/CdReader.cpp,
-				System/Core/Shared/CheatManager.cpp,
-				System/Core/Shared/DebuggerRequest.cpp,
-				System/Core/Shared/Emulator.cpp,
-				System/Core/Shared/EmulatorLock.cpp,
-				System/Core/Shared/EmuSettings.cpp,
-				System/Core/Shared/HistoryViewer.cpp,
-				System/Core/Shared/InputHud.cpp,
-				System/Core/Shared/KeyManager.cpp,
-				System/Core/Shared/MessageManager.cpp,
-				System/Core/Shared/Movies/BizHawkMovie.cpp,
-				System/Core/Shared/Movies/MesenMovie.cpp,
-				System/Core/Shared/Movies/MovieManager.cpp,
-				System/Core/Shared/Movies/MovieRecorder.cpp,
-				System/Core/Shared/NotificationManager.cpp,
-				System/Core/Shared/RecordedRomTest.cpp,
-				System/Core/Shared/RewindData.cpp,
-				System/Core/Shared/RewindManager.cpp,
-				System/Core/Shared/SaveStateManager.cpp,
-				System/Core/Shared/ShortcutKeyHandler.cpp,
-				System/Core/Shared/Utilities/emu2413.cpp,
-				System/Core/Shared/Utilities/S3511ARtc.cpp,
-				System/Core/Shared/Video/BaseVideoFilter.cpp,
-				System/Core/Shared/Video/DebugHud.cpp,
-				System/Core/Shared/Video/DebugStats.cpp,
-				System/Core/Shared/Video/DrawStringCommand.cpp,
-				System/Core/Shared/Video/RotateFilter.cpp,
-				System/Core/Shared/Video/ScaleFilter.cpp,
-				System/Core/Shared/Video/SoftwareRenderer.cpp,
-				System/Core/Shared/Video/SystemHud.cpp,
-				System/Core/Shared/Video/VideoDecoder.cpp,
-				System/Core/Shared/Video/VideoRenderer.cpp,
-				System/Core/SMS/Carts/SmsCart.cpp,
-				System/Core/SMS/Debugger/DummySmsCpu.cpp,
-				System/Core/SMS/Debugger/SmsAssembler.cpp,
-				System/Core/SMS/Debugger/SmsDebugger.cpp,
-				System/Core/SMS/Debugger/SmsDisUtils.cpp,
-				System/Core/SMS/Debugger/SmsEventManager.cpp,
-				System/Core/SMS/Debugger/SmsTraceLogger.cpp,
-				System/Core/SMS/Debugger/SmsVdpTools.cpp,
-				System/Core/SMS/SmsBiosMapper.cpp,
-				System/Core/SMS/SmsConsole.cpp,
-				System/Core/SMS/SmsControlManager.cpp,
-				System/Core/SMS/SmsCpu.cpp,
-				System/Core/SMS/SmsFmAudio.cpp,
-				System/Core/SMS/SmsMemoryManager.cpp,
-				System/Core/SMS/SmsNtscFilter.cpp,
-				System/Core/SMS/SmsPsg.cpp,
-				System/Core/SMS/SmsVdp.cpp,
-				System/Core/SNES/AluMulDiv.cpp,
-				System/Core/SNES/BaseCartridge.cpp,
-				System/Core/SNES/Coprocessors/BSX/BsxCart.cpp,
-				System/Core/SNES/Coprocessors/BSX/BsxMemoryPack.cpp,
-				System/Core/SNES/Coprocessors/BSX/BsxSatellaview.cpp,
-				System/Core/SNES/Coprocessors/BSX/BsxStream.cpp,
-				System/Core/SNES/Coprocessors/CX4/Cx4.cpp,
-				System/Core/SNES/Coprocessors/CX4/Cx4.Instructions.cpp,
-				System/Core/SNES/Coprocessors/DSP/NecDsp.cpp,
-				System/Core/SNES/Coprocessors/GSU/Gsu.cpp,
-				System/Core/SNES/Coprocessors/GSU/Gsu.Instructions.cpp,
-				System/Core/SNES/Coprocessors/MSU1/Msu1.cpp,
-				System/Core/SNES/Coprocessors/OBC1/Obc1.cpp,
-				System/Core/SNES/Coprocessors/SA1/Sa1.cpp,
-				System/Core/SNES/Coprocessors/SA1/Sa1Cpu.cpp,
-				System/Core/SNES/Coprocessors/SDD1/Sdd1.cpp,
-				System/Core/SNES/Coprocessors/SDD1/Sdd1Decomp.cpp,
-				System/Core/SNES/Coprocessors/SDD1/Sdd1Mmc.cpp,
-				System/Core/SNES/Coprocessors/SGB/SuperGameboy.cpp,
-				System/Core/SNES/Coprocessors/SPC7110/Rtc4513.cpp,
-				System/Core/SNES/Coprocessors/SPC7110/Spc7110.cpp,
-				System/Core/SNES/Coprocessors/SPC7110/Spc7110Decomp.cpp,
-				System/Core/SNES/Coprocessors/ST018/ArmV3Cpu.cpp,
-				System/Core/SNES/Coprocessors/ST018/St018.cpp,
-				System/Core/SNES/Debugger/Cx4Debugger.cpp,
-				System/Core/SNES/Debugger/Cx4DisUtils.cpp,
-				System/Core/SNES/Debugger/DummyArmV3Cpu.cpp,
-				System/Core/SNES/Debugger/DummySnesCpu.cpp,
-				System/Core/SNES/Debugger/DummySpc.cpp,
-				System/Core/SNES/Debugger/GsuDebugger.cpp,
-				System/Core/SNES/Debugger/GsuDisUtils.cpp,
-				System/Core/SNES/Debugger/NecDspDebugger.cpp,
-				System/Core/SNES/Debugger/NecDspDisUtils.cpp,
-				System/Core/SNES/Debugger/SnesAssembler.cpp,
-				System/Core/SNES/Debugger/SnesDebugger.cpp,
-				System/Core/SNES/Debugger/SnesDisUtils.cpp,
-				System/Core/SNES/Debugger/SnesEventManager.cpp,
-				System/Core/SNES/Debugger/SnesPpuTools.cpp,
-				System/Core/SNES/Debugger/SpcDebugger.cpp,
-				System/Core/SNES/Debugger/SpcDisUtils.cpp,
-				System/Core/SNES/Debugger/St018Debugger.cpp,
-				System/Core/SNES/Debugger/St018DisUtils.cpp,
-				System/Core/SNES/Debugger/TraceLogger/Cx4TraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/GsuTraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/NecDspTraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/SnesCpuTraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/SpcTraceLogger.cpp,
-				System/Core/SNES/Debugger/TraceLogger/St018TraceLogger.cpp,
-				System/Core/SNES/DSP/Dsp.cpp,
-				System/Core/SNES/DSP/DspVoice.cpp,
-				System/Core/SNES/Input/Multitap.cpp,
-				System/Core/SNES/Input/SnesBlueRetroController.cpp,
-				System/Core/SNES/Input/SnesController.cpp,
-				System/Core/SNES/Input/SnesNttDataKeypad.cpp,
-				System/Core/SNES/Input/SnesRumbleController.cpp,
-				System/Core/SNES/InternalRegisters.cpp,
-				System/Core/SNES/MemoryMappings.cpp,
-				System/Core/SNES/RegisterHandlerB.cpp,
-				System/Core/SNES/SnesConsole.cpp,
-				System/Core/SNES/SnesControlManager.cpp,
-				System/Core/SNES/SnesCpu.cpp,
-				System/Core/SNES/SnesDefaultVideoFilter.cpp,
-				System/Core/SNES/SnesDmaController.cpp,
-				System/Core/SNES/SnesMemoryManager.cpp,
-				System/Core/SNES/SnesNtscFilter.cpp,
-				System/Core/SNES/SnesPpu.cpp,
-				System/Core/SNES/Spc.cpp,
-				System/Core/SNES/Spc.Instructions.cpp,
-				System/Core/WS/APU/WsApu.cpp,
-				System/Core/WS/Carts/WsCart.cpp,
-				System/Core/WS/Carts/WsCartBandai2001.cpp,
-				System/Core/WS/Carts/WsCartBandai2003.cpp,
-				System/Core/WS/Carts/WsCartWonderWitch.cpp,
-				System/Core/WS/Carts/WsRtc.cpp,
-				System/Core/WS/Debugger/DummyWsCpu.cpp,
-				System/Core/WS/Debugger/WsDebugger.cpp,
-				System/Core/WS/Debugger/WsDisUtils.cpp,
-				System/Core/WS/Debugger/WsEventManager.cpp,
-				System/Core/WS/Debugger/WsPpuTools.cpp,
-				System/Core/WS/Debugger/WsTraceLogger.cpp,
-				System/Core/WS/WsConsole.cpp,
-				System/Core/WS/WsControlManager.cpp,
-				System/Core/WS/WsCpu.cpp,
-				System/Core/WS/WsCpuPrefetch.cpp,
-				System/Core/WS/WsDefaultVideoFilter.cpp,
-				System/Core/WS/WsDmaController.cpp,
-				System/Core/WS/WsEeprom.cpp,
-				System/Core/WS/WsMemoryManager.cpp,
-				System/Core/WS/WsPpu.cpp,
-				System/Core/WS/WsSerial.cpp,
-				System/Core/WS/WsTimer.cpp,
 				System/Lua/auxiliar.c,
 				System/Lua/buffer.c,
 				System/Lua/compat.c,
@@ -1084,46 +441,13 @@
 				System/SevenZip/Ppmd7Dec.c,
 				System/SevenZip/Precomp.c,
 				System/Utilities/ArchiveReader.cpp,
-				System/Utilities/Audio/BiquadCascadeFilter.cpp,
-				System/Utilities/Audio/BiquadFilter.cpp,
-				System/Utilities/Audio/blip_buf.cpp,
-				System/Utilities/Audio/CrossFeedFilter.cpp,
-				System/Utilities/Audio/Equalizer.cpp,
-				System/Utilities/Audio/HermiteResampler.cpp,
-				System/Utilities/Audio/ReverbFilter.cpp,
-				System/Utilities/Audio/stb_vorbis.cpp,
-				System/Utilities/Audio/StereoCombFilter.cpp,
-				System/Utilities/Audio/StereoDelayFilter.cpp,
-				System/Utilities/Audio/StereoPanningFilter.cpp,
-				System/Utilities/Audio/WavReader.cpp,
-				System/Utilities/Audio/ymfm/ymfm_adpcm.cpp,
-				System/Utilities/Audio/ymfm/ymfm_misc.cpp,
-				System/Utilities/Audio/ymfm/ymfm_opn.cpp,
-				System/Utilities/Audio/ymfm/ymfm_ssg.cpp,
 				System/Utilities/AutoResetEvent.cpp,
 				System/Utilities/FolderUtilities.cpp,
 				System/Utilities/HexUtilities.cpp,
-				System/Utilities/HQX/hq2x.cpp,
-				System/Utilities/HQX/hq3x.cpp,
-				System/Utilities/HQX/hq4x.cpp,
-				System/Utilities/HQX/init.cpp,
-				System/Utilities/KreedSaiEagle/2xSai.cpp,
-				System/Utilities/KreedSaiEagle/Super2xSai.cpp,
-				System/Utilities/KreedSaiEagle/SuperEagle.cpp,
-				System/Utilities/Mango_CRC32.cpp,
 				System/Utilities/miniz.cpp,
-				System/Utilities/NTSC/nes_ntsc.cpp,
-				System/Utilities/NTSC/sms_ntsc.cpp,
-				System/Utilities/NTSC/snes_ntsc.cpp,
-				System/Utilities/Patches/BpsPatcher.cpp,
-				System/Utilities/Patches/IpsPatcher.cpp,
-				System/Utilities/Patches/UpsPatcher.cpp,
 				System/Utilities/pch.cpp,
 				System/Utilities/PlatformUtilities.cpp,
 				System/Utilities/PNGHelper.cpp,
-				System/Utilities/Scale2x/scale2x.cpp,
-				System/Utilities/Scale2x/scale3x.cpp,
-				System/Utilities/Scale2x/scalebit.cpp,
 				System/Utilities/Serializer.cpp,
 				System/Utilities/sha1.cpp,
 				System/Utilities/SimpleLock.cpp,
@@ -1133,13 +457,7 @@
 				System/Utilities/Timer.cpp,
 				System/Utilities/UPnPPortMapper.cpp,
 				System/Utilities/UTF8Util.cpp,
-				System/Utilities/Video/AviRecorder.cpp,
-				System/Utilities/Video/AviWriter.cpp,
-				System/Utilities/Video/CamstudioCodec.cpp,
-				System/Utilities/Video/GifRecorder.cpp,
-				System/Utilities/Video/ZmbvCodec.cpp,
 				System/Utilities/VirtualFile.cpp,
-				System/Utilities/xBRZ/xbrz.cpp,
 				System/Utilities/ZipReader.cpp,
 				System/Utilities/ZipWriter.cpp,
 			);
@@ -1769,7 +1087,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2710;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2710;
 				TargetAttributes = {
 					E6016A1C303FE0EA006F3A06 = {
 						CreatedOnToolsVersion = 27.0;
@@ -2002,7 +1320,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2030,7 +1348,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2062,7 +1380,7 @@
 					"$(inherited)",
 					LUA_USE_IOS,
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2091,7 +1409,7 @@
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GCC_PREPROCESSOR_DEFINITIONS = LUA_USE_IOS;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2123,7 +1441,7 @@
 					"$(inherited)",
 					LUA_USE_IOS,
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_CFLAGS = "";
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				OTHER_LDFLAGS = "-ObjC";
@@ -2154,7 +1472,7 @@
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GCC_PREPROCESSOR_DEFINITIONS = LUA_USE_IOS;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_CFLAGS = "";
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				OTHER_LDFLAGS = "-ObjC";
@@ -2203,7 +1521,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2254,7 +1572,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2409,7 +1727,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2437,7 +1755,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2465,7 +1783,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-Wno-shorten-64-to-32",
@@ -2496,7 +1814,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-Wno-shorten-64-to-32",
@@ -2531,7 +1849,7 @@
 					"$(inherited)",
 					LUA_USE_IOS,
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2560,7 +1878,7 @@
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GCC_PREPROCESSOR_DEFINITIONS = LUA_USE_IOS;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2592,7 +1910,7 @@
 					"$(inherited)",
 					LUA_USE_IOS,
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2621,7 +1939,7 @@
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GCC_PREPROCESSOR_DEFINITIONS = LUA_USE_IOS;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2654,7 +1972,7 @@
 					"$(inherited)",
 					LUA_USE_IOS,
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2685,7 +2003,7 @@
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GCC_PREPROCESSOR_DEFINITIONS = LUA_USE_IOS;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2716,7 +2034,7 @@
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					CPPHTTPLIB_OPENSSL_SUPPORT,
-					FOR_CYTRUS,
+					CYTRUS,
 					HAVE_FASTINTERP,
 					HAVE_COREAUDIO,
 					HAVE_OPENAL,
@@ -2727,7 +2045,7 @@
 					ENABLE_WEB_SERVICE,
 				);
 				HEADER_SEARCH_PATHS = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LIBRARY_SEARCH_PATHS = "";
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
@@ -2766,7 +2084,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					CPPHTTPLIB_OPENSSL_SUPPORT,
-					FOR_CYTRUS,
+					CYTRUS,
 					HAVE_FASTINTERP,
 					HAVE_COREAUDIO,
 					HAVE_OPENAL,
@@ -2777,7 +2095,7 @@
 					ENABLE_WEB_SERVICE,
 				);
 				HEADER_SEARCH_PATHS = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LIBRARY_SEARCH_PATHS = "";
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
@@ -2814,7 +2132,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2849,7 +2167,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2888,7 +2206,7 @@
 					"$(inherited)",
 					LUA_USE_IOS,
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -2917,7 +2235,7 @@
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GCC_PREPROCESSOR_DEFINITIONS = LUA_USE_IOS;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

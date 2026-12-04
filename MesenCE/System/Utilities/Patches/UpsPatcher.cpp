@@ -2,7 +2,7 @@
 #include <assert.h>
 #include <cstring>
 #include "UpsPatcher.h"
-#include "Mango_CRC32.h"
+#include "MesenCE_CRC32.h"
 
 int64_t UpsPatcher::ReadBase128Number(std::istream& file)
 {
