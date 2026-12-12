@@ -104,6 +104,18 @@ actor DirectoryManager {
                                              system: .grape)
                 ]
             ],
+            .guava : [
+                "artworks" : [:],
+                "debugger" : [:],
+                "firmware" : [:],
+                "games" : [:],
+                "hd_packs" : [:],
+                "recent_games" : [:],
+                "saves" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "system_data" : [:]
+            ],
             .kiwi : [
                 "artworks" : [:],
                 "debugger" : [:],
@@ -187,6 +199,194 @@ actor DirectoryManager {
                 try loop(subfolders: subfoldersForSystem, for: systemDirectoryURL) { subfolderName in
                     try createDirectoryIfNeeded(from: systemDirectoryURL.appending(component: subfolderName))
                 }
+            }
+        }
+    }
+    
+    func scanSystemDirectoriesForInitialLaunch() async throws {
+        guard let documentDirectoryURL = await URL.documentDirectoryURL else {
+            return
+        }
+        
+        let subfoldersForSystems: [System : [String : [String : SystemFile]]] = [
+            .cherry: [
+                "artworks" : [:],
+                "debugger" : [:],
+                "firmware" : [:],
+                "games" : [:],
+                "hd_packs" : [:],
+                "recent_games" : [:],
+                "saves" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "system_data" : [
+                    "bios.col" : SystemFile(fileName: "bios.col",
+                                            path: "system_data",
+                                            priority: .required,
+                                            system: .cherry)
+                ]
+            ],
+            .cytrus: [
+                "artworks" : [:],
+                "cache": [:],
+                "cheats": [:],
+                "config": [:],
+                "dump": [:],
+                "external_dlls": [:],
+                "games" : [:],
+                "icons": [:],
+                "load": [:],
+                "log": [:],
+                "nand": [:],
+                "save_states": [:],
+                "sdmc": [:],
+                "shaders": [:],
+                "system_data": [
+                    "aes_keys.txt" : SystemFile(fileName: "aes_keys.txt",
+                                                path: "system_data",
+                                                priority: .required,
+                                                system: .cytrus)
+                ]
+            ],
+            .durian : [
+                "artworks" : [:],
+                "debugger" : [:],
+                "firmware" : [:],
+                "games" : [:],
+                "hd_packs" : [:],
+                "recent_games" : [:],
+                "saves" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "system_data" : [:]
+            ],
+            .grape : [
+                "artworks" : [:],
+                "games" : [:],
+                "save_states" : [:],
+                "system_data" : [
+                    "gba_bios.bin" : SystemFile(fileName: "gba_bios.bin",
+                                                path: "system_data",
+                                                priority: .optional,
+                                                system: .grape),
+                    "bios7.bin" : SystemFile(fileName: "biosnds7.bin",
+                                             path: "system_data",
+                                             priority: .required,
+                                             system: .grape),
+                    "bios9.bin" : SystemFile(fileName: "biosnds9.bin",
+                                             path: "system_data",
+                                             priority: .required,
+                                             system: .grape),
+                    "firmware.bin" : SystemFile(fileName: "dsfirmware.bin",
+                                                path: "system_data",
+                                                priority: .required,
+                                                system: .grape),
+                    "bios7i.bin" : SystemFile(fileName: "biosdsi7.bin",
+                                              path: "system_data",
+                                              priority: .optional,
+                                              system: .grape),
+                    "bios9i.bin" : SystemFile(fileName: "biosdsi9.bin",
+                                              path: "system_data",
+                                              priority: .optional,
+                                              system: .grape),
+                    "firmwarei.bin" : SystemFile(fileName: "dsifirmware.bin",
+                                                 path: "system_data",
+                                                 priority: .optional,
+                                                 system: .grape),
+                    "nandi.bin" : SystemFile(fileName: "dsinand.bin",
+                                             path: "system_data",
+                                             priority: .optional,
+                                             system: .grape)
+                ]
+            ],
+            .guava : [
+                "artworks" : [:],
+                "debugger" : [:],
+                "firmware" : [:],
+                "games" : [:],
+                "hd_packs" : [:],
+                "recent_games" : [:],
+                "saves" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "system_data" : [:]
+            ],
+            .kiwi : [
+                "artworks" : [:],
+                "debugger" : [:],
+                "firmware" : [:],
+                "games" : [:],
+                "hd_packs" : [:],
+                "recent_games" : [:],
+                "saves" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "system_data" : [:]
+            ],
+            .lychee : [
+                "artworks" : [:],
+                "debugger" : [:],
+                "firmware" : [:],
+                "games" : [:],
+                "hd_packs" : [:],
+                "recent_games" : [:],
+                "saves" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "system_data" : [:]
+            ],
+            .mandarine : [
+                "artworks" : [:],
+                "memory_cards" : [:],
+                "games" : [:],
+                "save_states" : [:],
+                "system_data" : [
+                    "bios.bin" : SystemFile(fileName: "bios.bin",
+                                            path: "system_data",
+                                            priority: .required,
+                                            system: .mandarine)
+                ]
+            ],
+            .mango : [
+                "artworks" : [:],
+                "debugger" : [:],
+                "firmware" : [:],
+                "games" : [:],
+                "hd_packs" : [:],
+                "recent_games" : [:],
+                "saves" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "system_data" : [:]
+            ],
+            .plum : [
+                "artworks" : [:],
+                "games" : [:]
+            ],
+            .tomato : [
+                "artworks" : [:],
+                "debugger" : [:],
+                "firmware" : [:],
+                "games" : [:],
+                "hd_packs" : [:],
+                "recent_games" : [:],
+                "saves" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "system_data" : [
+                    "gba_bios.bin" : SystemFile(fileName: "gba_bios.bin",
+                                                path: "system_data",
+                                                priority: .required,
+                                                system: .tomato)
+                ]
+            ]
+        ]
+        
+        unavailableSystemFiles.removeAll()
+        for system in await SystemNames.array {
+            let systemDirectoryURL = documentDirectoryURL.appending(component: await system.string)
+            if let subfoldersForSystem = subfoldersForSystems[system] {
+                try loop(subfolders: subfoldersForSystem, for: systemDirectoryURL) { subfolderName in }
             }
         }
     }

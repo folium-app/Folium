@@ -63,6 +63,12 @@ class GamesController : UICollectionViewController {
                     }
                     
                     await dataSource.apply(grapeSnapshot)
+                case .guava:
+                    guard let guavaSnapshot else {
+                        return
+                    }
+                    
+                    await dataSource.apply(guavaSnapshot)
                 case .kiwi:
                     guard let kiwiSnapshot else {
                         return
@@ -111,6 +117,7 @@ class GamesController : UICollectionViewController {
     var cytrusSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
     var durianSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
     var grapeSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
+    var guavaSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
     var kiwiSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
     var lycheeSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
     var mandarineSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
@@ -180,6 +187,9 @@ class GamesController : UICollectionViewController {
                                         self.selectedSnapshot = .lychee
                                     }
                                 ]),
+                                UIAction(title: "PC Engine") { action in
+                                    self.selectedSnapshot = .guava
+                                },
                                 UIMenu(title: "SEGA", image: UIImage(systemName: "cpu"), children: [
                                     UIAction(title: "Genesis", subtitle: "+ Mega Drive") { action in
                                         self.selectedSnapshot = .plum
@@ -282,6 +292,7 @@ class GamesController : UICollectionViewController {
         let cytrusCell: UICollectionView.CellRegistration<CytrusCell, CytrusGame> = CellManager.Library.cytrusCell(viewController: self)
         let durianCell: UICollectionView.CellRegistration<DurianCell, DurianGame> = CellManager.Library.durianCell(viewController: self)
         let grapeCell: UICollectionView.CellRegistration<GrapeCell, GrapeGame> = CellManager.Library.grapeCell(viewController: self)
+        let guavaCell: UICollectionView.CellRegistration<GuavaCell, GuavaGame> = CellManager.Library.guavaCell(viewController: self)
         let kiwiCell: UICollectionView.CellRegistration<KiwiCell, KiwiGame> = CellManager.Library.kiwiCell(viewController: self)
         let lycheeCell: UICollectionView.CellRegistration<LycheeCell, LycheeGame> = CellManager.Library.lycheeCell(viewController: self)
         let mandarineCell: UICollectionView.CellRegistration<MandarineCell, MandarineGame> = CellManager.Library.mandarineCell(viewController: self)
@@ -308,6 +319,8 @@ class GamesController : UICollectionViewController {
                 collectionView.dequeueConfiguredReusableCell(using: durianCell, for: indexPath, item: durianGame)
             case let grapeGame as GrapeGame:
                 collectionView.dequeueConfiguredReusableCell(using: grapeCell, for: indexPath, item: grapeGame)
+            case let guavaGame as GuavaGame:
+                collectionView.dequeueConfiguredReusableCell(using: guavaCell, for: indexPath, item: guavaGame)
             case let kiwiGame as KiwiGame:
                 collectionView.dequeueConfiguredReusableCell(using: kiwiCell, for: indexPath, item: kiwiGame)
             case let lycheeGame as LycheeGame:
@@ -342,7 +355,7 @@ class GamesController : UICollectionViewController {
             await populateGames()
         }
         
-        if !UserDefaults.standard.bool(forKey: "folium.2.2.8.whatsNewComplete") {
+        if !UserDefaults.standard.bool(forKey: "folium.2.4.1.whatsNewComplete") {
             let whatsNewController: WhatsNewController = WhatsNewController()
             whatsNewController.modalPresentationStyle = .overFullScreen
             present(whatsNewController, animated: true)
@@ -481,6 +494,25 @@ class GamesController : UICollectionViewController {
                     let grapeController: GrapeController = GrapeController()
                     tabController.switchEmulationController(with: grapeController)
                     tabController.switchSettingsSnapshot(for: .grape)
+                }
+            case let guavaGame as GuavaGame:
+                let (result, systemFiles) = await requiresSystemFiles(for: guavaGame.system)
+                if result {
+                    importFileType = .system
+                    
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile.fileName)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    tabController.game = guavaGame
+                    
+                    let guavaController: GuavaController = GuavaController()
+                    tabController.switchEmulationController(with: guavaController)
+                    // tabController.switchSettingsSnapshot(for: .guava)
                 }
             case let kiwiGame as KiwiGame:
                 let (result, systemFiles) = await requiresSystemFiles(for: kiwiGame.system)
@@ -664,6 +696,16 @@ class GamesController : UICollectionViewController {
                     snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
                 }
             }
+        case is GuavaGame.Type:
+            if let games: [GuavaGame] = games as? [GuavaGame] {
+                let sections: [GuavaGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
+                let sectionsStrings: [String] = sections.map(\.prefix)
+                
+                snapshot.appendSections(sectionsStrings.sorted())
+                snapshot.sectionIdentifiers.forEach { section in
+                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
+                }
+            }
         case is KiwiGame.Type:
             if let games: [KiwiGame] = games as? [KiwiGame] {
                 let sections: [KiwiGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
@@ -759,6 +801,13 @@ class GamesController : UICollectionViewController {
             generateSnapshot(for: &grapeSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.grape), type: GrapeGame.self)
             self.grapeSnapshot = grapeSnapshot
             
+            guavaSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            guard var guavaSnapshot else {
+                return
+            }
+            generateSnapshot(for: &guavaSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.guava), type: GuavaGame.self)
+            self.guavaSnapshot = guavaSnapshot
+            
             kiwiSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
             guard var kiwiSnapshot else {
                 return
@@ -816,6 +865,8 @@ class GamesController : UICollectionViewController {
                     await dataSource.apply(durianSnapshot)
                 case .grape:
                     await dataSource.apply(grapeSnapshot)
+                case .guava:
+                    await dataSource.apply(guavaSnapshot)
                 case .kiwi:
                     await dataSource.apply(kiwiSnapshot)
                 case .lychee:
@@ -860,6 +911,7 @@ extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDele
                 .cytrus,
                 .durian,
                 .grape,
+                .guava,
                 .kiwi,
                 .lychee,
                 .mandarine,

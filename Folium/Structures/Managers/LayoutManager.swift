@@ -13,76 +13,72 @@ struct LayoutManager {
     var library: UICollectionViewCompositionalLayout {
         let configuration: UICollectionViewCompositionalLayoutConfiguration = UICollectionViewCompositionalLayoutConfiguration()
         configuration.interSectionSpacing = 20.0
-        
+
         return UICollectionViewCompositionalLayout(sectionProvider: { sectionIndex, layoutEnvironment in
-            switch UIDevice.current.userInterfaceIdiom {
+            let size = layoutEnvironment.container.effectiveContentSize
+            let isPortrait = size.width < size.height
+
+            switch layoutEnvironment.traitCollection.userInterfaceIdiom {
             case .pad:
-                iPadLibrary(layoutEnvironment: layoutEnvironment, sectionIndex: sectionIndex)
+                return librarySection(itemCount: isPortrait ? 5 : 6, layoutEnvironment: layoutEnvironment, pinsHeader: true)
             case .phone:
-                iPhoneLibrary(layoutEnvironment: layoutEnvironment, sectionIndex: sectionIndex)
+                // The unfolded iPhone Duo has a regular-width portrait canvas.
+                let itemCount = isPortrait ? (size.width >= 600.0 ? 4 : 2) : 4
+                return librarySection(itemCount: itemCount, layoutEnvironment: layoutEnvironment, pinsHeader: false)
             default:
-                nil
+                return nil
             }
         }, configuration: configuration)
     }
-    
-    func iPadLibrary(layoutEnvironment: NSCollectionLayoutEnvironment, sectionIndex: Int) -> NSCollectionLayoutSection? {
-        let itemCount: Int = layoutEnvironment.container.effectiveContentSize.width < layoutEnvironment.container.effectiveContentSize.height ? 5 : 6
-        
-        let boundaryItemFullWidthSize: NSCollectionLayoutSize = NSCollectionLayoutSize(widthDimension: NSCollectionLayoutDimension.fractionalWidth(1.0),
-                                                                                       heightDimension: NSCollectionLayoutDimension.estimated(44.0))
-        let itemSize: NSCollectionLayoutSize = NSCollectionLayoutSize(widthDimension: NSCollectionLayoutDimension.fractionalWidth(1.0 / CGFloat(itemCount)),
-                                                                      heightDimension: NSCollectionLayoutDimension.estimated(300.0))
-        let itemFullWidthSize: NSCollectionLayoutSize = NSCollectionLayoutSize(widthDimension: NSCollectionLayoutDimension.fractionalWidth(1.0),
-                                                                               heightDimension: NSCollectionLayoutDimension.estimated(300.0))
-        
-        let item: NSCollectionLayoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
-        
-        let group: NSCollectionLayoutGroup = NSCollectionLayoutGroup.horizontal(layoutSize: itemFullWidthSize,
-                                                                                repeatingSubitem: item,
-                                                                                count: itemCount)
-        group.interItemSpacing = NSCollectionLayoutSpacing.fixed(20.0)
-        
-        let header: NSCollectionLayoutBoundarySupplementaryItem = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: boundaryItemFullWidthSize,
-                                                                                                              elementKind: UICollectionView.elementKindSectionHeader,
-                                                                                                              alignment: .top)
-        header.pinToVisibleBounds = true
-        
-        let section: NSCollectionLayoutSection = NSCollectionLayoutSection(group: group)
+
+    private func librarySection(
+        itemCount: Int,
+        layoutEnvironment: NSCollectionLayoutEnvironment,
+        pinsHeader: Bool
+    ) -> NSCollectionLayoutSection {
+        let spacing: CGFloat = 20.0
+        let horizontalInset: CGFloat = 20.0
+        let availableWidth = layoutEnvironment.container.effectiveContentSize.width - (horizontalInset * 2)
+        let itemWidth = (availableWidth - (spacing * CGFloat(itemCount - 1))) / CGFloat(itemCount)
+
+        let boundaryItemSize = NSCollectionLayoutSize(
+            widthDimension: .fractionalWidth(1.0),
+            heightDimension: .estimated(44.0)
+        )
+        let itemSize = NSCollectionLayoutSize(
+            widthDimension: .absolute(itemWidth),
+            heightDimension: .estimated(300.0)
+        )
+        let groupSize = NSCollectionLayoutSize(
+            widthDimension: .fractionalWidth(1.0),
+            heightDimension: .estimated(300.0)
+        )
+
+        let item = NSCollectionLayoutItem(layoutSize: itemSize)
+        let group = NSCollectionLayoutGroup.horizontal(
+            layoutSize: groupSize,
+            repeatingSubitem: item,
+            count: itemCount
+        )
+        group.interItemSpacing = .fixed(spacing)
+
+        let header = NSCollectionLayoutBoundarySupplementaryItem(
+            layoutSize: boundaryItemSize,
+            elementKind: UICollectionView.elementKindSectionHeader,
+            alignment: .top
+        )
+        header.pinToVisibleBounds = pinsHeader
+
+        let section = NSCollectionLayoutSection(group: group)
         section.boundarySupplementaryItems = [header]
-        section.contentInsets = NSDirectionalEdgeInsets(top: 0.0, leading: 20.0, bottom: 20.0, trailing: 20.0)
+        section.contentInsets = NSDirectionalEdgeInsets(
+            top: 0.0,
+            leading: horizontalInset,
+            bottom: 20.0,
+            trailing: horizontalInset
+        )
         section.interGroupSpacing = 20.0
-        
-        return section
-    }
-    
-    func iPhoneLibrary(layoutEnvironment: NSCollectionLayoutEnvironment, sectionIndex: Int) -> NSCollectionLayoutSection? {
-        let itemCount: Int = layoutEnvironment.container.effectiveContentSize.width < layoutEnvironment.container.effectiveContentSize.height ? 2 : 4
-        
-        let boundaryItemFullWidthSize: NSCollectionLayoutSize = NSCollectionLayoutSize(widthDimension: NSCollectionLayoutDimension.fractionalWidth(1.0),
-                                                                                       heightDimension: NSCollectionLayoutDimension.estimated(44.0))
-        let itemSize: NSCollectionLayoutSize = NSCollectionLayoutSize(widthDimension: NSCollectionLayoutDimension.fractionalWidth(1.0 / CGFloat(itemCount)),
-                                                                      heightDimension: NSCollectionLayoutDimension.estimated(300.0))
-        let itemFullWidthSize: NSCollectionLayoutSize = NSCollectionLayoutSize(widthDimension: NSCollectionLayoutDimension.fractionalWidth(1.0),
-                                                                               heightDimension: NSCollectionLayoutDimension.estimated(300.0))
-        
-        let item: NSCollectionLayoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
-        
-        let group: NSCollectionLayoutGroup = NSCollectionLayoutGroup.horizontal(layoutSize: itemFullWidthSize,
-                                                                                repeatingSubitem: item,
-                                                                                count: itemCount)
-        group.interItemSpacing = NSCollectionLayoutSpacing.fixed(20.0)
-        
-        let header: NSCollectionLayoutBoundarySupplementaryItem = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: boundaryItemFullWidthSize,
-                                                                                                              elementKind: UICollectionView.elementKindSectionHeader,
-                                                                                                              alignment: .top)
-        header.pinToVisibleBounds = false
-        
-        let section: NSCollectionLayoutSection = NSCollectionLayoutSection(group: group)
-        section.boundarySupplementaryItems = [header]
-        section.contentInsets = NSDirectionalEdgeInsets(top: 0.0, leading: 20.0, bottom: 20.0, trailing: 20.0)
-        section.interGroupSpacing = 20.0
-        
+
         return section
     }
 }

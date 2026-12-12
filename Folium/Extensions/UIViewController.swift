@@ -9,13 +9,10 @@ import UIKit
 
 extension UIViewController {
     var windowScene: UIWindowScene? {
-        if let window: UIWindow = view.window, let currentWindowScene: UIWindowScene = window.windowScene {
-            currentWindowScene
-        } else if let currentWindowScene: UIWindowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
-            currentWindowScene
-        } else {
-            nil
+        guard let window: UIWindow = view.window else {
+            return nil
         }
+        return window.windowScene
     }
     
     func notifySuccess() {

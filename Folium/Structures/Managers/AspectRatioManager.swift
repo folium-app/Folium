@@ -13,6 +13,7 @@ struct AspectRatioManager {
     static let cytrus: AspectRatio = ((3.0 / 5.0, 5.0 / 3.0), (3.0 / 4.0, 4.0 / 3.0))
     static let durian: AspectRatio = ((9.0 / 14.0, 14.0 / 9.0), (9.0 / 14.0, 14.0 / 9.0))
     static let grape: AspectRatio = ((3.0 / 4.0, 4.0 / 3.0), (3.0 / 4.0, 4.0 / 3.0))
+    static let guava: AspectRatio = ((3.0 / 4.0, 4.0 / 3.0), (3.0 / 4.0, 4.0 / 3.0))
     static let kiwi: AspectRatio = ((9.0 / 10.0, 10.0 / 9.0), (9.0 / 10.0, 10.0 / 9.0))
     static let lychee: AspectRatio = ((7.0 / 8.0, 8.0 / 7.0), (7.0 / 8.0, 8.0 / 7.0))
     static let mandarine: AspectRatio = ((3.0 / 4.0, 4.0 / 3.0), (3.0 / 4.0, 4.0 / 3.0))
@@ -30,6 +31,8 @@ struct AspectRatioManager {
             AspectRatioManager.durian
         case .grape:
             AspectRatioManager.grape
+        case .guava:
+            AspectRatioManager.guava
         case .kiwi:
             AspectRatioManager.kiwi
         case .lychee:

@@ -259,16 +259,16 @@ class MandarineMPController : ControlsController {
         }
         configureCommonConstraints()
         
-        let isPad: Bool = UIDevice.current.userInterfaceIdiom == .pad
+        let isPad: Bool = traitCollection.userInterfaceIdiom == .pad
 #if targetEnvironment(simulator)
         view.addConstraints(isPad ? constraints.pad.portrait : constraints.phone.portrait)
 #else
-        guard let windowScene: UIWindowScene else {
+        guard view.window != nil else {
             view.addConstraints(isPad ? constraints.pad.portrait : constraints.phone.portrait)
             return
         }
         
-        if windowScene.effectiveGeometry.interfaceOrientation.isPortrait {
+        if view.bounds.height > view.bounds.width {
             view.addConstraints(isPad ? constraints.pad.portrait : constraints.phone.portrait)
         } else {
             view.addConstraints(isPad ? constraints.pad.landscape : constraints.phone.landscape)
@@ -418,7 +418,7 @@ extension MandarineMPController {
         }
         
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 southButton.bottom.constraint(equalTo: startButton.salg.top),
                 southButton.right.constraint(equalTo: eastButton.salg.left),

@@ -13,6 +13,7 @@ enum SelectedSnapshot : Int {
          cytrus,
          durian,
          grape,
+         guava,
          kiwi,
          lychee,
          mandarine,
@@ -30,6 +31,8 @@ enum SelectedSnapshot : Int {
             SelectedSnapshot.durian
         case "Grape":
             SelectedSnapshot.grape
+        case "Guava":
+            SelectedSnapshot.guava
         case "Kiwi":
             SelectedSnapshot.kiwi
         case "Lychee":
@@ -59,6 +62,8 @@ enum SelectedSnapshot : Int {
             "Durian"
         case .grape:
             "Grape"
+        case .guava:
+            "Guava"
         case .kiwi:
             "Kiwi"
         case .lychee:
@@ -86,6 +91,8 @@ enum SelectedSnapshot : Int {
             System.durian
         case .grape:
             System.grape
+        case .guava:
+            System.guava
         case .kiwi:
             System.kiwi
         case .lychee:
@@ -113,6 +120,8 @@ enum SelectedSnapshot : Int {
             Array<UTType>.durian
         case .grape:
             Array<UTType>.grape
+        case .guava:
+            Array<UTType>.guava
         case .kiwi:
             Array<UTType>.kiwi
         case .lychee:

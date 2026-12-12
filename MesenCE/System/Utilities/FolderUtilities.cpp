@@ -70,7 +70,7 @@ string FolderUtilities::GetSaveFolder()
 {
 	string folder;
 	if(_saveFolderOverride.empty()) {
-		folder = CombinePath(GetHomeFolder(), "Saves");
+		folder = CombinePath(GetHomeFolder(), "saves");
 	} else {
 		folder = _saveFolderOverride;
 	}
@@ -82,7 +82,7 @@ string FolderUtilities::GetFirmwareFolder()
 {
 	string folder;
 	if(_firmwareFolderOverride.empty()) {
-		folder = CombinePath(GetHomeFolder(), "Firmware");
+		folder = CombinePath(GetHomeFolder(), "firmware");
 	} else {
 		folder = _firmwareFolderOverride;
 	}
@@ -92,14 +92,14 @@ string FolderUtilities::GetFirmwareFolder()
 
 string FolderUtilities::GetHdPackFolder()
 {
-	string folder = CombinePath(GetHomeFolder(), "HdPacks");
+	string folder = CombinePath(GetHomeFolder(), "hd_packs");
 	CreateFolder(folder);
 	return folder;
 }
 
 string FolderUtilities::GetDebuggerFolder()
 {
-	string folder = CombinePath(GetHomeFolder(), "Debugger");
+	string folder = CombinePath(GetHomeFolder(), "debugger");
 	CreateFolder(folder);
 	return folder;
 }
@@ -108,7 +108,7 @@ string FolderUtilities::GetSaveStateFolder()
 {
 	string folder;
 	if(_saveStateFolderOverride.empty()) {
-		folder = CombinePath(GetHomeFolder(), "SaveStates");
+		folder = CombinePath(GetHomeFolder(), "save_states");
 	} else {
 		folder = _saveStateFolderOverride;
 	}
@@ -120,7 +120,7 @@ string FolderUtilities::GetScreenshotFolder()
 {
 	string folder;
 	if(_screenshotFolderOverride.empty()) {
-		folder = CombinePath(GetHomeFolder(), "Screenshots");
+		folder = CombinePath(GetHomeFolder(), "screenshots");
 	} else {
 		folder = _screenshotFolderOverride;
 	}
@@ -130,7 +130,7 @@ string FolderUtilities::GetScreenshotFolder()
 
 string FolderUtilities::GetRecentGamesFolder()
 {
-	string folder = CombinePath(GetHomeFolder(), "RecentGames");
+	string folder = CombinePath(GetHomeFolder(), "recent_games");
 	CreateFolder(folder);
 	return folder;
 }

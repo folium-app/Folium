@@ -11,6 +11,7 @@ import Cherry
 import Cytrus
 import Durian
 import Grape
+import Guava
 import Kiwi
 import Lychee
 import Mandarine
@@ -27,6 +28,7 @@ actor GamePopulationManager {
     var cytrusSystem: CytrusSystem
     var durianSystem: DurianSystem
     var grapeSystem: GrapeSystem
+    var guavaSystem: GuavaSystem
     var kiwiSystem: KiwiSystem
     var lycheeSystem: LycheeSystem
     var mandarineSystem: MandarineSystem
@@ -35,12 +37,13 @@ actor GamePopulationManager {
     var tomatoSystem: TomatoSystem
     
     init(_ cherrySystem: CherrySystem, _ cytrusSystem: CytrusSystem, _ durianSystem: DurianSystem, _ grapeSystem: GrapeSystem,
-         _ kiwiSystem: KiwiSystem, _ lycheeSystem: LycheeSystem, _ mandarineSystem: MandarineSystem, _ mangoSystem: MangoSystem,
-         _ plumSystem: PlumSystem, _ tomatoSystem: TomatoSystem) {
+         _ guavaSystem: GuavaSystem, _ kiwiSystem: KiwiSystem, _ lycheeSystem: LycheeSystem, _ mandarineSystem: MandarineSystem,
+         _ mangoSystem: MangoSystem, _ plumSystem: PlumSystem, _ tomatoSystem: TomatoSystem) {
         self.cherrySystem = cherrySystem
         self.cytrusSystem = cytrusSystem
         self.durianSystem = durianSystem
         self.grapeSystem = grapeSystem
+        self.guavaSystem = guavaSystem
         self.kiwiSystem = kiwiSystem
         self.lycheeSystem = lycheeSystem
         self.mandarineSystem = mandarineSystem
@@ -126,6 +129,19 @@ actor GamePopulationManager {
                 
                 if reinitializeSystem {
                     await grapeSystem.initializeSystem()
+                }
+            case is GuavaGame.Type:
+                let game: GuavaGame = GuavaGame(details: Details(url),
+                                                guavaSystem: guavaSystem,
+                                                system: system,
+                                                boxartURLString: guavaSystem.boxartURLString(for: url))
+                
+                if let game: T = game as? T {
+                    games.append(game)
+                }
+                
+                if reinitializeSystem {
+                    await guavaSystem.initializeSystem()
                 }
             case is KiwiGame.Type:
                 let game: KiwiGame = KiwiGame(details: Details(url),

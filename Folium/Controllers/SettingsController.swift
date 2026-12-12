@@ -373,6 +373,8 @@ class SettingsController : UICollectionViewController {
                 await dataSource.apply(durianSnapshot)
             case .grape:
                 await dataSource.apply(grapeSnapshot)
+            case .guava:
+                break
             case .kiwi:
                 await dataSource.apply(kiwiSnapshot)
             case .lychee:
@@ -597,6 +599,8 @@ extension SettingsController : SettingDelegate {
                     break
                 }
             }
+        case .guava:
+            break
         case .kiwi:
             Task {
                 switch item {

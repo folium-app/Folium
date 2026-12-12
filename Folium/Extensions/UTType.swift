@@ -32,6 +32,9 @@ extension UTType {
     static let dsi: UTType? = UTType(filenameExtension: "dsi")
     static let nds: UTType? = UTType(filenameExtension: "nds")
     
+    // Guava (PC Engine)
+    static let pce: UTType? = UTType(filenameExtension: "pce")
+    
     // Kiwi - (Nintendo - Game Boy, Nintendo - Game Boy Color)
     static let gb: UTType? = UTType(filenameExtension: "gb")
     static let gbc: UTType? = UTType(filenameExtension: "gbc")
@@ -56,6 +59,7 @@ extension Array where Element == UTType {
     static let cytrus: [UTType] = [.`3ds`, .cci, .cxi].compactMap(\.self)
     static let durian: [UTType] = [.ws, .wsc].compactMap(\.self)
     static let grape: [UTType] = [.dsi, .nds].compactMap(\.self)
+    static let guava: [UTType] = [.pce].compactMap(\.self)
     static let kiwi: [UTType] = [.gb, .gbc].compactMap(\.self)
     static let lychee: [UTType] = [.sfc, .smc].compactMap(\.self)
     static let mango: [UTType] = [.nes].compactMap(\.self)

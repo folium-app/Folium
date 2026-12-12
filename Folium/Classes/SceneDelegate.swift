@@ -18,6 +18,7 @@ import Cherry
 import Cytrus
 import Durian
 import Grape
+import Guava
 import Kiwi
 import Lychee
 import Mandarine
@@ -37,6 +38,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private let cytrusSystem = CytrusSystem()
     private let durianSystem = DurianSystem()
     private let grapeSystem = GrapeSystem()
+    private let guavaSystem = GuavaSystem()
     private let kiwiSystem = KiwiSystem()
     private let lycheeSystem = LycheeSystem()
     private let mandarineSystem = MandarineSystem()
@@ -63,13 +65,15 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
         
+        print(URL.documentsDirectory.path)
+        
         guard let windowScene = scene as? UIWindowScene else {
             return
         }
         
         let gamePopulationManager = GamePopulationManager(cherrySystem, cytrusSystem, durianSystem, grapeSystem,
-                                                          kiwiSystem, lycheeSystem, mandarineSystem, mangoSystem,
-                                                          plumSystem, tomatoSystem)
+                                                          guavaSystem, kiwiSystem, lycheeSystem, mandarineSystem,
+                                                          mangoSystem, plumSystem, tomatoSystem)
         let onboardingFlow = OnboardingFlow(authorizationActors, directoryManager, gamePopulationManager)
         
         window = UIWindow(windowScene: windowScene)
@@ -108,6 +112,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 await grapeSystem.initializeSystem()
                 await setSettingsForGrape()
                 
+                await guavaSystem.initializePaths()
+                await guavaSystem.initializeSystem()
+                
                 await kiwiSystem.initializePaths()
                 await kiwiSystem.initializeSystem()
                 await setSettingsForKiwi()
@@ -118,7 +125,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 await mandarineSystem.initializePaths()
                 await mandarineSystem.initializeMemoryCards()
                 await mandarineSystem.initializeSystem()
-                print("initialise system")
                 
                 await mangoSystem.initializePaths()
                 await mangoSystem.initializeSystem()
@@ -129,6 +135,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 await tomatoSystem.initializePaths()
                 await tomatoSystem.initializeSystem()
                 await setSettingsForTomato()
+                
+                try await directoryManager.scanSystemDirectoriesForInitialLaunch()
                 
                 let session: AVAudioSession = AVAudioSession.sharedInstance()
                 DispatchQueue.global(qos: .background).async {

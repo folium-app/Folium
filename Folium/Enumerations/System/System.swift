@@ -12,6 +12,7 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
     case cytrus = "Cytrus"
     case durian = "Durian"
     case grape = "Grape"
+    case guava = "Guava"
     case kiwi = "Kiwi"
     case lychee = "Lychee"
     case mandarine = "Mandarine"
@@ -29,6 +30,8 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             "WonderSwan"
         case .grape:
             "Nintendo DS"
+        case .guava:
+            "PC Engine"
         case .kiwi:
             "Game Boy"
         case .lychee:
@@ -54,6 +57,8 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             "WS"
         case .grape:
             "DS"
+        case .guava:
+            "PCE"
         case .kiwi:
             "GB"
         case .lychee:
@@ -79,6 +84,8 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             Extension.durian
         case .grape:
             Extension.grape
+        case .guava:
+            Extension.guava
         case .kiwi:
             Extension.kiwi
         case .lychee:
@@ -100,6 +107,7 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
                 .cytrus,
                 .durian,
                 .grape,
+                .guava,
                 .kiwi,
                 .lychee,
                 .mandarine,
@@ -116,6 +124,7 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
         switch self {
         case .cherry,
                 .durian,
+                .guava,
                 .mandarine,
                 .plum:
             false

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E618159030C91F11003E8A29 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E618158F30C91F11003E8A29 /* SharedDependencies */; };
+		E618159330C92A14003E8A29 /* libGuava.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E618158230C91EBB003E8A29 /* libGuava.a */; };
 		E61859FE2FE4B17100D44932 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E69CAA1D2FDC9FC200BCD2F9 /* SharedDependencies */; };
 		E61C017F3053FC5F00F3CE02 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
 		E63119B230703B3300336B06 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B130703B3300336B06 /* AntiqueKit */; };
@@ -85,6 +87,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		E618159430C92A14003E8A29 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E65A97992FD0597F001DDEEE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E618158130C91EBB003E8A29;
+			remoteInfo = Guava;
+		};
 		E61C01803053FC5F00F3CE02 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = E65A97992FD0597F001DDEEE /* Project object */;
@@ -193,6 +202,69 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		E618158030C91EBB003E8A29 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "include/$(PRODUCT_NAME)";
+			dstSubfolder = Product;
+			files = (
+			);
+		};
+		E6337D5230CD34C90013EAE4 /* Copy PlayStation 1 Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/playstation;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy PlayStation 1 Files";
+		};
+		E69155DD30CD3850000CF66B /* Copy ColecoVision Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/colecovision;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy ColecoVision Files";
+		};
+		E69155EA30CD3ACC000CF66B /* Copy WonderSwan Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/wonderswan;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy WonderSwan Files";
+		};
+		E69155F430CD3DE0000CF66B /* Copy PC Engine Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/pcengine;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy PC Engine Files";
+		};
+		E691561830CD41FD000CF66B /* Copy Game Boy Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/gameboy;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy Game Boy Files";
+		};
+		E691561E30CD4227000CF66B /* Copy Game Boy Advance Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/gameboyadvance;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy Game Boy Advance Files";
+		};
+		E691562130CD424B000CF66B /* Copy Nintendo DS(i) Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/nintendods;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy Nintendo DS(i) Files";
+		};
 		E6A286D1300452C100415154 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			dstPath = "";
@@ -205,6 +277,7 @@
 
 /* Begin PBXFileReference section */
 		E6016A1D303FE0EA006F3A06 /* libPlum.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libPlum.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		E618158230C91EBB003E8A29 /* libGuava.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libGuava.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E62C749B2FFCE20100D6760E /* libCytrus.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCytrus.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E63619793048010100C93070 /* libMango.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMango.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E655CB7A2FE73488003DCE2B /* libTomato.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libTomato.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -220,6 +293,34 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E6337D4730CD30400013EAE4 /* Exceptions for "Folium" folder in "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				Resources/system_files/colecovision/bios.col,
+				Resources/system_files/gameboy/cgb_boot.bin,
+				Resources/system_files/gameboy/dmg_boot.bin,
+				Resources/system_files/gameboy/sgb_boot.bin,
+				Resources/system_files/gameboy/sgb2_boot.bin,
+				Resources/system_files/gameboyadvance/gba_bios.bin,
+				Resources/system_files/mastersystem/bios.gg,
+				Resources/system_files/mastersystem/bios.sms,
+				Resources/system_files/nintendods/biosdsi7.bin,
+				Resources/system_files/nintendods/biosdsi9.bin,
+				Resources/system_files/nintendods/biosnds7.bin,
+				Resources/system_files/nintendods/biosnds9.bin,
+				Resources/system_files/nintendods/dsfirmware.bin,
+				Resources/system_files/nintendods/dsifirmware.bin,
+				Resources/system_files/nintendods/dsinand.bin,
+				Resources/system_files/pcengine/gecard.pce,
+				Resources/system_files/pcengine/syscard3.pce,
+				Resources/system_files/playstation/bios.bin,
+				Resources/system_files/wonderswan/bootrom_sc.wsc,
+				Resources/system_files/wonderswan/bootrom.ws,
+				Resources/system_files/wonderswan/bootrom.wsc,
+			);
+			target = E65A97A02FD0597F001DDEEE /* Folium */;
+		};
 		E6520A6B3065D1C300E9F3C7 /* Exceptions for "Dependencies" folder in "Cytrus" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -247,13 +348,6 @@
 				FFmpeg/libswresample.xcframework,
 				FFmpeg/libswscale.xcframework,
 				MoltenVK.xcframework,
-			);
-			target = E65A97A02FD0597F001DDEEE /* Folium */;
-		};
-		E65A97B32FD05980001DDEEE /* Exceptions for "Folium" folder in "Folium" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
 			);
 			target = E65A97A02FD0597F001DDEEE /* Folium */;
 		};
@@ -490,6 +584,67 @@
 				MoltenVK.xcframework,
 			);
 		};
+		E69155D830CD3562000CF66B /* Exceptions for "Folium" folder in "Copy PlayStation 1 Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E6337D5230CD34C90013EAE4 /* Copy PlayStation 1 Files */;
+			membershipExceptions = (
+				Resources/system_files/playstation/bios.bin,
+			);
+		};
+		E69155DF30CD385B000CF66B /* Exceptions for "Folium" folder in "Copy ColecoVision Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E69155DD30CD3850000CF66B /* Copy ColecoVision Files */;
+			membershipExceptions = (
+				Resources/system_files/colecovision/bios.col,
+			);
+		};
+		E69155EC30CD3AFF000CF66B /* Exceptions for "Folium" folder in "Copy WonderSwan Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E69155EA30CD3ACC000CF66B /* Copy WonderSwan Files */;
+			membershipExceptions = (
+				Resources/system_files/wonderswan/bootrom_sc.wsc,
+				Resources/system_files/wonderswan/bootrom.ws,
+				Resources/system_files/wonderswan/bootrom.wsc,
+			);
+		};
+		E69155F630CD3DF3000CF66B /* Exceptions for "Folium" folder in "Copy PC Engine Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E69155F430CD3DE0000CF66B /* Copy PC Engine Files */;
+			membershipExceptions = (
+				Resources/system_files/pcengine/gecard.pce,
+				Resources/system_files/pcengine/syscard3.pce,
+			);
+		};
+		E691561A30CD4215000CF66B /* Exceptions for "Folium" folder in "Copy Game Boy Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E691561830CD41FD000CF66B /* Copy Game Boy Files */;
+			membershipExceptions = (
+				Resources/system_files/gameboy/cgb_boot.bin,
+				Resources/system_files/gameboy/dmg_boot.bin,
+				Resources/system_files/gameboy/sgb_boot.bin,
+				Resources/system_files/gameboy/sgb2_boot.bin,
+			);
+		};
+		E691562030CD4238000CF66B /* Exceptions for "Folium" folder in "Copy Game Boy Advance Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E691561E30CD4227000CF66B /* Copy Game Boy Advance Files */;
+			membershipExceptions = (
+				Resources/system_files/gameboyadvance/gba_bios.bin,
+			);
+		};
+		E691563930CD4529000CF66B /* Exceptions for "Folium" folder in "Copy Nintendo DS(i) Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E691562130CD424B000CF66B /* Copy Nintendo DS(i) Files */;
+			membershipExceptions = (
+				Resources/system_files/nintendods/biosdsi7.bin,
+				Resources/system_files/nintendods/biosdsi9.bin,
+				Resources/system_files/nintendods/biosnds7.bin,
+				Resources/system_files/nintendods/biosnds9.bin,
+				Resources/system_files/nintendods/dsfirmware.bin,
+				Resources/system_files/nintendods/dsifirmware.bin,
+				Resources/system_files/nintendods/dsinand.bin,
+			);
+		};
 /* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -499,6 +654,11 @@
 				E66E929F3082A75900B75BDB /* Exceptions for "Plum" folder in "Plum" target */,
 			);
 			path = Plum;
+			sourceTree = "<group>";
+		};
+		E618158330C91EBB003E8A29 /* Guava */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Guava;
 			sourceTree = "<group>";
 		};
 		E636197A3048010100C93070 /* Mango */ = {
@@ -524,7 +684,14 @@
 		E65A97A32FD0597F001DDEEE /* Folium */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				E65A97B32FD05980001DDEEE /* Exceptions for "Folium" folder in "Folium" target */,
+				E6337D4730CD30400013EAE4 /* Exceptions for "Folium" folder in "Folium" target */,
+				E69155DF30CD385B000CF66B /* Exceptions for "Folium" folder in "Copy ColecoVision Files" phase from "Folium" target */,
+				E691561A30CD4215000CF66B /* Exceptions for "Folium" folder in "Copy Game Boy Files" phase from "Folium" target */,
+				E691562030CD4238000CF66B /* Exceptions for "Folium" folder in "Copy Game Boy Advance Files" phase from "Folium" target */,
+				E691563930CD4529000CF66B /* Exceptions for "Folium" folder in "Copy Nintendo DS(i) Files" phase from "Folium" target */,
+				E69155F630CD3DF3000CF66B /* Exceptions for "Folium" folder in "Copy PC Engine Files" phase from "Folium" target */,
+				E69155D830CD3562000CF66B /* Exceptions for "Folium" folder in "Copy PlayStation 1 Files" phase from "Folium" target */,
+				E69155EC30CD3AFF000CF66B /* Exceptions for "Folium" folder in "Copy WonderSwan Files" phase from "Folium" target */,
 			);
 			path = Folium;
 			sourceTree = "<group>";
@@ -580,6 +747,12 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				E671D47D3065CE7700FD334E /* SharedDependencies in Frameworks */,
+			);
+		};
+		E618157F30C91EBB003E8A29 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				E618159030C91F11003E8A29 /* SharedDependencies in Frameworks */,
 			);
 		};
 		E63619763048010100C93070 /* Frameworks */ = {
@@ -644,6 +817,7 @@
 				E66E89B730828B8900B75BDB /* FontKit in Frameworks */,
 				E6A0FEE83007D7FF006FB733 /* OnboardingKit in Frameworks */,
 				E651DE7F3047ED8B00A6BF11 /* ConstraintKit in Frameworks */,
+				E618159330C92A14003E8A29 /* libGuava.a in Frameworks */,
 				E6A0FEDE3007D7FF006FB733 /* AntiqueKit in Frameworks */,
 				E66E89CE3082A6D800B75BDB /* libMandarine.a in Frameworks */,
 				E6979A512FE6ACA10055FA9D /* FontKit in Frameworks */,
@@ -723,6 +897,7 @@
 				E69E60123050A87D00672845 /* Durian */,
 				E65A97A32FD0597F001DDEEE /* Folium */,
 				E6F139CB2FF04DB700F30081 /* Grape */,
+				E618158330C91EBB003E8A29 /* Guava */,
 				E6F48FA92FF6C0700085C59B /* Kiwi */,
 				E69E5FF430508B7B00672845 /* Lychee */,
 				E69CA8F62FDC9EAF00BCD2F9 /* Mandarine */,
@@ -750,6 +925,7 @@
 				E69E5FD13050696400672845 /* libMesenCE.a */,
 				E69E5FF330508B7B00672845 /* libLychee.a */,
 				E69E60113050A87D00672845 /* libDurian.a */,
+				E618158230C91EBB003E8A29 /* libGuava.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -783,6 +959,27 @@
 			);
 			productName = Plum;
 			productReference = E6016A1D303FE0EA006F3A06 /* libPlum.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		E618158130C91EBB003E8A29 /* Guava */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E618158830C91EBB003E8A29 /* Build configuration list for PBXNativeTarget "Guava" */;
+			buildPhases = (
+				E618157E30C91EBB003E8A29 /* Sources */,
+				E618157F30C91EBB003E8A29 /* Frameworks */,
+				E618158030C91EBB003E8A29 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				E618158330C91EBB003E8A29 /* Guava */,
+			);
+			name = Guava;
+			packageProductDependencies = (
+				E618158F30C91F11003E8A29 /* SharedDependencies */,
+			);
+			productName = Guava;
+			productReference = E618158230C91EBB003E8A29 /* libGuava.a */;
 			productType = "com.apple.product-type.library.static";
 		};
 		E63619783048010100C93070 /* Mango */ = {
@@ -834,8 +1031,15 @@
 			buildPhases = (
 				E65A979D2FD0597F001DDEEE /* Sources */,
 				E65A979E2FD0597F001DDEEE /* Frameworks */,
-				E65A979F2FD0597F001DDEEE /* Resources */,
 				E6A286D1300452C100415154 /* Embed Frameworks */,
+				E6337D4630CD303E0013EAE4 /* Resources */,
+				E69155DD30CD3850000CF66B /* Copy ColecoVision Files */,
+				E691561830CD41FD000CF66B /* Copy Game Boy Files */,
+				E691561E30CD4227000CF66B /* Copy Game Boy Advance Files */,
+				E691562130CD424B000CF66B /* Copy Nintendo DS(i) Files */,
+				E69155F430CD3DE0000CF66B /* Copy PC Engine Files */,
+				E6337D5230CD34C90013EAE4 /* Copy PlayStation 1 Files */,
+				E69155EA30CD3ACC000CF66B /* Copy WonderSwan Files */,
 			);
 			buildRules = (
 			);
@@ -851,6 +1055,7 @@
 				E66E89D63082A6D800B75BDB /* PBXTargetDependency */,
 				E66E89D93082A6D800B75BDB /* PBXTargetDependency */,
 				E66E89DC3082A6D800B75BDB /* PBXTargetDependency */,
+				E618159530C92A14003E8A29 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				E65A97A32FD0597F001DDEEE /* Folium */,
@@ -1086,11 +1291,15 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2710;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2710;
 				TargetAttributes = {
 					E6016A1C303FE0EA006F3A06 = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					E618158130C91EBB003E8A29 = {
+						CreatedOnToolsVersion = 27.3;
+						LastSwiftMigration = 2730;
 					};
 					E63619783048010100C93070 = {
 						CreatedOnToolsVersion = 27.0;
@@ -1152,6 +1361,7 @@
 				E69E60103050A87D00672845 /* Durian */,
 				E65A97A02FD0597F001DDEEE /* Folium */,
 				E6F139C92FF04DB700F30081 /* Grape */,
+				E618158130C91EBB003E8A29 /* Guava */,
 				E6F48FA72FF6C0700085C59B /* Kiwi */,
 				E69E5FF230508B7B00672845 /* Lychee */,
 				E69CA8F42FDC9EAF00BCD2F9 /* Mandarine */,
@@ -1164,7 +1374,7 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		E65A979F2FD0597F001DDEEE /* Resources */ = {
+		E6337D4630CD303E0013EAE4 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -1173,6 +1383,11 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		E6016A19303FE0EA006F3A06 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		E618157E30C91EBB003E8A29 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
 			);
@@ -1235,6 +1450,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		E618159530C92A14003E8A29 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E618158130C91EBB003E8A29 /* Guava */;
+			targetProxy = E618159430C92A14003E8A29 /* PBXContainerItemProxy */;
+		};
 		E61C01813053FC5F00F3CE02 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = E69E5FD03050696400672845 /* MesenCE */;
@@ -1365,6 +1585,65 @@
 				USER_HEADER_SEARCH_PATHS = (
 					"$(SOURCE_ROOT)/Plum/System",
 					"$(SOURCE_ROOT)/Plum/System/include",
+				);
+			};
+			name = Release;
+		};
+		E618158630C91EBB003E8A29 /* Debug configuration for PBXNativeTarget "Guava" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z3ZEABYY6P;
+				GCC_C_LANGUAGE_STANDARD = gnu23;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SOURCE_ROOT)/Guava/bridge.h";
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				USER_HEADER_SEARCH_PATHS = (
+					"$(SOURCE_ROOT)/MesenCE/System",
+					"$(SOURCE_ROOT)/MesenCE/System/Core",
+				);
+			};
+			name = Debug;
+		};
+		E618158730C91EBB003E8A29 /* Release configuration for PBXNativeTarget "Guava" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z3ZEABYY6P;
+				GCC_C_LANGUAGE_STANDARD = gnu23;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SOURCE_ROOT)/Guava/bridge.h";
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				USER_HEADER_SEARCH_PATHS = (
+					"$(SOURCE_ROOT)/MesenCE/System",
+					"$(SOURCE_ROOT)/MesenCE/System/Core",
 				);
 			};
 			name = Release;
@@ -1502,7 +1781,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1527,7 +1806,7 @@
 					"@executable_path/Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "";
-				MARKETING_VERSION = 2.2;
+				MARKETING_VERSION = 2.4;
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.antique.Folium-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1553,7 +1832,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1578,7 +1857,7 @@
 					"@executable_path/Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "";
-				MARKETING_VERSION = 2.2;
+				MARKETING_VERSION = 2.4;
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.antique.Folium-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2267,6 +2546,14 @@
 			);
 			defaultConfigurationName = Release;
 		};
+		E618158830C91EBB003E8A29 /* Build configuration list for PBXNativeTarget "Guava" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E618158630C91EBB003E8A29 /* Debug configuration for PBXNativeTarget "Guava" */,
+				E618158730C91EBB003E8A29 /* Release configuration for PBXNativeTarget "Guava" */,
+			);
+			defaultConfigurationName = Release;
+		};
 		E636197D3048010100C93070 /* Build configuration list for PBXNativeTarget "Mango" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -2393,6 +2680,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		E618158F30C91F11003E8A29 /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
+			productName = SharedDependencies;
+		};
 		E63119B130703B3300336B06 /* AntiqueKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AntiqueKit;

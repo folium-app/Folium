@@ -36,6 +36,10 @@ enum Extension : String {
     case nds = "nds"
     nonisolated static let grape: [Extension] = [.dsi, .nds]
     
+    // Guava (PC Engine)
+    case pce = "pce"
+    nonisolated static let guava: [Extension] = [.pce]
+    
     // Kiwi - (Nintendo - Game Boy, Nintendo - Game Boy Color)
     case gb = "gb"
     case gbc = "gbc"

@@ -247,16 +247,16 @@ class CherryMPController : ControlsController {
         }
         configureCommonConstraints()
         
-        let isPad: Bool = UIDevice.current.userInterfaceIdiom == .pad
+        let isPad: Bool = traitCollection.userInterfaceIdiom == .pad
 #if targetEnvironment(simulator)
         view.addConstraints(isPad ? constraints.pad.portrait : constraints.phone.portrait)
 #else
-        guard let windowScene: UIWindowScene else {
+        guard view.window != nil else {
             view.addConstraints(isPad ? constraints.pad.portrait : constraints.phone.portrait)
             return
         }
         
-        if windowScene.effectiveGeometry.interfaceOrientation.isPortrait {
+        if view.bounds.height > view.bounds.width {
             view.addConstraints(isPad ? constraints.pad.portrait : constraints.phone.portrait)
         } else {
             view.addConstraints(isPad ? constraints.pad.landscape : constraints.phone.landscape)
@@ -296,7 +296,7 @@ extension CherryMPController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 stackView.bottom.constraint(equalTo: view.salg.bottom, constant: -20.0),
                 stackView.centerX.constraint(equalTo: view.salg.centerX)

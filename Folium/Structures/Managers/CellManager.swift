@@ -35,6 +35,12 @@ struct CellManager {
             }
         }
         
+        static func guavaCell(viewController: GamesController) -> UICollectionView.CellRegistration<GuavaCell, GuavaGame> {
+            UICollectionView.CellRegistration { cell, indexPath, itemIdentifier in
+                cell.configureCell(with: itemIdentifier, controller: viewController)
+            }
+        }
+        
         static func kiwiCell(viewController: GamesController) -> UICollectionView.CellRegistration<KiwiCell, KiwiGame> {
             UICollectionView.CellRegistration { cell, indexPath, itemIdentifier in
                 cell.configureCell(with: itemIdentifier, controller: viewController)

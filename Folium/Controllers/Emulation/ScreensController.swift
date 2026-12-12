@@ -76,8 +76,10 @@ class ScreensController : UIViewController {
     var usedForMultiplayer: Bool = false
     var system: System = .cytrus
     
+    // TODO: Modernization - Consider adopting prefersInterfaceOrientationLocked (iOS 26+)
+    // as the modern replacement for orientation locking via supportedInterfaceOrientations.
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
-        UIDevice.current.userInterfaceIdiom == .pad ? .portrait : .allButUpsideDown
+        traitCollection.userInterfaceIdiom == .pad ? .portrait : .allButUpsideDown
     }
     
     override func viewDidLoad() {
@@ -123,6 +125,11 @@ class ScreensController : UIViewController {
                 secondaryBackgroundRenderingView = UIImageView()
                 
                 system = .grape
+            case is GuavaGame:
+                primaryRenderingView = UIImageView()
+                primaryBackgroundRenderingView = UIImageView()
+                
+                system = .guava
             case is KiwiGame:
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
@@ -299,28 +306,28 @@ class ScreensController : UIViewController {
             game = tabController.game
         }
         
-        guard let windowScene: UIWindowScene, let tabController: TabController = tabBarController as? TabController else {
+        guard let tabController: TabController = tabBarController as? TabController else {
             return
         }
         
         if #available(iOS 18.0, *) {
-            tabController.setTabBarHidden(windowScene.effectiveGeometry.interfaceOrientation.isLandscape, animated: true)
+            tabController.setTabBarHidden(self.view.bounds.width > self.view.bounds.height, animated: true)
         }
     }
     
     override func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
         super.viewWillTransition(to: size, with: coordinator)
-        guard let windowScene: UIWindowScene, let tabController: TabController = tabBarController as? TabController else {
+        guard let tabController: TabController = tabBarController as? TabController else {
             return
         }
         
-        let isPad: Bool = UIDevice.current.userInterfaceIdiom == .pad
+        let isPad: Bool = traitCollection.userInterfaceIdiom == .pad
         coordinator.animate { context in } completion: { context in
             if #available(iOS 18.0, *) {
-                tabController.setTabBarHidden(windowScene.effectiveGeometry.interfaceOrientation.isLandscape, animated: true)
+                tabController.setTabBarHidden(self.view.bounds.width > self.view.bounds.height, animated: true)
             }
             
-            if windowScene.effectiveGeometry.interfaceOrientation.isPortrait {
+            if self.view.bounds.height > self.view.bounds.width {
                 self.view.removeConstraints(isPad ? self.constraints.pad.landscape : self.constraints.phone.landscape)
                 self.view.addConstraints(isPad ? self.constraints.pad.portrait : self.constraints.phone.portrait)
             } else {
@@ -508,7 +515,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
@@ -549,7 +556,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.centerY, constant: -26.0),
@@ -603,7 +610,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
@@ -644,7 +651,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.centerY, constant: -26.0),
@@ -691,12 +698,52 @@ extension ScreensController {
         }
     }
     
+    func configureConstraintsForGuava() {
+        guard let primaryBackgroundRenderingView: UIView else {
+            return
+        }
+        
+        if traitCollection.userInterfaceIdiom == .pad {
+            constraints.pad.portrait.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
+                primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
+                primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -46.0),
+                primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
+                                                                 multiplier: calculateAspectRatio(for: .guava, isPortrait: true))
+            ])
+            
+            constraints.pad.landscape.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
+                primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
+                                                                multiplier: calculateAspectRatio(for: .guava, isPortrait: false)),
+                primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
+            ])
+        } else {
+            constraints.phone.portrait.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 26.0),
+                primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -26.0),
+                primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
+                                                                 multiplier: calculateAspectRatio(for: .guava, isPortrait: true))
+            ])
+            
+            constraints.phone.landscape.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
+                primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
+                                                                multiplier: calculateAspectRatio(for: .guava, isPortrait: false)),
+                primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
+            ])
+        }
+    }
+    
     func configureConstraintsForKiwi() {
         guard let primaryBackgroundRenderingView: UIView else {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
@@ -736,7 +783,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
@@ -776,7 +823,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
@@ -816,7 +863,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
@@ -856,7 +903,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
@@ -896,7 +943,7 @@ extension ScreensController {
             return
         }
         
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if traitCollection.userInterfaceIdiom == .pad {
             constraints.pad.portrait.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),

@@ -11,6 +11,7 @@ import Cytrus
 import Durian
 import GameController
 import Grape
+import Guava
 import Kiwi
 import Lychee
 import Mandarine
@@ -84,6 +85,16 @@ class ControlsController : ScreensController {
     
     func release(button: GrapeButton, using grapeSystem: GrapeSystem) {
         grapeSystem.release(button: button)
+    }
+    
+    
+    // MARK: Guava (PCE)
+    func press(button: GuavaButton, using guavaSystem: GuavaSystem) {
+        guavaSystem.press(button: button)
+    }
+    
+    func release(button: GuavaButton, using guavaSystem: GuavaSystem) {
+        guavaSystem.release(button: button)
     }
     
     
