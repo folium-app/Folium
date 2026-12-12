@@ -636,13 +636,9 @@
 			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
 			buildPhase = E691562130CD424B000CF66B /* Copy Nintendo DS(i) Files */;
 			membershipExceptions = (
-				Resources/system_files/nintendods/biosdsi7.bin,
-				Resources/system_files/nintendods/biosdsi9.bin,
 				Resources/system_files/nintendods/biosnds7.bin,
 				Resources/system_files/nintendods/biosnds9.bin,
 				Resources/system_files/nintendods/dsfirmware.bin,
-				Resources/system_files/nintendods/dsifirmware.bin,
-				Resources/system_files/nintendods/dsinand.bin,
 			);
 		};
 /* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
