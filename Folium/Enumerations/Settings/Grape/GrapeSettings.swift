@@ -61,7 +61,7 @@ enum GrapeSettingsItems : String, CaseIterable {
                              secondaryTitle: secondaryTitle,
                              values: [
                                 "DS" : 0,
-                                "DSi" : 1
+                                // "DSi" : 1
                              ],
                              selectedValue: UserDefaults.standard.integer(forKey: rawValue),
                              action: {},
