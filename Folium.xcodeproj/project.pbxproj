@@ -11,6 +11,13 @@
 		E618159330C92A14003E8A29 /* libGuava.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E618158230C91EBB003E8A29 /* libGuava.a */; };
 		E61859FE2FE4B17100D44932 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E69CAA1D2FDC9FC200BCD2F9 /* SharedDependencies */; };
 		E61C017F3053FC5F00F3CE02 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
+		E631111630D122B800C410C7 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111530D122B800C410C7 /* AntiqueKit */; };
+		E631111830D122B800C410C7 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111730D122B800C410C7 /* ColourKit */; };
+		E631111A30D122B800C410C7 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111930D122B800C410C7 /* ConstraintKit */; };
+		E631111C30D122B800C410C7 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111B30D122B800C410C7 /* ExtensionsKit */; };
+		E631111E30D122B800C410C7 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111D30D122B800C410C7 /* FontKit */; };
+		E631112030D122B800C410C7 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111F30D122B800C410C7 /* OnboardingKit */; };
+		E631112230D122B800C410C7 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631112130D122B800C410C7 /* SettingsKit */; };
 		E63119B230703B3300336B06 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B130703B3300336B06 /* AntiqueKit */; };
 		E63119B430703B3300336B06 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B330703B3300336B06 /* ColourKit */; };
 		E63119B630703B3300336B06 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B530703B3300336B06 /* ConstraintKit */; };
@@ -34,13 +41,6 @@
 		E656E9A83006F6D60061EA22 /* libseekable_format in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A73006F6D60061EA22 /* libseekable_format */; };
 		E656E9AA3006F6D60061EA22 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A93006F6D60061EA22 /* libzstd */; };
 		E656E9AC3006F6D60061EA22 /* libzstdwrapper in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9AB3006F6D60061EA22 /* libzstdwrapper */; };
-		E66E89AF30828B8900B75BDB /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E66E89AE30828B8900B75BDB /* AntiqueKit */; };
-		E66E89B130828B8900B75BDB /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E66E89B030828B8900B75BDB /* ColourKit */; };
-		E66E89B330828B8900B75BDB /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E66E89B230828B8900B75BDB /* ConstraintKit */; };
-		E66E89B530828B8900B75BDB /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E66E89B430828B8900B75BDB /* ExtensionsKit */; };
-		E66E89B730828B8900B75BDB /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E66E89B630828B8900B75BDB /* FontKit */; };
-		E66E89B930828B8900B75BDB /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E66E89B830828B8900B75BDB /* OnboardingKit */; };
-		E66E89BB30828B8900B75BDB /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E66E89BA30828B8900B75BDB /* SettingsKit */; };
 		E66E89BC3082A6D800B75BDB /* libCherry.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E67922CC30286E7700B556A8 /* libCherry.a */; };
 		E66E89BF3082A6D800B75BDB /* libCytrus.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E62C749B2FFCE20100D6760E /* libCytrus.a */; };
 		E66E89C23082A6D800B75BDB /* libDurian.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E60113050A87D00672845 /* libDurian.a */; };
@@ -305,13 +305,9 @@
 				Resources/system_files/gameboyadvance/gba_bios.bin,
 				Resources/system_files/mastersystem/bios.gg,
 				Resources/system_files/mastersystem/bios.sms,
-				Resources/system_files/nintendods/biosdsi7.bin,
-				Resources/system_files/nintendods/biosdsi9.bin,
 				Resources/system_files/nintendods/biosnds7.bin,
 				Resources/system_files/nintendods/biosnds9.bin,
 				Resources/system_files/nintendods/dsfirmware.bin,
-				Resources/system_files/nintendods/dsifirmware.bin,
-				Resources/system_files/nintendods/dsinand.bin,
 				Resources/system_files/pcengine/gecard.pce,
 				Resources/system_files/pcengine/syscard3.pce,
 				Resources/system_files/playstation/bios.bin,
@@ -774,43 +770,42 @@
 				E6979A552FE6ACA10055FA9D /* SettingsKit in Frameworks */,
 				E66E89D73082A6D800B75BDB /* libPlum.a in Frameworks */,
 				E6A0FEE03007D7FF006FB733 /* ColourKit in Frameworks */,
-				E66E89BB30828B8900B75BDB /* SettingsKit in Frameworks */,
+				E631111C30D122B800C410C7 /* ExtensionsKit in Frameworks */,
+				E631111830D122B800C410C7 /* ColourKit in Frameworks */,
 				E64840AC3002E668007BDFFA /* libzstdwrapper in Frameworks */,
 				E63119BA30703B3300336B06 /* FontKit in Frameworks */,
 				E63119BC30703B3300336B06 /* OnboardingKit in Frameworks */,
 				E671D46B3065CE3100FD334E /* SharedDependencies in Frameworks */,
 				E63119B630703B3300336B06 /* ConstraintKit in Frameworks */,
 				E6979A4D2FE6ACA10055FA9D /* ConstraintKit in Frameworks */,
-				E66E89B330828B8900B75BDB /* ConstraintKit in Frameworks */,
 				E651DE873047ED8B00A6BF11 /* SettingsKit in Frameworks */,
 				E66E89DA3082A6D800B75BDB /* libTomato.a in Frameworks */,
 				E63119BE30703B3300336B06 /* SettingsKit in Frameworks */,
 				E66E89C83082A6D800B75BDB /* libKiwi.a in Frameworks */,
-				E66E89AF30828B8900B75BDB /* AntiqueKit in Frameworks */,
 				E6A0FEE63007D7FF006FB733 /* FontKit in Frameworks */,
 				E651DE853047ED8B00A6BF11 /* OnboardingKit in Frameworks */,
 				E6A0FEE43007D7FF006FB733 /* ExtensionsKit in Frameworks */,
 				E6A0FEE23007D7FF006FB733 /* ConstraintKit in Frameworks */,
 				E66E89BF3082A6D800B75BDB /* libCytrus.a in Frameworks */,
 				E66E89CB3082A6D800B75BDB /* libLychee.a in Frameworks */,
+				E631111A30D122B800C410C7 /* ConstraintKit in Frameworks */,
+				E631111630D122B800C410C7 /* AntiqueKit in Frameworks */,
+				E631112030D122B800C410C7 /* OnboardingKit in Frameworks */,
 				E6C462C42FE4B0AA004E5B57 /* SharedDependencies in Frameworks */,
 				E66E89C53082A6D800B75BDB /* libGrape.a in Frameworks */,
 				E66E89C23082A6D800B75BDB /* libDurian.a in Frameworks */,
 				E651DE7B3047ED8B00A6BF11 /* AntiqueKit in Frameworks */,
 				E6A29C0C300455E200415154 /* SharedDependencies in Frameworks */,
 				E6A01B90300444F800804CD4 /* SharedDependencies in Frameworks */,
-				E66E89B130828B8900B75BDB /* ColourKit in Frameworks */,
 				E656E9A23006F6CC0061EA22 /* libseekable_format in Frameworks */,
 				E6979A4B2FE6ACA10055FA9D /* ColourKit in Frameworks */,
 				E6979A4F2FE6ACA10055FA9D /* ExtensionsKit in Frameworks */,
 				E6A0FEEA3007D7FF006FB733 /* SettingsKit in Frameworks */,
 				E651DE7D3047ED8B00A6BF11 /* ColourKit in Frameworks */,
-				E66E89B530828B8900B75BDB /* ExtensionsKit in Frameworks */,
-				E66E89B930828B8900B75BDB /* OnboardingKit in Frameworks */,
+				E631111E30D122B800C410C7 /* FontKit in Frameworks */,
 				E651DE833047ED8B00A6BF11 /* FontKit in Frameworks */,
 				E651DE813047ED8B00A6BF11 /* ExtensionsKit in Frameworks */,
 				E656E9A63006F6CC0061EA22 /* libzstdwrapper in Frameworks */,
-				E66E89B730828B8900B75BDB /* FontKit in Frameworks */,
 				E6A0FEE83007D7FF006FB733 /* OnboardingKit in Frameworks */,
 				E651DE7F3047ED8B00A6BF11 /* ConstraintKit in Frameworks */,
 				E618159330C92A14003E8A29 /* libGuava.a in Frameworks */,
@@ -822,6 +817,7 @@
 				E63119B830703B3300336B06 /* ExtensionsKit in Frameworks */,
 				E64840A83002E668007BDFFA /* libseekable_format in Frameworks */,
 				E64840AA3002E668007BDFFA /* libzstd in Frameworks */,
+				E631112230D122B800C410C7 /* SettingsKit in Frameworks */,
 				E63119B430703B3300336B06 /* ColourKit in Frameworks */,
 				E66E89BC3082A6D800B75BDB /* libCherry.a in Frameworks */,
 				E656E9A43006F6CC0061EA22 /* libzstd in Frameworks */,
@@ -1096,13 +1092,13 @@
 				E63119B930703B3300336B06 /* FontKit */,
 				E63119BB30703B3300336B06 /* OnboardingKit */,
 				E63119BD30703B3300336B06 /* SettingsKit */,
-				E66E89AE30828B8900B75BDB /* AntiqueKit */,
-				E66E89B030828B8900B75BDB /* ColourKit */,
-				E66E89B230828B8900B75BDB /* ConstraintKit */,
-				E66E89B430828B8900B75BDB /* ExtensionsKit */,
-				E66E89B630828B8900B75BDB /* FontKit */,
-				E66E89B830828B8900B75BDB /* OnboardingKit */,
-				E66E89BA30828B8900B75BDB /* SettingsKit */,
+				E631111530D122B800C410C7 /* AntiqueKit */,
+				E631111730D122B800C410C7 /* ColourKit */,
+				E631111930D122B800C410C7 /* ConstraintKit */,
+				E631111B30D122B800C410C7 /* ExtensionsKit */,
+				E631111D30D122B800C410C7 /* FontKit */,
+				E631111F30D122B800C410C7 /* OnboardingKit */,
+				E631112130D122B800C410C7 /* SettingsKit */,
 			);
 			productName = Folium;
 			productReference = E65A97A12FD0597F001DDEEE /* Folium.app */;
@@ -1345,7 +1341,7 @@
 			packageReferences = (
 				E656E9A03006F6CC0061EA22 /* XCRemoteSwiftPackageReference "zstd" */,
 				E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */,
-				E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */,
+				E631111430D122B800C410C7 /* XCLocalSwiftPackageReference "../AntiqueKit" */,
 			);
 			preferredProjectObjectVersion = 110;
 			productRefGroup = E65A97A22FD0597F001DDEEE /* Products */;
@@ -1777,7 +1773,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1828,7 +1824,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2648,20 +2644,19 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		E631111430D122B800C410C7 /* XCLocalSwiftPackageReference "../AntiqueKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../AntiqueKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		E656E9A03006F6CC0061EA22 /* XCRemoteSwiftPackageReference "zstd" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/jarrodnorwell/zstd";
 			requirement = {
 				branch = dev;
-				kind = branch;
-			};
-		};
-		E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/jarrodnorwell/AntiqueKit";
-			requirement = {
-				branch = main;
 				kind = branch;
 			};
 		};
@@ -2680,6 +2675,34 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
 			productName = SharedDependencies;
+		};
+		E631111530D122B800C410C7 /* AntiqueKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AntiqueKit;
+		};
+		E631111730D122B800C410C7 /* ColourKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ColourKit;
+		};
+		E631111930D122B800C410C7 /* ConstraintKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ConstraintKit;
+		};
+		E631111B30D122B800C410C7 /* ExtensionsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ExtensionsKit;
+		};
+		E631111D30D122B800C410C7 /* FontKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FontKit;
+		};
+		E631111F30D122B800C410C7 /* OnboardingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OnboardingKit;
+		};
+		E631112130D122B800C410C7 /* SettingsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SettingsKit;
 		};
 		E63119B130703B3300336B06 /* AntiqueKit */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -2778,41 +2801,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E656E9A03006F6CC0061EA22 /* XCRemoteSwiftPackageReference "zstd" */;
 			productName = libzstdwrapper;
-		};
-		E66E89AE30828B8900B75BDB /* AntiqueKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = AntiqueKit;
-		};
-		E66E89B030828B8900B75BDB /* ColourKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = ColourKit;
-		};
-		E66E89B230828B8900B75BDB /* ConstraintKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = ConstraintKit;
-		};
-		E66E89B430828B8900B75BDB /* ExtensionsKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = ExtensionsKit;
-		};
-		E66E89B630828B8900B75BDB /* FontKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = FontKit;
-		};
-		E66E89B830828B8900B75BDB /* OnboardingKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = OnboardingKit;
-		};
-		E66E89BA30828B8900B75BDB /* SettingsKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E66E89AD30828B8900B75BDB /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = SettingsKit;
 		};
 		E671D46A3065CE3100FD334E /* SharedDependencies */ = {
 			isa = XCSwiftPackageProductDependency;

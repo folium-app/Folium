@@ -172,7 +172,48 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     private func initializeUserDefaultsWithDefaultValues() {
+        if !userDefaults.bool(forKey: "folium.2.4.4.resetAllSettings"), let bundleIdentifier = Bundle.main.bundleIdentifier {
+            userDefaults.removePersistentDomain(forName: bundleIdentifier)
+            userDefaults.set(true, forKey: "folium.2.4.4.resetAllSettings")
+        }
+        
         let systemsWithDefaultValues: [System : [String : Any]] = [
+            .durian : [
+                "consoleModel" : 0,
+                "useBootrom" : false,
+                
+                "blendFrames" : false,
+                "disableSprites" : false,
+                
+                "hideBackgroundLayerScreen1" : false,
+                "hideBackgroundLayerScreen2" : false,
+                
+                "lcdAdjustColors" : false,
+                "lcdShowIcons" : false,
+                
+                "audioMode" : 0,
+                
+                "channel1Volume" : 100,
+                "channel2Volume" : 100,
+                "channel3Volume" : 100,
+                "channel4Volume" : 100,
+                "channel5Volume" : 100
+            ],
+            .grape : [
+                "consoleModel" : 0,
+                "externalBIOS" : true,
+                
+                "dsiNAND" : "",
+                
+                "batteryLevelOkay" : true,
+                
+                "batteryLevel" : 100,
+                "batteryCharging" : false,
+                
+                "skipBootScreen" : true
+            ]
+            
+            /*
             .cytrus : [
                 "asyncFilesystemOperations" : true,
                 "asyncPresentation" : true,
@@ -268,11 +309,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 "blendFrames" : true,
                 "frameSkipping" : false
             ]
+             */
         ]
         
         let applicationDefaultValues : [String : Any] = [
-            "autoResumeOnForeground" : false,
-            "defaultSystemForLibrary" : "Cherry"
+            "defaultSystemForLibrary" : 2
         ]
         
         for (system, defaultValues) in systemsWithDefaultValues {
@@ -291,6 +332,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     func setSettingsForCytrus() async {
+        /*
         await SettingsHeaders.cytrusHeaders.asyncForEach { header in
             await CytrusSettingsItems.settings(header).asyncForEach { item in
                 guard let settingForCytrus: (setting: cytrus.SETTING, type: Any.Type) = CytrusSettingsItems.settings[item] else {
@@ -309,54 +351,67 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 }
             }
         }
+         */
     }
     
     func setSettingsForDurian() async {
-        let settingsForDurian: [DurianSettingsItems : (setting: durian.SETTING, type: Any.Type)] = [
-            .consoleModel : (durian.SETTING.CONSOLE_MODEL, Int.self)
-        ]
-        
-        await SettingsHeaders.grapeHeaders.asyncForEach { header in
-            await DurianSettingsItems.settings(header).asyncForEach { item in
-                guard let settingForDurian: (setting: durian.SETTING, type: Any.Type) = settingsForDurian[item] else {
-                    return
-                }
-                
-                switch settingForDurian.type {
-                case is Int.Type:
-                    _ = await durianSystem.setSetting(setting: settingForDurian.setting, value: UserDefaults.standard.integer(forKey: item.rawValue))
-                default:
-                    break
-                }
+        for setting in DurianSettingsItems.allCases {
+            switch setting {
+            case .consoleModel:
+                await durianSystem.setSetting(setting: .MODEL, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .useBootrom:
+                await durianSystem.setSetting(setting: .USE_BOOTROM, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .blendFrames:
+                await durianSystem.setSetting(setting: .BLEND_FRAMES, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .lcdAdjustColors:
+                await durianSystem.setSetting(setting: .LCD_ADJUST_COLORS, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .lcdShowIcons:
+                await durianSystem.setSetting(setting: .LCD_SHOW_ICONS, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .hideBackgroundLayerScreen1:
+                await durianSystem.setSetting(setting: .HIDE_BACKGROUND_LAYERS, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .hideBackgroundLayerScreen2:
+                await durianSystem.setSetting(setting: .HIDE_BACKGROUND_LAYERS, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 1)
+            case .disableSprites:
+                await durianSystem.setSetting(setting: .DISABLE_SPRITES, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .audioMode:
+                await durianSystem.setSetting(setting: .AUDIO_MODE, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .channel1Volume:
+                await durianSystem.setSetting(setting: .CHANNEL_VOLUME, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .channel2Volume:
+                await durianSystem.setSetting(setting: .CHANNEL_VOLUME, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 1)
+            case .channel3Volume:
+                await durianSystem.setSetting(setting: .CHANNEL_VOLUME, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 2)
+            case .channel4Volume:
+                await durianSystem.setSetting(setting: .CHANNEL_VOLUME, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 3)
+            case .channel5Volume:
+                await durianSystem.setSetting(setting: .CHANNEL_VOLUME, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 4)
             }
         }
     }
     
     func setSettingsForGrape() async {
-        let settingsForGrape: [GrapeSettingsItems : (setting: grape.SETTING, type: Any.Type)] = [
-            .skipBootScreen : (grape.SETTING.SKIP_BOOT_SCREEN, Bool.self),
-            .consoleModel : (grape.SETTING.CONSOLE_MODEL, Int.self)
-        ]
-        
-        await SettingsHeaders.grapeHeaders.asyncForEach { header in
-            await GrapeSettingsItems.settings(header).asyncForEach { item in
-                guard let settingForGrape: (setting: grape.SETTING, type: Any.Type) = settingsForGrape[item] else {
-                    return
-                }
-                
-                switch settingForGrape.type {
-                case is Bool.Type:
-                    _ = await grapeSystem.setSetting(setting: settingForGrape.setting, value: UserDefaults.standard.bool(forKey: item.rawValue))
-                case is Int.Type:
-                    _ = await grapeSystem.setSetting(setting: settingForGrape.setting, value: UserDefaults.standard.integer(forKey: item.rawValue))
-                default:
-                    break
-                }
+        for setting in GrapeSettingsItems.allCases {
+            switch setting {
+            case .consoleModel:
+                await grapeSystem.setSetting(setting: .MODEL, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .externalBIOS:
+                await grapeSystem.setSetting(setting: .EXTERNAL_BIOS, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .dsiNAND:
+                break // TODO
+            case .dsBatteryLevelOkay:
+                await grapeSystem.setSetting(setting: .DS_BATTERY, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .dsiBatteryLevel:
+                await grapeSystem.setSetting(setting: .DSI_BATTERY_LEVEL, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .dsiBatteryCharging:
+                await grapeSystem.setSetting(setting: .DSI_BATTERY_CHARGING, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .skipBootScreen:
+                await grapeSystem.setSetting(setting: .SKIP_BOOT_SCREEN, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
             }
         }
     }
     
     func setSettingsForKiwi() async {
+        /*
         let settingsForKiwi: [KiwiSettingsItems : kiwi.SETTING] = [
             .adjustColours : kiwi.SETTING.ADJUST_COLOURS,
             .blendFrames : kiwi.SETTING.BLEND_FRAMES
@@ -371,9 +426,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 _ = await kiwiSystem.setSetting(setting: settingForKiwi, value: UserDefaults.standard.value(forKey: item.rawValue))
             }
         }
+         */
     }
     
     func setSettingsForMandarine() {
+        /*
         let settingsForMandarine: [MandarineSettingsItems : mandarine.SETTING] = [
             .extendedMemory : mandarine.SETTING.EXTENDED_MEMORY,
             .forceNTSC : mandarine.SETTING.FORCE_NTSC,
@@ -408,9 +465,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 }
             }
         }
+         */
     }
     
     func setSettingsForTomato() async {
+        /*
         let settingsForTomato: [TomatoSettingsItems : tomato.SETTING] = [
             .skipBootScreen : tomato.SETTING.SKIP_BOOT_SCREEN,
             
@@ -428,5 +487,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 _ = await tomatoSystem.setSetting(setting: settingForTomato, value: UserDefaults.standard.value(forKey: item.rawValue))
             }
         }
+         */
     }
 }

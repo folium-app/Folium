@@ -21,29 +21,29 @@ enum SelectedSnapshot : Int {
          plum,
          tomato
     
-    static func from(string: String) -> SelectedSnapshot? {
-        switch string {
-        case "Cherry":
+    static func from(integer: Int) -> SelectedSnapshot? {
+        switch integer {
+        case 0:
             SelectedSnapshot.cherry
-        case "Cytrus":
+        case 1:
             SelectedSnapshot.cytrus
-        case "Durian":
+        case 2:
             SelectedSnapshot.durian
-        case "Grape":
+        case 3:
             SelectedSnapshot.grape
-        case "Guava":
+        case 4:
             SelectedSnapshot.guava
-        case "Kiwi":
+        case 5:
             SelectedSnapshot.kiwi
-        case "Lychee":
+        case 6:
             SelectedSnapshot.lychee
-        case "Mandarine":
+        case 7:
             SelectedSnapshot.mandarine
-        case "Mango":
+        case 8:
             SelectedSnapshot.mango
-        case "Plum":
+        case 9:
             SelectedSnapshot.plum
-        case "Tomato":
+        case 10:
             SelectedSnapshot.tomato
         default:
             nil

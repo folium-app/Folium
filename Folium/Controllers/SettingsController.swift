@@ -6,6 +6,619 @@
 //
 
 import SettingsKit
+import UIKit
+
+import Durian
+import Grape
+
+typealias SettingsDataSource = UICollectionViewDiffableDataSource<SettingSection, SettingsItem>
+typealias SettingsSnapshot = NSDiffableDataSourceSnapshot<SettingSection, SettingsItem>
+
+final class SettingsController : UICollectionViewController {
+    var dataSource: SettingsDataSource?
+    
+    var applicationSnapshot, durianSnapshot, grapeSnapshot: SettingsSnapshot?
+    
+    var selectedSnapshot: SelectedSnapshot = .application {
+        didSet {
+            if let dataSource {
+                let snapshot: SettingsSnapshot? = switch selectedSnapshot {
+                case .application:
+                    applicationSnapshot
+                case .cherry:
+                    nil
+                case .cytrus:
+                    nil
+                case .durian:
+                    durianSnapshot
+                case .grape:
+                    grapeSnapshot
+                case .guava:
+                    nil
+                case .kiwi:
+                    nil
+                case .lychee:
+                    nil
+                case .mandarine:
+                    nil
+                case .mango:
+                    nil
+                case .plum:
+                    nil
+                case .tomato:
+                    nil
+                }
+                
+                if let snapshot {
+                    if #available(iOS 26.0, *) {
+                        navigationItem.largeSubtitle = selectedSnapshot.system?.console ?? selectedSnapshot.string
+                        navigationItem.subtitle = navigationItem.largeSubtitle
+                    }
+                    
+                    Task.detached {
+                        await dataSource.apply(snapshot)
+                    }
+                }
+            }
+        }
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        if let navigationController {
+            navigationController.navigationBar.prefersLargeTitles = true
+        }
+        
+        if #available(iOS 26.0, *) {
+            navigationItem.largeTitle = "Settings"
+            navigationItem.title = navigationItem.largeTitle
+        } else {
+            navigationItem.title = "Settings"
+        }
+        
+        navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "ellipsis"), menu: UIMenu(children: [
+            UIMenu(options: .displayInline, children: [
+                UIAction(title: "Application", image: UIImage(systemName: "app.grid")) { action in
+                    self.selectedSnapshot = .application
+                }
+            ]),
+            UIMenu(title: "Bandai", image: UIImage(systemName: "cpu"), children: [
+                UIAction(title: "WonderSwan", subtitle: "+ WonderSwan Color") { action in
+                    self.selectedSnapshot = .durian
+                }
+            ]),
+            UIMenu(title: "Coleco", image: UIImage(systemName: "cpu"), children: [
+                UIAction(title: "ColecoVision", attributes: .disabled) { action in
+                    self.selectedSnapshot = .cherry
+                }
+            ]),
+            UIMenu(title: "Nintendo", image: UIImage(systemName: "cpu"), children: [
+                UIAction(title: "3DS", subtitle: "+ New 3DS", attributes: .disabled) { action in
+                    self.selectedSnapshot = .cytrus
+                },
+                UIAction(title: "DS", subtitle: "+ DSi") { action in
+                    self.selectedSnapshot = .grape
+                },
+                UIAction(title: "Game Boy", subtitle: "+ Game Boy Color", attributes: .disabled) { action in
+                    self.selectedSnapshot = .kiwi
+                },
+                UIAction(title: "Game Boy Advance", attributes: .disabled) { action in
+                    self.selectedSnapshot = .tomato
+                },
+                UIAction(title: "Nintendo Entertainment System", attributes: .disabled) { action in
+                    self.selectedSnapshot = .mango
+                },
+                UIAction(title: "Super Nintendo Entertainment System", attributes: .disabled) { action in
+                    self.selectedSnapshot = .lychee
+                }
+            ]),
+            UIMenu(title: "SEGA", image: UIImage(systemName: "cpu"), children: [
+                UIAction(title: "Genesis", subtitle: "+ Mega Drive", attributes: .disabled) { action in
+                    self.selectedSnapshot = .plum
+                }
+            ]),
+            UIMenu(title: "Sony", image: UIImage(systemName: "cpu"), children: [
+                UIAction(title: "PlayStation 1", attributes: .disabled) { action in
+                    self.selectedSnapshot = .mandarine
+                }
+            ])
+        ]))
+        
+        navigationItem.style = .browser
+        view.backgroundColor = .systemBackground
+        
+        var configuration: UICollectionLayoutListConfiguration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+        configuration.headerMode = .supplementary
+        configuration.trailingSwipeActionsConfigurationProvider = { indexPath in
+            var actions: [UIContextualAction] = []
+            
+            if let dataSource = self.dataSource {
+                if let item = dataSource.itemIdentifier(for: indexPath) {
+                    var title = ""
+                    var message: String? = ""
+                    
+                    switch item {
+                    case .boolean(let setting):
+                        title = setting.title
+                        message = setting.description
+                    case .integer(let setting):
+                        title = setting.title
+                        message = setting.description
+                    case .selection(let setting):
+                        title = setting.title
+                        message = setting.description
+                    default:
+                        break
+                    }
+                    
+                    if !title.isEmpty, let message, !message.isEmpty {
+                        let contextualAction = UIContextualAction(style: .normal, title: nil) { action, view, completion in
+                            let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+                            alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel) { action in
+                                completion(true)
+                            })
+                            self.present(alertController, animated: true)
+                        }
+                        contextualAction.backgroundColor = .systemBlue
+                        contextualAction.image = UIImage(systemName: "info")
+                        actions.append(contextualAction)
+                    }
+                    
+                    let resetContextualAction = UIContextualAction(style: .destructive, title: nil) { action, view, completion in
+                        let alertController = UIAlertController(title: "Reset \(title)", message: "Resets the \(title) setting to its default value", preferredStyle: .alert)
+                        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel) { action in
+                            completion(true)
+                        })
+                        alertController.addAction(UIAlertAction(title: "Reset", style: .destructive, handler: { action in
+                            completion(true)
+                        }))
+                        self.present(alertController, animated: true)
+                    }
+                    resetContextualAction.backgroundColor = .systemRed
+                    resetContextualAction.image = UIImage(systemName: "arrow.counterclockwise")
+                    // actions.append(resetContextualAction)
+                }
+            }
+            
+            return UISwipeActionsConfiguration(actions: actions)
+        }
+        
+        collectionView.collectionViewLayout = UICollectionViewCompositionalLayout.list(using: configuration)
+        
+        let headerCellRegistration = UICollectionView.SupplementaryRegistration<UICollectionViewListCell>(elementKind: UICollectionView.elementKindSectionHeader) { supplementaryView, elementKind, indexPath in
+            var contentConfiguration = UIListContentConfiguration.extraProminentInsetGroupedHeader()
+            
+            if let dataSource = self.dataSource {
+                let snapshot = dataSource.snapshot()
+                let section = snapshot.sectionIdentifiers[indexPath.section]
+                if section.visible {
+                    contentConfiguration.text = section.title
+                    contentConfiguration.secondaryText = section.secondaryTitle
+                }
+            }
+            
+            supplementaryView.contentConfiguration = contentConfiguration
+        }
+        
+        let filePickerCellRegistration = DefaultCells.filePickerCellRegistration
+        let booleanCellRegistration = DefaultCells.booleanCellRegistration
+        let inputIntegerCellRegistration = DefaultCells.inputIntegerCellRegistration
+        let selectionCellRegistration = DefaultCells.selectionCellRegistration
+        let tapCellRegistration = DefaultCells.tapCellRegistration
+        
+        dataSource = UICollectionViewDiffableDataSource(collectionView: collectionView) { collectionView, indexPath, itemIdentifier in
+            switch itemIdentifier {
+            // case .empty(_):
+            //     nil
+            case .filePicker(let setting):
+                collectionView.dequeueConfiguredReusableCell(using: filePickerCellRegistration, for: indexPath, item: setting)
+            case .boolean(let setting):
+                collectionView.dequeueConfiguredReusableCell(using: booleanCellRegistration, for: indexPath, item: setting)
+            case .double(_):
+                nil
+            case .float(_):
+                nil
+            case .integer(let setting):
+                collectionView.dequeueConfiguredReusableCell(using: inputIntegerCellRegistration, for: indexPath, item: setting)
+            case .string(_):
+                nil
+            case .segmented(_):
+                nil
+            case .selection(let setting):
+                collectionView.dequeueConfiguredReusableCell(using: selectionCellRegistration, for: indexPath, item: setting)
+            case .tap(let setting):
+                collectionView.dequeueConfiguredReusableCell(using: tapCellRegistration, for: indexPath, item: setting)
+            }
+        }
+        
+        if let dataSource {
+            dataSource.supplementaryViewProvider = { collectionView, elementKind, indexPath in
+                collectionView.dequeueConfiguredReusableSupplementary(using: headerCellRegistration, for: indexPath)
+            }
+            
+            // if let ss = SelectedSnapshot.from(integer: UserDefaults.standard.integer(forKey: "folium.defaultSystemForLibrary")) {
+            //     selectedSnapshot = ss
+            // }
+            
+            populate()
+            
+            NotificationCenter.default.addObserver(forName: NSNotification.Name("extraFeaturesStatusDidChange"),
+                                                   object: nil,
+                                                   queue: .main) { notification in
+                if let result = notification.object as? Bool {
+                    Task.detached {
+                        if let dataSource = await self.dataSource {
+                            if case .tap(var setting) = await dataSource.itemIdentifier(for: IndexPath(item: 0, section: 0)) {
+                                setting.color = result ? .systemGreen : .tintColor
+                                setting.title = result ? "Purchased" : "Purchase"
+                                
+                                await self.update(setting: setting, newValue: result, indexPath: IndexPath(item: 0, section: 0))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+extension SettingsController {
+    func populate() {
+        guard let dataSource else {
+            return
+        }
+        
+        applicationSnapshot = SettingsSnapshot()
+        guard var applicationSnapshot else {
+            return
+        }
+        
+        generateSnapshot(for: &applicationSnapshot, with: [
+            .premiumExtraFeatures,
+            .applicationGeneral
+        ], type: ApplicationSettingsItems.self)
+        self.applicationSnapshot = applicationSnapshot
+        
+        durianSnapshot = SettingsSnapshot()
+        guard var durianSnapshot else {
+            return
+        }
+        
+        generateSnapshot(for: &durianSnapshot, with: [
+            .coreGeneral,
+            .graphicsGeneral,
+            .durianGraphicsBackgroundLayers,
+            .durianGraphicsLCD,
+            .soundGeneral,
+            .durianSoundVolume
+        ], type: DurianSettingsItems.self)
+        self.durianSnapshot = durianSnapshot
+        
+        grapeSnapshot = SettingsSnapshot()
+        guard var grapeSnapshot else {
+            return
+        }
+        
+        generateSnapshot(for: &grapeSnapshot, with: [
+            .coreGeneral,
+            // .filesystemGeneral,
+            .systemGeneral,
+            .grapeSystemDSi,
+            .grapeSystemStartup
+        ], type: GrapeSettingsItems.self)
+        self.grapeSnapshot = grapeSnapshot
+        
+        if #available(iOS 26.0, *) {
+            navigationItem.largeSubtitle = selectedSnapshot.system?.console ?? selectedSnapshot.string
+            navigationItem.subtitle = navigationItem.largeSubtitle
+        }
+        
+        Task {
+            switch selectedSnapshot {
+            case .application:
+                await dataSource.apply(applicationSnapshot)
+            case .durian:
+                await dataSource.apply(durianSnapshot)
+            case .grape:
+                await dataSource.apply(grapeSnapshot)
+            default:
+                break
+            }
+        }
+    }
+    
+    func generateSnapshot<T>(for snapshot: inout SettingsSnapshot, with sections: [SettingSection], type: T.Type) {
+        snapshot.appendSections(sections)
+        
+        snapshot.sectionIdentifiers.forEach { section in
+            switch T.self {
+            case is ApplicationSettingsItems.Type:
+                snapshot.appendItems(ApplicationSettingsItems.settings(for: section).map { item in
+                    item.configuredSetting(controller: self, delegate: self)
+                }, toSection: section)
+            case is DurianSettingsItems.Type:
+                snapshot.appendItems(DurianSettingsItems.settings(for: section).map { item in
+                    item.configuredSetting(controller: self, delegate: self)
+                }, toSection: section)
+            case is GrapeSettingsItems.Type:
+                snapshot.appendItems(GrapeSettingsItems.settings(for: section).map { item in
+                    item.configuredSetting(controller: self, delegate: self)
+                }, toSection: section)
+            default:
+                break
+            }
+        }
+    }
+    
+    override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        collectionView.deselectItem(at: indexPath, animated: true)
+        if let dataSource {
+            let item = dataSource.itemIdentifier(for: indexPath)
+            if case .tap(let setting) = item {
+                setting.handler(self)
+            } else {
+                var title: String?
+                var message: String?
+                
+                switch item {
+                case .integer(let setting):
+                    title = setting.title
+                    message = setting.description
+                    
+                    if var message, !message.isEmpty {
+                        message = message.trimmingCharacters(in: .whitespacesAndNewlines)
+                        message.append("\n\n")
+                        message.append("Minimum: \(setting.min), Maximum: \(setting.max)")
+                    } else {
+                       message = "Minimum: \(setting.min), Maximum: \(setting.max)"
+                    }
+                default:
+                    break
+                }
+                
+                let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+                alertController.addTextField { textField in
+                    textField.keyboardType = .decimalPad
+                    textField.placeholder = "Enter value"
+                }
+                alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+                alertController.addAction(UIAlertAction(title: "Save", style: .default) { action in
+                    if let textFields = alertController.textFields, let textField = textFields.first {
+                        switch item {
+                        case .integer(let setting):
+                            if let text = textField.text, !text.isEmpty, let value = Int(text) {
+                                if value >= setting.min, value <= setting.max {
+                                    UserDefaults.standard.set(value, forKey: setting.key)
+                                    
+                                    self.didChange(inputInteger: setting, with: value, at: indexPath)
+                                } else {
+                                    let alertController = UIAlertController(title: "Invalid Value", message: "Entered value is not within the minimum and maximum values", preferredStyle: .alert)
+                                    alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+                                    self.present(alertController, animated: true)
+                                }
+                            }
+                        default:
+                            break
+                        }
+                    }
+                })
+                alertController.preferredAction = alertController.actions.last
+                present(alertController, animated: true)
+            }
+        }
+    }
+}
+
+extension SettingsController : SettingsDelegate {
+    nonisolated var id: UUID { UUID() }
+    
+    nonisolated func didChange(boolean setting: BooleanSetting, with newValue: Bool, at index: IndexPath) {
+        UserDefaults.standard.set(newValue, forKey: setting.key)
+        Task.detached {
+            guard let tabController = await self.tabBarController as? TabController else {
+                return
+            }
+            
+            switch await self.selectedSnapshot {
+            case .durian:
+                for item in DurianSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        switch item {
+                        case .hideBackgroundLayerScreen1:
+                            await tabController.gamePopulationManager.durianSystem.setSetting(setting: await item.setting, value: newValue, index: 0)
+                        case .hideBackgroundLayerScreen2:
+                            await tabController.gamePopulationManager.durianSystem.setSetting(setting: await item.setting, value: newValue, index: 1)
+                        default:
+                            await tabController.gamePopulationManager.durianSystem.setSetting(setting: await item.setting, value: newValue)
+                        }
+                    }
+                }
+            case .grape:
+                for item in GrapeSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        await tabController.gamePopulationManager.grapeSystem.setSetting(setting: await item.setting, value: newValue)
+                    }
+                }
+            default:
+                break
+            }
+        }
+        
+        Task {
+            await MainActor.run {
+                collectionView.deselectItem(at: index, animated: true)
+            }
+            
+            await update(setting: setting, newValue: newValue, indexPath: index)
+        }
+    }
+    
+    nonisolated func didChange(inputInteger setting: InputIntegerSetting, with newValue: Int, at index: IndexPath) {
+        UserDefaults.standard.set(newValue, forKey: setting.key)
+        Task.detached {
+            guard let tabController = await self.tabBarController as? TabController else {
+                return
+            }
+            
+            switch await self.selectedSnapshot {
+            case .durian:
+                for item in DurianSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        await tabController.gamePopulationManager.durianSystem.setSetting(setting: await item.setting, value: newValue)
+                    }
+                }
+            case .grape:
+                for item in GrapeSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        await tabController.gamePopulationManager.grapeSystem.setSetting(setting: await item.setting, value: newValue)
+                    }
+                }
+            default:
+                break
+            }
+        }
+        
+        Task {
+            await MainActor.run {
+                collectionView.deselectItem(at: index, animated: true)
+            }
+
+            await update(setting: setting, newValue: newValue, indexPath: index)
+        }
+    }
+    
+    nonisolated func didChange(selection setting: SelectionSetting, with newValue: Int, at index: IndexPath) {
+        UserDefaults.standard.set(newValue, forKey: setting.key)
+        Task.detached {
+            guard let tabController = await self.tabBarController as? TabController else {
+                return
+            }
+            
+            switch await self.selectedSnapshot {
+            case .durian:
+                for item in DurianSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        await tabController.gamePopulationManager.durianSystem.setSetting(setting: await item.setting, value: newValue)
+                    }
+                }
+            case .grape:
+                for item in GrapeSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        await tabController.gamePopulationManager.grapeSystem.setSetting(setting: await item.setting, value: newValue)
+                    }
+                }
+            default:
+                break
+            }
+        }
+        
+        Task {
+            await MainActor.run {
+                collectionView.deselectItem(at: index, animated: true)
+            }
+
+            await update(setting: setting, newValue: newValue, indexPath: index)
+            
+            // TODO: make this cleaner
+            if let dataSource = await self.dataSource, setting.key == "grape.consoleModel" {
+                let index = IndexPath(item: 0, section: 1)
+                if let section = await dataSource.sectionIdentifier(for: index.section) {
+                    var snapshot = await dataSource.snapshot()
+                    let items = snapshot.itemIdentifiers(inSection: section)
+                    
+                    guard items.indices.contains(index.item), case .filePicker(var filePickerSetting) = items[index.item] else {
+                        return
+                    }
+
+                    let oldItem = items[index.item]
+
+                    filePickerSetting.enabled = UserDefaults.standard.integer(forKey: GrapeSettingsItems.consoleModel.rawValue) == 1
+
+                    let newItem = SettingsItem.filePicker(filePickerSetting)
+
+                    snapshot.deleteItems([oldItem])
+
+                    if index.item + 1 < items.count {
+                        snapshot.insertItems([newItem], beforeItem: items[index.item + 1])
+                    } else {
+                        snapshot.appendItems([newItem], toSection: section)
+                    }
+                    
+                    snapshot.reconfigureItems([newItem])
+                    
+                    await dataSource.apply(snapshot)
+                }
+            }
+        }
+    }
+    
+    private func update<T, V>(setting: T, newValue: V, indexPath: IndexPath) async {
+        guard let dataSource, let section = dataSource.sectionIdentifier(for: indexPath.section) else {
+            return
+        }
+        
+        var snapshot = dataSource.snapshot()
+        let items = snapshot.itemIdentifiers(inSection: section)
+
+        guard items.indices.contains(indexPath.item) else {
+            return
+        }
+        
+        var settingsItem: SettingsItem?
+        switch setting {
+        case var booleanSetting as BooleanSetting:
+            let old = items[indexPath.item]
+
+            if let bool = newValue as? Bool {
+                booleanSetting.value = bool
+            }
+
+            settingsItem = .boolean(booleanSetting)
+
+            snapshot.deleteItems([old])
+        case var integerSetting as InputIntegerSetting:
+            let old = items[indexPath.item]
+
+            if let int = newValue as? Int {
+                integerSetting.value = int
+            }
+
+            settingsItem = .integer(integerSetting)
+
+            snapshot.deleteItems([old])
+        case var selectionSetting as SelectionSetting:
+            let old = items[indexPath.item]
+
+            if let int = newValue as? Int {
+                selectionSetting.value = int
+            }
+
+            settingsItem = .selection(selectionSetting)
+
+            snapshot.deleteItems([old])
+        default:
+            break
+        }
+        
+        guard let settingsItem else {
+            return
+        }
+        
+        if indexPath.item + 1 < items.count {
+            snapshot.insertItems([settingsItem], beforeItem: items[indexPath.item + 1])
+        } else {
+            snapshot.appendItems([settingsItem], toSection: section)
+        }
+        
+        snapshot.reconfigureItems([settingsItem])
+
+        await dataSource.apply(snapshot)
+    }
+}
+
+
+/*
+import SettingsKit
 import StoreKit
 import UIKit
 
@@ -271,8 +884,8 @@ class SettingsController : UICollectionViewController {
                     item.setting(self)
                 }, toSection: header)
             case is DurianSettingsItems.Type:
-                snapshot.appendItems(DurianSettingsItems.settings(header).map { item in
-                    item.setting(self)
+                snapshot.appendItems(DurianSettingsItems.settings(for: header).map { item in
+                    item.configuredSetting(with: self)
                 }, toSection: header)
             case is GrapeSettingsItems.Type:
                 snapshot.appendItems(GrapeSettingsItems.settings(header).map { item in
@@ -325,7 +938,8 @@ class SettingsController : UICollectionViewController {
         
         generateSnapshot(for: &durianSnapshot, with: [
             .coreGeneral,
-            .graphicsGeneral
+            .graphicsGeneral,
+            .soundGeneral
         ], type: DurianSettingsItems.self)
         self.durianSnapshot = durianSnapshot
         
@@ -534,6 +1148,8 @@ extension SettingsController : SettingDelegate {
                 }
             }
         case .durian:
+            break
+            /*
             Task {
                 switch item {
                 case let boolSetting as BoolSetting:
@@ -567,6 +1183,7 @@ extension SettingsController : SettingDelegate {
                     break
                 }
             }
+             */
         case .grape:
             Task {
                 switch item {
@@ -690,3 +1307,4 @@ extension SettingsController : SettingDelegate {
         }
     }
 }
+*/

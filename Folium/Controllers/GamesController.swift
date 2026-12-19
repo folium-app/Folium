@@ -187,7 +187,7 @@ class GamesController : UICollectionViewController {
                                         self.selectedSnapshot = .lychee
                                     }
                                 ]),
-                                UIAction(title: "PC Engine") { action in
+                                UIAction(title: "PC Engine", image: UIImage(systemName: "cpu")) { action in
                                     self.selectedSnapshot = .guava
                                 },
                                 UIMenu(title: "SEGA", image: UIImage(systemName: "cpu"), children: [
@@ -346,8 +346,7 @@ class GamesController : UICollectionViewController {
             collectionView.dequeueConfiguredReusableSupplementary(using: supplementaryCell, for: indexPath)
         }
         
-        if let defaultSystemForLibrary: String = UserDefaults.standard.string(forKey: "folium.defaultSystemForLibrary"),
-           let ss: SelectedSnapshot = SelectedSnapshot.from(string: defaultSystemForLibrary) {
+        if let ss = SelectedSnapshot.from(integer: UserDefaults.standard.integer(forKey: "folium.defaultSystemForLibrary")) {
             selectedSnapshot = ss
         }
         
@@ -355,7 +354,7 @@ class GamesController : UICollectionViewController {
             await populateGames()
         }
         
-        if !UserDefaults.standard.bool(forKey: "folium.2.4.1.whatsNewComplete") {
+        if !UserDefaults.standard.bool(forKey: "folium.2.4.4.whatsNewComplete") {
             let whatsNewController: WhatsNewController = WhatsNewController()
             whatsNewController.modalPresentationStyle = .overFullScreen
             present(whatsNewController, animated: true)

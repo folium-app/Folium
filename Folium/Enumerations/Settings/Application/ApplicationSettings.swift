@@ -2,9 +2,270 @@
 //  ApplicationSettingsItems.swift
 //  Folium
 //
-//  Created by Jarrod Norwell on 7/6/2026.
+//  Created by Jarrod Norwell on 19/12/2026.
 //
 
+import ExtensionsKit
+import FontKit
+import Foundation
+import OnboardingKit
+import SettingsKit
+import StoreKit
+import UIKit
+
+struct Purchase {
+    enum PurchaseError: Error {
+        case failed
+        case refunded
+    }
+    
+    static func purchase(productID: String) async throws -> Transaction {
+        let products = try await Product.products(for: [productID])
+        
+        guard let product = products.first else {
+            throw PurchaseError.failed
+        }
+        
+        let result = try await product.purchase()
+        
+        switch result {
+        case .success(let verification):
+            switch verification {
+            case .verified(let transaction):
+                // A revoked transaction should not grant access.
+                guard transaction.revocationDate == nil else {
+                    await transaction.finish()
+                    throw PurchaseError.refunded
+                }
+                
+                await transaction.finish()
+                return transaction
+                
+            case .unverified:
+                throw PurchaseError.failed
+            }
+            
+        case .userCancelled:
+            throw CancellationError()
+            
+        case .pending:
+            // The purchase hasn't completed yet.
+            throw PurchaseError.failed
+            
+        @unknown default:
+            throw PurchaseError.failed
+        }
+    }
+}
+
+enum ApplicationSettingsItems : String, CaseIterable {
+    case purchaseExtraFeatures = "folium.purchaseExtraFeatures"
+    case restoreExtraFeatures = "folium.restoreExtraFeatures"
+    
+    case defaultSystemForLibrary = "folium.defaultSystemForLibrary"
+    
+    var description: String? {
+        switch self {
+        case .purchaseExtraFeatures:
+            nil
+        case .restoreExtraFeatures:
+            nil
+        case .defaultSystemForLibrary:
+            nil
+        }
+    }
+    
+    var title: String {
+        switch self {
+        case .purchaseExtraFeatures:
+            UserDefaults.standard.bool(forKey: "extraFeaturesPurchased") ? "Purchased" : "Purchase"
+        case .restoreExtraFeatures:
+            "Restore"
+        case .defaultSystemForLibrary:
+            "Default System"
+        }
+    }
+    
+    var secondaryTitle: String? {
+        switch self {
+        case .purchaseExtraFeatures:
+            nil
+        case .restoreExtraFeatures:
+            nil
+        case .defaultSystemForLibrary:
+            nil
+        }
+    }
+    
+    func configuredSetting(controller: UIViewController, delegate: any SettingsDelegate? = nil) -> SettingsItem {
+        switch self {
+        case .purchaseExtraFeatures:
+                .tap(TapSetting(color: UserDefaults.standard.bool(forKey: "extraFeaturesPurchased") ? .systemGreen : .tintColor,
+                                controller: controller,
+                                handler: { controller in
+                    if UserDefaults.standard.bool(forKey: "extraFeaturesPurchased") {
+                        return
+                    }
+                    
+                    func purchase(_ completionHandler: @escaping () -> Void) async {
+                        do {
+                            _ = try await Purchase.purchase(productID: "00000003")
+                            UserDefaults.standard.set(true, forKey: "extraFeaturesPurchased")
+                            NotificationCenter.default.post(name: NSNotification.Name("extraFeaturesStatusDidChange"), object: true)
+                        } catch {
+                            UserDefaults.standard.set(false, forKey: "extraFeaturesPurchased")
+                            NotificationCenter.default.post(name: NSNotification.Name("extraFeaturesStatusDidChange"), object: false)
+                        }
+                        completionHandler()
+                    }
+                    
+                    var viewController: OBControllerWithList {
+                        let image: UIImage? = UIImage(systemName: "plus")
+                        
+                        let labelConfiguration: LabelConfiguration = LabelConfiguration(alignment: .left,
+                                                                                        color: .label,
+                                                                                        font: UIFont.bold(from: .compatibleExtraLargeTitle),
+                                                                                        text: "Extra Features")
+                        
+                        let secondaryLabelConfiguration: LabelConfiguration = LabelConfiguration(alignment: .left,
+                                                                                                 color: .secondaryLabel,
+                                                                                                 font: UIFont.regular(from: .body),
+                                                                                                 text: "Access extra features not integral to the functionality of the app or emulation with more to be added")
+                        
+                        let buttons: [(UIButton.Configuration, @MainActor (UIViewController) async -> Void)] = [
+                            (UIButton.Configuration.configuration(.large, .capsule, nil, "Cancel"), { controller in
+                                onMainThread {
+                                    controller.dismiss(animated: true)
+                                }
+                            }),
+                            (UIButton.Configuration.configuration(.large, .capsule, nil, "Purchase",
+                                                                  .large, .tintColor, inverseColor: true), { controller in
+                                                                      _ = Task {
+                                                                          await purchase {
+                                                                              onMainThread {
+                                                                                  controller.dismiss(animated: true)
+                                                                              }
+                                                                          }
+                                                                      }
+                            })
+                        ]
+                        
+                        let cells: [String : [CellConfiguration]] = [
+                            "Peer To Peer" : [
+                                CellConfiguration(image: UIImage(systemName: "house"),
+                                                  labels: (
+                                                    LabelConfiguration(alignment: .left,
+                                                                       color: .label,
+                                                                       font: UIFont.regular(from: .headline),
+                                                                       text: "Local"),
+                                                    nil,
+                                                    LabelConfiguration(alignment: .left,
+                                                                       color: .secondaryLabel,
+                                                                       font: UIFont.regular(from: .subheadline),
+                                                                       text: "Keep everything safe and secure with direct device-to-device transfers over the local area network")
+                                                  )),
+                                CellConfiguration(image: UIImage(systemName: "gauge.with.dots.needle.100percent"),
+                                                  labels: (
+                                                    LabelConfiguration(alignment: .left,
+                                                                       color: .label,
+                                                                       font: UIFont.regular(from: .headline),
+                                                                       text: "Performant"),
+                                                    nil,
+                                                    LabelConfiguration(alignment: .left,
+                                                                       color: .secondaryLabel,
+                                                                       font: UIFont.regular(from: .subheadline),
+                                                                       text: "Lag will never be an issue with the app only sending button input and image data between devices")
+                                                  ))
+                            ]
+                        ]
+                        
+                        let configuration: OBControllerWithListConfiguration  = OBControllerWithListConfiguration(image: image,
+                                                                                                                  textConfiguration: labelConfiguration,
+                                                                                                                  secondaryConfiguration: secondaryLabelConfiguration,
+                                                                                                                  tertiaryConfiguration: nil,
+                                                                                                                  buttons: buttons,
+                                                                                                                  cells: cells)
+                        
+                        let viewController: OBControllerWithList = OBControllerWithList(configuration: configuration)
+                        viewController.modalPresentationStyle = .overFullScreen
+                        return viewController
+                    }
+                    
+                    controller.present(viewController, animated: true)
+                },
+                                key: rawValue,
+                                title: title,
+                                style: .inverted,
+                                delegate: delegate))
+        case .restoreExtraFeatures:
+                .tap(TapSetting(controller: controller,
+                                handler: { controller in
+                    _ = Task {
+                        var result: Bool = false
+                        
+                        try await AppStore.sync()
+                        for await entitlement in Transaction.currentEntitlements {
+                            guard case .verified(let transaction) = entitlement else {
+                                continue
+                            }
+                            
+                            result = transaction.revocationDate.isNil
+                            UserDefaults.standard.set(result, forKey: "extraFeaturesPurchased")
+                            NotificationCenter.default.post(name: NSNotification.Name("extraFeaturesStatusDidChange"), object: result)
+                            
+                            await transaction.finish()
+                        }
+                        
+                        var title: String = "Success"
+                        var message: String = "Extra Features have successfully been restored"
+                        
+                        switch result {
+                        case false:
+                            title = "Failure"
+                            message = "Extra Features have not been restored"
+                        case true:
+                            break
+                        }
+                        
+                        let alertController: UIAlertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+                        alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+                        controller.present(alertController, animated: true)
+                    }
+                },
+                                key: rawValue,
+                                title: title,
+                                delegate: delegate))
+        case .defaultSystemForLibrary:
+                .selection(SelectionSetting(values: System.allCases.enumerated().map { index, system in
+                    SelectionSetting.Selection(index: index, title: system.consoleShort)
+                },
+                                            value: UserDefaults.standard.integer(forKey: rawValue),
+                                            key: rawValue,
+                                            title: title,
+                                            description: description,
+                                            secondaryTitle: secondaryTitle,
+                                            delegate: delegate))
+        }
+    }
+    
+    static func settings(for section: SettingSection) -> [ApplicationSettingsItems] {
+        switch section {
+        case .premiumExtraFeatures:
+            [
+                .purchaseExtraFeatures,
+                .restoreExtraFeatures
+            ]
+        case .applicationGeneral:
+            [
+                .defaultSystemForLibrary
+            ]
+        default:
+            []
+        }
+    }
+}
+
+/*
 import ColourKit
 import ExtensionsKit
 import FontKit
@@ -317,3 +578,4 @@ enum ApplicationSettingsItems : String, CaseIterable {
         }
     }
 }
+*/

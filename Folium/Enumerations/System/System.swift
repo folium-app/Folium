@@ -56,7 +56,7 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
         case .durian:
             "WS"
         case .grape:
-            "DS"
+            "NDS"
         case .guava:
             "PCE"
         case .kiwi:
@@ -68,7 +68,7 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
         case .mango:
             "NES"
         case .plum:
-            "GEN"
+            "GEN & MD"
         case .tomato:
             "GBA"
         }

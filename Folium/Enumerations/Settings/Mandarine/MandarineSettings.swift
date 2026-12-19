@@ -5,6 +5,7 @@
 //  Created by Jarrod Norwell on 7/6/2026.
 //
 
+/*
 import Foundation
 import SettingsKit
 
@@ -235,3 +236,4 @@ enum MandarineSettingsItems : String, CaseIterable {
         }
     }
 }
+*/
