@@ -38,28 +38,28 @@ class GrapeController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(preferredElementSize: .medium, children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard let grapeGame: GrapeGame = self.game as? GrapeGame else {
+                                        guard case .grape(let item) = self.item else {
                                             completion([])
                                             return
                                         }
                                         
                                         Task {
                                             completion([
-                                                UIAction.async(title: await grapeGame.grapeSystem.paused ? "Resume" : "Pause",
-                                                               image: UIImage(systemName: await grapeGame.grapeSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                   if await grapeGame.grapeSystem.paused {
-                                                                       await grapeGame.grapeSystem.set(change: true, isPaused: false)
+                                                UIAction.async(title: await item.actorSystem.paused ? "Resume" : "Pause",
+                                                               image: UIImage(systemName: await item.actorSystem.paused ? "play.fill" : "pause.fill")) { action in
+                                                                   if await item.actorSystem.paused {
+                                                                       await item.actorSystem.set(change: true, isPaused: false)
                                                                    } else {
-                                                                       await grapeGame.grapeSystem.set(change: true, isPaused: true)
+                                                                       await item.actorSystem.set(change: true, isPaused: true)
                                                                    }
                                                 },
                                                 UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                    await grapeGame.grapeSystem.stop()
+                                                    await item.actorSystem.stop()
                                                     
-                                                    self.game = nil
+                                                    self.item = nil
                                                     
                                                     if let tabController: TabController = self.tabBarController as? TabController {
-                                                        tabController.game = nil
+                                                        tabController.item = nil
                                                         
                                                         tabController.selectedIndex = .gamesController
                                                         tabController.switchEmulationController(with: NoEmulationController())
@@ -245,21 +245,21 @@ class GrapeController : ControlsController {
     
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        guard let grapeGame: GrapeGame = game as? GrapeGame else {
+        guard case .grape(let item) = self.item else {
             return
         }
         
         Task {
-            if await grapeGame.grapeSystem.running {
+            if await item.actorSystem.running {
                 return
             }
             
-            await grapeGame.grapeSystem.insertDisc(at: grapeGame.details.fileURL)
+            await item.actorSystem.insertDisc(at: item.fileDetails.url)
             
-            await grapeGame.grapeSystem.set(change: true, isRunning: true)
+            await item.actorSystem.set(change: true, isRunning: true)
             
-            await grapeGame.grapeSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
-            grapeGame.grapeSystem.videoBuffer { context, pointer, secondaryPointer in
+            await item.actorSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
+            item.actorSystem.videoBuffer { context, pointer, secondaryPointer in
                 guard let context, let pointer, let secondaryPointer else {
                     return
                 }
@@ -270,13 +270,13 @@ class GrapeController : ControlsController {
                       let secondaryImageView: UIImageView = viewController.primaryBackgroundRenderingView as? UIImageView,
                       let tertiaryImageView: UIImageView = viewController.secondaryRenderingView as? UIImageView,
                       let quaternaryImageView: UIImageView = viewController.secondaryBackgroundRenderingView as? UIImageView,
-                      let game: GrapeGame = viewController.game as? GrapeGame else {
+                      case .grape(let item) = viewController.item else {
                     return
                 }
                 
                 Task { @MainActor in
-                    let height: Int32 = await game.grapeSystem.framebufferHeight
-                    let width: Int32 = await game.grapeSystem.framebufferWidth
+                    let height: Int32 = await item.actorSystem.framebufferHeight
+                    let width: Int32 = await item.actorSystem.framebufferWidth
                     
                     let primaryCGImage: CGImage? = CGImage.from(rgba32: pointer, width: width, height: height)
                     let secondaryCGImage: CGImage? = CGImage.from(rgba32: secondaryPointer, width: width, height: height)
@@ -293,38 +293,38 @@ class GrapeController : ControlsController {
                 }
             }
             
-            await grapeGame.grapeSystem.start()
+            await item.actorSystem.start()
         }
     }
     
     func press(button: GrapeButton) {
-        guard let grapeGame: GrapeGame = game as? GrapeGame else {
+        guard case .grape(let item) = self.item else {
             return
         }
         
-        press(button: button, using: grapeGame.grapeSystem)
+        press(button: button, using: item.actorSystem)
     }
     
     func release(button: GrapeButton) {
-        guard let grapeGame: GrapeGame = game as? GrapeGame else {
+        guard case .grape(let item) = self.item else {
             return
         }
         
-        release(button: button, using: grapeGame.grapeSystem)
+        release(button: button, using: item.actorSystem)
     }
     
     override func applicationStateDidChange(_ applicationState: ApplicationState) async {
-        guard let grapeGame: GrapeGame = game as? GrapeGame else {
+        guard case .grape(let item) = self.item else {
             return
         }
         
         switch applicationState {
         case .backgrounded,
                 .disconnected:
-            await grapeGame.grapeSystem.set(change: true, isPaused: true)
+            await item.actorSystem.set(change: true, isPaused: true)
         case .foregrounded:
             if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
-                await grapeGame.grapeSystem.set(change: true, isPaused: false)
+                await item.actorSystem.set(change: true, isPaused: false)
             }
         }
     }
@@ -426,7 +426,7 @@ class GrapeController : ControlsController {
 extension GrapeController {
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
-        guard let grapeGame: GrapeGame = game as? GrapeGame else {
+        guard case .grape(let item) = self.item else {
             return
         }
         
@@ -441,24 +441,24 @@ extension GrapeController {
         let mappedY = (locationInView.y / viewSize.height) * 192
         
         Task {
-            await grapeGame.grapeSystem.touchBegan(x: UInt16(mappedX), y: UInt16(mappedY))
+            await item.actorSystem.touchBegan(x: UInt16(mappedX), y: UInt16(mappedY))
         }
     }
     
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesEnded(touches, with: event)
-        guard let grapeGame: GrapeGame = game as? GrapeGame else {
+        guard case .grape(let item) = self.item else {
             return
         }
         
         Task {
-            await grapeGame.grapeSystem.touchEnded()
+            await item.actorSystem.touchEnded()
         }
     }
     
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesMoved(touches, with: event)
-        guard let grapeGame: GrapeGame = game as? GrapeGame else {
+        guard case .grape(let item) = self.item else {
             return
         }
         
@@ -473,7 +473,7 @@ extension GrapeController {
         let mappedY = (locationInView.y / viewSize.height) * 192
         
         Task {
-            await grapeGame.grapeSystem.touchMoved(x: UInt16(mappedX), y: UInt16(mappedY))
+            await item.actorSystem.touchMoved(x: UInt16(mappedX), y: UInt16(mappedY))
         }
     }
 }

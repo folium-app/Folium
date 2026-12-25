@@ -7,86 +7,97 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		E618159030C91F11003E8A29 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E618158F30C91F11003E8A29 /* SharedDependencies */; };
-		E618159330C92A14003E8A29 /* libGuava.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E618158230C91EBB003E8A29 /* libGuava.a */; };
+		E60D403130DDC98900626F12 /* libVionBridge.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6DCA18830DC7EBF00BA973C /* libVionBridge.a */; };
 		E61859FE2FE4B17100D44932 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E69CAA1D2FDC9FC200BCD2F9 /* SharedDependencies */; };
 		E61C017F3053FC5F00F3CE02 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
-		E631111630D122B800C410C7 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111530D122B800C410C7 /* AntiqueKit */; };
-		E631111830D122B800C410C7 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111730D122B800C410C7 /* ColourKit */; };
-		E631111A30D122B800C410C7 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111930D122B800C410C7 /* ConstraintKit */; };
-		E631111C30D122B800C410C7 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111B30D122B800C410C7 /* ExtensionsKit */; };
-		E631111E30D122B800C410C7 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111D30D122B800C410C7 /* FontKit */; };
-		E631112030D122B800C410C7 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111F30D122B800C410C7 /* OnboardingKit */; };
-		E631112230D122B800C410C7 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631112130D122B800C410C7 /* SettingsKit */; };
-		E63119B230703B3300336B06 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B130703B3300336B06 /* AntiqueKit */; };
-		E63119B430703B3300336B06 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B330703B3300336B06 /* ColourKit */; };
-		E63119B630703B3300336B06 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B530703B3300336B06 /* ConstraintKit */; };
-		E63119B830703B3300336B06 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B730703B3300336B06 /* ExtensionsKit */; };
-		E63119BA30703B3300336B06 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B930703B3300336B06 /* FontKit */; };
-		E63119BC30703B3300336B06 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119BB30703B3300336B06 /* OnboardingKit */; };
-		E63119BE30703B3300336B06 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119BD30703B3300336B06 /* SettingsKit */; };
-		E64840A83002E668007BDFFA /* libseekable_format in Frameworks */ = {isa = PBXBuildFile; productRef = E64840A73002E668007BDFFA /* libseekable_format */; };
-		E64840AA3002E668007BDFFA /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = E64840A93002E668007BDFFA /* libzstd */; };
-		E64840AC3002E668007BDFFA /* libzstdwrapper in Frameworks */ = {isa = PBXBuildFile; productRef = E64840AB3002E668007BDFFA /* libzstdwrapper */; };
-		E651DE7B3047ED8B00A6BF11 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE7A3047ED8B00A6BF11 /* AntiqueKit */; };
-		E651DE7D3047ED8B00A6BF11 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE7C3047ED8B00A6BF11 /* ColourKit */; };
-		E651DE7F3047ED8B00A6BF11 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE7E3047ED8B00A6BF11 /* ConstraintKit */; };
-		E651DE813047ED8B00A6BF11 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE803047ED8B00A6BF11 /* ExtensionsKit */; };
-		E651DE833047ED8B00A6BF11 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE823047ED8B00A6BF11 /* FontKit */; };
-		E651DE853047ED8B00A6BF11 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE843047ED8B00A6BF11 /* OnboardingKit */; };
-		E651DE873047ED8B00A6BF11 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE863047ED8B00A6BF11 /* SettingsKit */; };
-		E656E9A23006F6CC0061EA22 /* libseekable_format in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A13006F6CC0061EA22 /* libseekable_format */; };
-		E656E9A43006F6CC0061EA22 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A33006F6CC0061EA22 /* libzstd */; };
-		E656E9A63006F6CC0061EA22 /* libzstdwrapper in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A53006F6CC0061EA22 /* libzstdwrapper */; };
 		E656E9A83006F6D60061EA22 /* libseekable_format in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A73006F6D60061EA22 /* libseekable_format */; };
 		E656E9AA3006F6D60061EA22 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A93006F6D60061EA22 /* libzstd */; };
 		E656E9AC3006F6D60061EA22 /* libzstdwrapper in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9AB3006F6D60061EA22 /* libzstdwrapper */; };
-		E66E89BC3082A6D800B75BDB /* libCherry.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E67922CC30286E7700B556A8 /* libCherry.a */; };
-		E66E89BF3082A6D800B75BDB /* libCytrus.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E62C749B2FFCE20100D6760E /* libCytrus.a */; };
-		E66E89C23082A6D800B75BDB /* libDurian.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E60113050A87D00672845 /* libDurian.a */; };
-		E66E89C53082A6D800B75BDB /* libGrape.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6F139CA2FF04DB700F30081 /* libGrape.a */; };
-		E66E89C83082A6D800B75BDB /* libKiwi.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6F48FA82FF6C0700085C59B /* libKiwi.a */; };
-		E66E89CB3082A6D800B75BDB /* libLychee.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FF330508B7B00672845 /* libLychee.a */; };
-		E66E89CE3082A6D800B75BDB /* libMandarine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69CA8F52FDC9EAF00BCD2F9 /* libMandarine.a */; };
-		E66E89D13082A6D800B75BDB /* libMango.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E63619793048010100C93070 /* libMango.a */; };
-		E66E89D43082A6D800B75BDB /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
-		E66E89D73082A6D800B75BDB /* libPlum.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6016A1D303FE0EA006F3A06 /* libPlum.a */; };
-		E66E89DA3082A6D800B75BDB /* libTomato.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E655CB7A2FE73488003DCE2B /* libTomato.a */; };
-		E671D46B3065CE3100FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D46A3065CE3100FD334E /* SharedDependencies */; };
-		E671D46D3065CE4B00FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D46C3065CE4B00FD334E /* SharedDependencies */; };
-		E671D46F3065CE5000FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D46E3065CE5000FD334E /* SharedDependencies */; };
-		E671D4713065CE5500FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D4703065CE5500FD334E /* SharedDependencies */; };
-		E671D4733065CE5C00FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D4723065CE5C00FD334E /* SharedDependencies */; };
-		E671D4753065CE6000FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D4743065CE6000FD334E /* SharedDependencies */; };
-		E671D4773065CE6800FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D4763065CE6800FD334E /* SharedDependencies */; };
-		E671D4793065CE6E00FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D4783065CE6E00FD334E /* SharedDependencies */; };
-		E671D47B3065CE7200FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D47A3065CE7200FD334E /* SharedDependencies */; };
-		E671D47D3065CE7700FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D47C3065CE7700FD334E /* SharedDependencies */; };
-		E671D47F3065CE7B00FD334E /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E671D47E3065CE7B00FD334E /* SharedDependencies */; };
-		E6979A492FE6ACA10055FA9D /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A482FE6ACA10055FA9D /* AntiqueKit */; };
-		E6979A4B2FE6ACA10055FA9D /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A4A2FE6ACA10055FA9D /* ColourKit */; };
-		E6979A4D2FE6ACA10055FA9D /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A4C2FE6ACA10055FA9D /* ConstraintKit */; };
-		E6979A4F2FE6ACA10055FA9D /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A4E2FE6ACA10055FA9D /* ExtensionsKit */; };
-		E6979A512FE6ACA10055FA9D /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A502FE6ACA10055FA9D /* FontKit */; };
-		E6979A532FE6ACA10055FA9D /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A522FE6ACA10055FA9D /* OnboardingKit */; };
-		E6979A552FE6ACA10055FA9D /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A542FE6ACA10055FA9D /* SettingsKit */; };
+		E67F6C3C30D9677300E451A9 /* libCherry.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E67922CC30286E7700B556A8 /* libCherry.a */; };
+		E67F6C3D30D9677300E451A9 /* libCytrus.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E62C749B2FFCE20100D6760E /* libCytrus.a */; };
+		E67F6C3E30D9677300E451A9 /* libDurian.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E60113050A87D00672845 /* libDurian.a */; };
+		E67F6C3F30D9677300E451A9 /* libGrape.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6F139CA2FF04DB700F30081 /* libGrape.a */; };
+		E67F6C4030D9677300E451A9 /* libGuava.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E618158230C91EBB003E8A29 /* libGuava.a */; };
+		E67F6C4130D9677300E451A9 /* libKiwi.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6F48FA82FF6C0700085C59B /* libKiwi.a */; };
+		E67F6C4230D9677300E451A9 /* libLychee.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FF330508B7B00672845 /* libLychee.a */; };
+		E67F6C4330D9677300E451A9 /* libMandarine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69CA8F52FDC9EAF00BCD2F9 /* libMandarine.a */; };
+		E67F6C4430D9677300E451A9 /* libMango.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E63619793048010100C93070 /* libMango.a */; };
+		E67F6C4530D9677300E451A9 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
+		E67F6C4630D9677300E451A9 /* libPlum.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6016A1D303FE0EA006F3A06 /* libPlum.a */; };
+		E67F6C4730D9677300E451A9 /* libTomato.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E655CB7A2FE73488003DCE2B /* libTomato.a */; };
+		E67F6C4930D9677A00E451A9 /* libresolv.9.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = E6F49CDE2FF6CB7D0085C59B /* libresolv.9.tbd */; };
+		E67F6C4C30D967E800E451A9 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C4B30D967E800E451A9 /* AntiqueKit */; };
+		E67F6C4E30D967E800E451A9 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C4D30D967E800E451A9 /* ColourKit */; };
+		E67F6C5030D967E800E451A9 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C4F30D967E800E451A9 /* ConstraintKit */; };
+		E67F6C5230D967E800E451A9 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C5130D967E800E451A9 /* ExtensionsKit */; };
+		E67F6C5430D967E800E451A9 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C5330D967E800E451A9 /* FontKit */; };
+		E67F6C5630D967E800E451A9 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C5530D967E800E451A9 /* OnboardingKit */; };
+		E67F6C5830D967E800E451A9 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C5730D967E800E451A9 /* SettingsKit */; };
+		E69B4B5930D96BBA0086F367 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A482FE6ACA10055FA9D /* AntiqueKit */; };
+		E69B4B5A30D96BBA0086F367 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A4A2FE6ACA10055FA9D /* ColourKit */; };
+		E69B4B5B30D96BBA0086F367 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A4C2FE6ACA10055FA9D /* ConstraintKit */; };
+		E69B4B5C30D96BBA0086F367 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A4E2FE6ACA10055FA9D /* ExtensionsKit */; };
+		E69B4B5D30D96BBA0086F367 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A502FE6ACA10055FA9D /* FontKit */; };
+		E69B4B5E30D96BBA0086F367 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A522FE6ACA10055FA9D /* OnboardingKit */; };
+		E69B4B5F30D96BBA0086F367 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A542FE6ACA10055FA9D /* SettingsKit */; };
+		E69B4B6030D96BBA0086F367 /* libseekable_format in Frameworks */ = {isa = PBXBuildFile; productRef = E64840A73002E668007BDFFA /* libseekable_format */; };
+		E69B4B6130D96BBA0086F367 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = E64840A93002E668007BDFFA /* libzstd */; };
+		E69B4B6230D96BBA0086F367 /* libzstdwrapper in Frameworks */ = {isa = PBXBuildFile; productRef = E64840AB3002E668007BDFFA /* libzstdwrapper */; };
+		E69B4B6330D96BBA0086F367 /* libseekable_format in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A13006F6CC0061EA22 /* libseekable_format */; };
+		E69B4B6430D96BBA0086F367 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A33006F6CC0061EA22 /* libzstd */; };
+		E69B4B6530D96BBA0086F367 /* libzstdwrapper in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A53006F6CC0061EA22 /* libzstdwrapper */; };
+		E69B4B6630D96BBA0086F367 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEDD3007D7FF006FB733 /* AntiqueKit */; };
+		E69B4B6730D96BBA0086F367 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEDF3007D7FF006FB733 /* ColourKit */; };
+		E69B4B6830D96BBA0086F367 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE13007D7FF006FB733 /* ConstraintKit */; };
+		E69B4B6930D96BBA0086F367 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE33007D7FF006FB733 /* ExtensionsKit */; };
+		E69B4B6A30D96BBA0086F367 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE53007D7FF006FB733 /* FontKit */; };
+		E69B4B6B30D96BBA0086F367 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE73007D7FF006FB733 /* OnboardingKit */; };
+		E69B4B6C30D96BBA0086F367 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE93007D7FF006FB733 /* SettingsKit */; };
+		E69B4B6D30D96BBA0086F367 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE7A3047ED8B00A6BF11 /* AntiqueKit */; };
+		E69B4B6E30D96BBA0086F367 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE7C3047ED8B00A6BF11 /* ColourKit */; };
+		E69B4B6F30D96BBA0086F367 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE7E3047ED8B00A6BF11 /* ConstraintKit */; };
+		E69B4B7030D96BBA0086F367 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE803047ED8B00A6BF11 /* ExtensionsKit */; };
+		E69B4B7130D96BBA0086F367 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE823047ED8B00A6BF11 /* FontKit */; };
+		E69B4B7230D96BBA0086F367 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE843047ED8B00A6BF11 /* OnboardingKit */; };
+		E69B4B7330D96BBA0086F367 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E651DE863047ED8B00A6BF11 /* SettingsKit */; };
+		E69B4B7430D96BBA0086F367 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B130703B3300336B06 /* AntiqueKit */; };
+		E69B4B7530D96BBA0086F367 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B330703B3300336B06 /* ColourKit */; };
+		E69B4B7630D96BBA0086F367 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B530703B3300336B06 /* ConstraintKit */; };
+		E69B4B7730D96BBA0086F367 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B730703B3300336B06 /* ExtensionsKit */; };
+		E69B4B7830D96BBA0086F367 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119B930703B3300336B06 /* FontKit */; };
+		E69B4B7930D96BBA0086F367 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119BB30703B3300336B06 /* OnboardingKit */; };
+		E69B4B7A30D96BBA0086F367 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E63119BD30703B3300336B06 /* SettingsKit */; };
+		E69B4B7B30D96BBA0086F367 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111530D122B800C410C7 /* AntiqueKit */; };
+		E69B4B7C30D96BBA0086F367 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111730D122B800C410C7 /* ColourKit */; };
+		E69B4B7D30D96BBA0086F367 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111930D122B800C410C7 /* ConstraintKit */; };
+		E69B4B7E30D96BBA0086F367 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111B30D122B800C410C7 /* ExtensionsKit */; };
+		E69B4B7F30D96BBA0086F367 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111D30D122B800C410C7 /* FontKit */; };
+		E69B4B8030D96BBA0086F367 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631111F30D122B800C410C7 /* OnboardingKit */; };
+		E69B4B8130D96BBA0086F367 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E631112130D122B800C410C7 /* SettingsKit */; };
 		E69E5FDD30506AAA00672845 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
 		E69E5FFA30508B9100672845 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
 		E69E601D3050A8EA00672845 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
-		E6A01B90300444F800804CD4 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6A01B8F300444F800804CD4 /* SharedDependencies */; };
-		E6A0FEDE3007D7FF006FB733 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEDD3007D7FF006FB733 /* AntiqueKit */; };
-		E6A0FEE03007D7FF006FB733 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEDF3007D7FF006FB733 /* ColourKit */; };
-		E6A0FEE23007D7FF006FB733 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE13007D7FF006FB733 /* ConstraintKit */; };
-		E6A0FEE43007D7FF006FB733 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE33007D7FF006FB733 /* ExtensionsKit */; };
-		E6A0FEE63007D7FF006FB733 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE53007D7FF006FB733 /* FontKit */; };
-		E6A0FEE83007D7FF006FB733 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE73007D7FF006FB733 /* OnboardingKit */; };
-		E6A0FEEA3007D7FF006FB733 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6A0FEE93007D7FF006FB733 /* SettingsKit */; };
-		E6A29C0C300455E200415154 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6A29C0B300455E200415154 /* SharedDependencies */; };
-		E6C462C42FE4B0AA004E5B57 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6C462C32FE4B0AA004E5B57 /* SharedDependencies */; };
-		E6F49CDF2FF6CB810085C59B /* libresolv.9.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = E6F49CDE2FF6CB7D0085C59B /* libresolv.9.tbd */; };
+		E6DCA1A930DD29C800BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1A830DD29C800BA973C /* SharedDependencies */; };
+		E6DCA1AB30DD29D700BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1AA30DD29D700BA973C /* SharedDependencies */; };
+		E6DCA1AD30DD29DE00BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1AC30DD29DE00BA973C /* SharedDependencies */; };
+		E6DCA1AF30DD29EE00BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1AE30DD29EE00BA973C /* SharedDependencies */; };
+		E6DCA1B130DD29F700BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1B030DD29F700BA973C /* SharedDependencies */; };
+		E6DCA1B330DD29FC00BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1B230DD29FC00BA973C /* SharedDependencies */; };
+		E6DCA1B530DD2A0200BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1B430DD2A0200BA973C /* SharedDependencies */; };
+		E6DCA1B730DD2A0600BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1B630DD2A0600BA973C /* SharedDependencies */; };
+		E6DCA1B930DD2A0E00BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1B830DD2A0E00BA973C /* SharedDependencies */; };
+		E6DCA1BB30DD2A1400BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1BA30DD2A1400BA973C /* SharedDependencies */; };
+		E6DCA1BD30DD2A1C00BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1BC30DD2A1C00BA973C /* SharedDependencies */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		E60D402F30DDC97D00626F12 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E60D3F3A30DDC97300626F12 /* Vita3K.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 5E4082F8BFCE0647753AEA02;
+			remoteInfo = VionBridge;
+		};
 		E618159430C92A14003E8A29 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = E65A97992FD0597F001DDEEE /* Project object */;
@@ -273,10 +284,26 @@
 			);
 			name = "Embed Frameworks";
 		};
+		E6DCA1CA30DDAD8B00BA973C /* Copy PlayStation Vita Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = zips;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy PlayStation Vita Files";
+		};
+		E6DCA1CD30DDB0C800BA973C /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = fonts;
+			dstSubfolder = Resources;
+			files = (
+			);
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		E6016A1D303FE0EA006F3A06 /* libPlum.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libPlum.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		E60D3F3A30DDC97300626F12 /* Vita3K.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Vita3K.xcodeproj; path = externals/Vion/build/Vita3K.xcodeproj; sourceTree = "<group>"; };
 		E618158230C91EBB003E8A29 /* libGuava.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libGuava.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E62C749B2FFCE20100D6760E /* libCytrus.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCytrus.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E63619793048010100C93070 /* libMango.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMango.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -287,6 +314,9 @@
 		E69E5FD13050696400672845 /* libMesenCE.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMesenCE.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E69E5FF330508B7B00672845 /* libLychee.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLychee.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E69E60113050A87D00672845 /* libDurian.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libDurian.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6DCA18830DC7EBF00BA973C /* libVionBridge.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libVionBridge.a; path = externals/Vion/build/VionBridge/iphoneos/lib/libVionBridge.a; sourceTree = "<group>"; };
+		E6DCA18A30DC80FB00BA973C /* CoreHaptics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreHaptics.framework; path = System/Library/Frameworks/CoreHaptics.framework; sourceTree = SDKROOT; };
+		E6DCA18C30DC810100BA973C /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
 		E6F139CA2FF04DB700F30081 /* libGrape.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libGrape.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6F48FA82FF6C0700085C59B /* libKiwi.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libKiwi.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6F49CDE2FF6CB7D0085C59B /* libresolv.9.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libresolv.9.tbd; path = usr/lib/libresolv.9.tbd; sourceTree = SDKROOT; };
@@ -297,6 +327,8 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				"Resources/Roboto-Regular.ttf",
+				"Resources/shaders-builtin.zip",
 				Resources/system_files/colecovision/bios.col,
 				Resources/system_files/gameboy/cgb_boot.bin,
 				Resources/system_files/gameboy/dmg_boot.bin,
@@ -305,9 +337,12 @@
 				Resources/system_files/gameboyadvance/gba_bios.bin,
 				Resources/system_files/mastersystem/bios.gg,
 				Resources/system_files/mastersystem/bios.sms,
+				Resources/system_files/nintendods/biosdsi7.bin,
+				Resources/system_files/nintendods/biosdsi9.bin,
 				Resources/system_files/nintendods/biosnds7.bin,
 				Resources/system_files/nintendods/biosnds9.bin,
 				Resources/system_files/nintendods/dsfirmware.bin,
+				Resources/system_files/nintendods/dsifirmware.bin,
 				Resources/system_files/pcengine/gecard.pce,
 				Resources/system_files/pcengine/syscard3.pce,
 				Resources/system_files/playstation/bios.bin,
@@ -632,9 +667,26 @@
 			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
 			buildPhase = E691562130CD424B000CF66B /* Copy Nintendo DS(i) Files */;
 			membershipExceptions = (
+				Resources/system_files/nintendods/biosdsi7.bin,
+				Resources/system_files/nintendods/biosdsi9.bin,
 				Resources/system_files/nintendods/biosnds7.bin,
 				Resources/system_files/nintendods/biosnds9.bin,
 				Resources/system_files/nintendods/dsfirmware.bin,
+				Resources/system_files/nintendods/dsifirmware.bin,
+			);
+		};
+		E6DCA1CC30DDAD9F00BA973C /* Exceptions for "Folium" folder in "Copy PlayStation Vita Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E6DCA1CA30DDAD8B00BA973C /* Copy PlayStation Vita Files */;
+			membershipExceptions = (
+				"Resources/shaders-builtin.zip",
+			);
+		};
+		E6DCA1D130DDB11C00BA973C /* Exceptions for "Folium" folder in "Copy Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E6DCA1CD30DDB0C800BA973C /* CopyFiles */;
+			membershipExceptions = (
+				"Resources/Roboto-Regular.ttf",
 			);
 		};
 /* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
@@ -684,6 +736,8 @@
 				E69155F630CD3DF3000CF66B /* Exceptions for "Folium" folder in "Copy PC Engine Files" phase from "Folium" target */,
 				E69155D830CD3562000CF66B /* Exceptions for "Folium" folder in "Copy PlayStation 1 Files" phase from "Folium" target */,
 				E69155EC30CD3AFF000CF66B /* Exceptions for "Folium" folder in "Copy WonderSwan Files" phase from "Folium" target */,
+				E6DCA1CC30DDAD9F00BA973C /* Exceptions for "Folium" folder in "Copy PlayStation Vita Files" phase from "Folium" target */,
+				E6DCA1D130DDB11C00BA973C /* Exceptions for "Folium" folder in "Copy Files" phase from "Folium" target */,
 			);
 			path = Folium;
 			sourceTree = "<group>";
@@ -738,95 +792,100 @@
 		E6016A1A303FE0EA006F3A06 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D47D3065CE7700FD334E /* SharedDependencies in Frameworks */,
+				E6DCA1BB30DD2A1400BA973C /* SharedDependencies in Frameworks */,
 			);
 		};
 		E618157F30C91EBB003E8A29 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E618159030C91F11003E8A29 /* SharedDependencies in Frameworks */,
+				E6DCA1B330DD29FC00BA973C /* SharedDependencies in Frameworks */,
 			);
 		};
 		E63619763048010100C93070 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D4793065CE6E00FD334E /* SharedDependencies in Frameworks */,
+				E6DCA1B930DD2A0E00BA973C /* SharedDependencies in Frameworks */,
 				E69E5FDD30506AAA00672845 /* libMesenCE.a in Frameworks */,
 			);
 		};
 		E655CB772FE73488003DCE2B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D47F3065CE7B00FD334E /* SharedDependencies in Frameworks */,
+				E6DCA1BD30DD2A1C00BA973C /* SharedDependencies in Frameworks */,
 			);
 		};
 		E65A979E2FD0597F001DDEEE /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E6979A532FE6ACA10055FA9D /* OnboardingKit in Frameworks */,
-				E6F49CDF2FF6CB810085C59B /* libresolv.9.tbd in Frameworks */,
-				E66E89D43082A6D800B75BDB /* libMesenCE.a in Frameworks */,
-				E66E89D13082A6D800B75BDB /* libMango.a in Frameworks */,
-				E6979A552FE6ACA10055FA9D /* SettingsKit in Frameworks */,
-				E66E89D73082A6D800B75BDB /* libPlum.a in Frameworks */,
-				E6A0FEE03007D7FF006FB733 /* ColourKit in Frameworks */,
-				E631111C30D122B800C410C7 /* ExtensionsKit in Frameworks */,
-				E631111830D122B800C410C7 /* ColourKit in Frameworks */,
-				E64840AC3002E668007BDFFA /* libzstdwrapper in Frameworks */,
-				E63119BA30703B3300336B06 /* FontKit in Frameworks */,
-				E63119BC30703B3300336B06 /* OnboardingKit in Frameworks */,
-				E671D46B3065CE3100FD334E /* SharedDependencies in Frameworks */,
-				E63119B630703B3300336B06 /* ConstraintKit in Frameworks */,
-				E6979A4D2FE6ACA10055FA9D /* ConstraintKit in Frameworks */,
-				E651DE873047ED8B00A6BF11 /* SettingsKit in Frameworks */,
-				E66E89DA3082A6D800B75BDB /* libTomato.a in Frameworks */,
-				E63119BE30703B3300336B06 /* SettingsKit in Frameworks */,
-				E66E89C83082A6D800B75BDB /* libKiwi.a in Frameworks */,
-				E6A0FEE63007D7FF006FB733 /* FontKit in Frameworks */,
-				E651DE853047ED8B00A6BF11 /* OnboardingKit in Frameworks */,
-				E6A0FEE43007D7FF006FB733 /* ExtensionsKit in Frameworks */,
-				E6A0FEE23007D7FF006FB733 /* ConstraintKit in Frameworks */,
-				E66E89BF3082A6D800B75BDB /* libCytrus.a in Frameworks */,
-				E66E89CB3082A6D800B75BDB /* libLychee.a in Frameworks */,
-				E631111A30D122B800C410C7 /* ConstraintKit in Frameworks */,
-				E631111630D122B800C410C7 /* AntiqueKit in Frameworks */,
-				E631112030D122B800C410C7 /* OnboardingKit in Frameworks */,
-				E6C462C42FE4B0AA004E5B57 /* SharedDependencies in Frameworks */,
-				E66E89C53082A6D800B75BDB /* libGrape.a in Frameworks */,
-				E66E89C23082A6D800B75BDB /* libDurian.a in Frameworks */,
-				E651DE7B3047ED8B00A6BF11 /* AntiqueKit in Frameworks */,
-				E6A29C0C300455E200415154 /* SharedDependencies in Frameworks */,
-				E6A01B90300444F800804CD4 /* SharedDependencies in Frameworks */,
-				E656E9A23006F6CC0061EA22 /* libseekable_format in Frameworks */,
-				E6979A4B2FE6ACA10055FA9D /* ColourKit in Frameworks */,
-				E6979A4F2FE6ACA10055FA9D /* ExtensionsKit in Frameworks */,
-				E6A0FEEA3007D7FF006FB733 /* SettingsKit in Frameworks */,
-				E651DE7D3047ED8B00A6BF11 /* ColourKit in Frameworks */,
-				E631111E30D122B800C410C7 /* FontKit in Frameworks */,
-				E651DE833047ED8B00A6BF11 /* FontKit in Frameworks */,
-				E651DE813047ED8B00A6BF11 /* ExtensionsKit in Frameworks */,
-				E656E9A63006F6CC0061EA22 /* libzstdwrapper in Frameworks */,
-				E6A0FEE83007D7FF006FB733 /* OnboardingKit in Frameworks */,
-				E651DE7F3047ED8B00A6BF11 /* ConstraintKit in Frameworks */,
-				E618159330C92A14003E8A29 /* libGuava.a in Frameworks */,
-				E6A0FEDE3007D7FF006FB733 /* AntiqueKit in Frameworks */,
-				E66E89CE3082A6D800B75BDB /* libMandarine.a in Frameworks */,
-				E6979A512FE6ACA10055FA9D /* FontKit in Frameworks */,
-				E63119B230703B3300336B06 /* AntiqueKit in Frameworks */,
-				E6979A492FE6ACA10055FA9D /* AntiqueKit in Frameworks */,
-				E63119B830703B3300336B06 /* ExtensionsKit in Frameworks */,
-				E64840A83002E668007BDFFA /* libseekable_format in Frameworks */,
-				E64840AA3002E668007BDFFA /* libzstd in Frameworks */,
-				E631112230D122B800C410C7 /* SettingsKit in Frameworks */,
-				E63119B430703B3300336B06 /* ColourKit in Frameworks */,
-				E66E89BC3082A6D800B75BDB /* libCherry.a in Frameworks */,
-				E656E9A43006F6CC0061EA22 /* libzstd in Frameworks */,
+				E69B4B8130D96BBA0086F367 /* SettingsKit in Frameworks */,
+				E69B4B8030D96BBA0086F367 /* OnboardingKit in Frameworks */,
+				E69B4B7F30D96BBA0086F367 /* FontKit in Frameworks */,
+				E69B4B7E30D96BBA0086F367 /* ExtensionsKit in Frameworks */,
+				E69B4B7D30D96BBA0086F367 /* ConstraintKit in Frameworks */,
+				E69B4B7C30D96BBA0086F367 /* ColourKit in Frameworks */,
+				E69B4B7B30D96BBA0086F367 /* AntiqueKit in Frameworks */,
+				E69B4B7A30D96BBA0086F367 /* SettingsKit in Frameworks */,
+				E69B4B7930D96BBA0086F367 /* OnboardingKit in Frameworks */,
+				E69B4B7830D96BBA0086F367 /* FontKit in Frameworks */,
+				E69B4B7730D96BBA0086F367 /* ExtensionsKit in Frameworks */,
+				E69B4B7630D96BBA0086F367 /* ConstraintKit in Frameworks */,
+				E69B4B7530D96BBA0086F367 /* ColourKit in Frameworks */,
+				E69B4B7430D96BBA0086F367 /* AntiqueKit in Frameworks */,
+				E69B4B7330D96BBA0086F367 /* SettingsKit in Frameworks */,
+				E69B4B7230D96BBA0086F367 /* OnboardingKit in Frameworks */,
+				E69B4B7130D96BBA0086F367 /* FontKit in Frameworks */,
+				E69B4B7030D96BBA0086F367 /* ExtensionsKit in Frameworks */,
+				E69B4B6F30D96BBA0086F367 /* ConstraintKit in Frameworks */,
+				E69B4B6E30D96BBA0086F367 /* ColourKit in Frameworks */,
+				E69B4B6D30D96BBA0086F367 /* AntiqueKit in Frameworks */,
+				E69B4B6C30D96BBA0086F367 /* SettingsKit in Frameworks */,
+				E69B4B6B30D96BBA0086F367 /* OnboardingKit in Frameworks */,
+				E69B4B6A30D96BBA0086F367 /* FontKit in Frameworks */,
+				E69B4B6930D96BBA0086F367 /* ExtensionsKit in Frameworks */,
+				E69B4B6830D96BBA0086F367 /* ConstraintKit in Frameworks */,
+				E69B4B6730D96BBA0086F367 /* ColourKit in Frameworks */,
+				E69B4B6630D96BBA0086F367 /* AntiqueKit in Frameworks */,
+				E69B4B6530D96BBA0086F367 /* libzstdwrapper in Frameworks */,
+				E69B4B6430D96BBA0086F367 /* libzstd in Frameworks */,
+				E69B4B6330D96BBA0086F367 /* libseekable_format in Frameworks */,
+				E69B4B6230D96BBA0086F367 /* libzstdwrapper in Frameworks */,
+				E69B4B6130D96BBA0086F367 /* libzstd in Frameworks */,
+				E69B4B6030D96BBA0086F367 /* libseekable_format in Frameworks */,
+				E69B4B5F30D96BBA0086F367 /* SettingsKit in Frameworks */,
+				E69B4B5E30D96BBA0086F367 /* OnboardingKit in Frameworks */,
+				E69B4B5D30D96BBA0086F367 /* FontKit in Frameworks */,
+				E69B4B5C30D96BBA0086F367 /* ExtensionsKit in Frameworks */,
+				E69B4B5B30D96BBA0086F367 /* ConstraintKit in Frameworks */,
+				E69B4B5A30D96BBA0086F367 /* ColourKit in Frameworks */,
+				E69B4B5930D96BBA0086F367 /* AntiqueKit in Frameworks */,
+				E6DCA1A930DD29C800BA973C /* SharedDependencies in Frameworks */,
+				E67F6C4930D9677A00E451A9 /* libresolv.9.tbd in Frameworks */,
+				E67F6C3C30D9677300E451A9 /* libCherry.a in Frameworks */,
+				E67F6C3D30D9677300E451A9 /* libCytrus.a in Frameworks */,
+				E67F6C3E30D9677300E451A9 /* libDurian.a in Frameworks */,
+				E67F6C4C30D967E800E451A9 /* AntiqueKit in Frameworks */,
+				E67F6C5230D967E800E451A9 /* ExtensionsKit in Frameworks */,
+				E67F6C3F30D9677300E451A9 /* libGrape.a in Frameworks */,
+				E67F6C4030D9677300E451A9 /* libGuava.a in Frameworks */,
+				E67F6C4130D9677300E451A9 /* libKiwi.a in Frameworks */,
+				E67F6C5430D967E800E451A9 /* FontKit in Frameworks */,
+				E67F6C4230D9677300E451A9 /* libLychee.a in Frameworks */,
+				E67F6C4E30D967E800E451A9 /* ColourKit in Frameworks */,
+				E67F6C5630D967E800E451A9 /* OnboardingKit in Frameworks */,
+				E67F6C4330D9677300E451A9 /* libMandarine.a in Frameworks */,
+				E67F6C4430D9677300E451A9 /* libMango.a in Frameworks */,
+				E67F6C4530D9677300E451A9 /* libMesenCE.a in Frameworks */,
+				E67F6C4630D9677300E451A9 /* libPlum.a in Frameworks */,
+				E67F6C4730D9677300E451A9 /* libTomato.a in Frameworks */,
+				E67F6C5830D967E800E451A9 /* SettingsKit in Frameworks */,
+				E67F6C5030D967E800E451A9 /* ConstraintKit in Frameworks */,
+				E60D403130DDC98900626F12 /* libVionBridge.a in Frameworks */,
 			);
 		};
 		E67922C930286E7700B556A8 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D46D3065CE4B00FD334E /* SharedDependencies in Frameworks */,
+				E6DCA1AB30DD29D700BA973C /* SharedDependencies in Frameworks */,
 			);
 		};
 		E69CA8F22FDC9EAF00BCD2F9 /* Frameworks */ = {
@@ -838,48 +897,54 @@
 		E69E5FCE3050696400672845 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D47B3065CE7200FD334E /* SharedDependencies in Frameworks */,
 			);
 		};
 		E69E5FF030508B7B00672845 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D4773065CE6800FD334E /* SharedDependencies in Frameworks */,
+				E6DCA1B730DD2A0600BA973C /* SharedDependencies in Frameworks */,
 				E69E5FFA30508B9100672845 /* libMesenCE.a in Frameworks */,
 			);
 		};
 		E69E600E3050A87D00672845 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D4713065CE5500FD334E /* SharedDependencies in Frameworks */,
+				E6DCA1AF30DD29EE00BA973C /* SharedDependencies in Frameworks */,
 				E69E601D3050A8EA00672845 /* libMesenCE.a in Frameworks */,
 			);
 		};
 		E6A00CC12FF967B900D2BD20 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				E6DCA1AD30DD29DE00BA973C /* SharedDependencies in Frameworks */,
 				E656E9AC3006F6D60061EA22 /* libzstdwrapper in Frameworks */,
 				E656E9AA3006F6D60061EA22 /* libzstd in Frameworks */,
-				E671D46F3065CE5000FD334E /* SharedDependencies in Frameworks */,
 				E656E9A83006F6D60061EA22 /* libseekable_format in Frameworks */,
 			);
 		};
 		E6F139C72FF04DB700F30081 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D4733065CE5C00FD334E /* SharedDependencies in Frameworks */,
+				E6DCA1B130DD29F700BA973C /* SharedDependencies in Frameworks */,
 			);
 		};
 		E6F48FA52FF6C0700085C59B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				E671D4753065CE6000FD334E /* SharedDependencies in Frameworks */,
+				E6DCA1B530DD2A0200BA973C /* SharedDependencies in Frameworks */,
 				E61C017F3053FC5F00F3CE02 /* libMesenCE.a in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		E60D3F3B30DDC97300626F12 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		E65A97982FD0597F001DDEEE = {
 			isa = PBXGroup;
 			children = (
@@ -898,6 +963,7 @@
 				E6016A1E303FE0EA006F3A06 /* Plum */,
 				E655CB7B2FE73488003DCE2B /* Tomato */,
 				E6F48FAF2FF6C0860085C59B /* Frameworks */,
+				E60D3F3A30DDC97300626F12 /* Vita3K.xcodeproj */,
 				E65A97A22FD0597F001DDEEE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -925,6 +991,9 @@
 		E6F48FAF2FF6C0860085C59B /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				E6DCA18C30DC810100BA973C /* CoreBluetooth.framework */,
+				E6DCA18A30DC80FB00BA973C /* CoreHaptics.framework */,
+				E6DCA18830DC7EBF00BA973C /* libVionBridge.a */,
 				E6F49CDE2FF6CB7D0085C59B /* libresolv.9.tbd */,
 			);
 			name = Frameworks;
@@ -947,7 +1016,7 @@
 			);
 			name = Plum;
 			packageProductDependencies = (
-				E671D47C3065CE7700FD334E /* SharedDependencies */,
+				E6DCA1BA30DD2A1400BA973C /* SharedDependencies */,
 			);
 			productName = Plum;
 			productReference = E6016A1D303FE0EA006F3A06 /* libPlum.a */;
@@ -968,7 +1037,7 @@
 			);
 			name = Guava;
 			packageProductDependencies = (
-				E618158F30C91F11003E8A29 /* SharedDependencies */,
+				E6DCA1B230DD29FC00BA973C /* SharedDependencies */,
 			);
 			productName = Guava;
 			productReference = E618158230C91EBB003E8A29 /* libGuava.a */;
@@ -991,7 +1060,7 @@
 			);
 			name = Mango;
 			packageProductDependencies = (
-				E671D4783065CE6E00FD334E /* SharedDependencies */,
+				E6DCA1B830DD2A0E00BA973C /* SharedDependencies */,
 			);
 			productName = Mango;
 			productReference = E63619793048010100C93070 /* libMango.a */;
@@ -1011,7 +1080,7 @@
 			);
 			name = Tomato;
 			packageProductDependencies = (
-				E671D47E3065CE7B00FD334E /* SharedDependencies */,
+				E6DCA1BC30DD2A1C00BA973C /* SharedDependencies */,
 			);
 			productName = Tomato;
 			productReference = E655CB7A2FE73488003DCE2B /* libTomato.a */;
@@ -1032,10 +1101,13 @@
 				E69155F430CD3DE0000CF66B /* Copy PC Engine Files */,
 				E6337D5230CD34C90013EAE4 /* Copy PlayStation 1 Files */,
 				E69155EA30CD3ACC000CF66B /* Copy WonderSwan Files */,
+				E6DCA1CA30DDAD8B00BA973C /* Copy PlayStation Vita Files */,
+				E6DCA1CD30DDB0C800BA973C /* CopyFiles */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E60D403030DDC97D00626F12 /* PBXTargetDependency */,
 				E66E89BE3082A6D800B75BDB /* PBXTargetDependency */,
 				E66E89C13082A6D800B75BDB /* PBXTargetDependency */,
 				E66E89C43082A6D800B75BDB /* PBXTargetDependency */,
@@ -1054,7 +1126,6 @@
 			);
 			name = Folium;
 			packageProductDependencies = (
-				E6C462C32FE4B0AA004E5B57 /* SharedDependencies */,
 				E6979A482FE6ACA10055FA9D /* AntiqueKit */,
 				E6979A4A2FE6ACA10055FA9D /* ColourKit */,
 				E6979A4C2FE6ACA10055FA9D /* ConstraintKit */,
@@ -1065,8 +1136,6 @@
 				E64840A73002E668007BDFFA /* libseekable_format */,
 				E64840A93002E668007BDFFA /* libzstd */,
 				E64840AB3002E668007BDFFA /* libzstdwrapper */,
-				E6A01B8F300444F800804CD4 /* SharedDependencies */,
-				E6A29C0B300455E200415154 /* SharedDependencies */,
 				E656E9A13006F6CC0061EA22 /* libseekable_format */,
 				E656E9A33006F6CC0061EA22 /* libzstd */,
 				E656E9A53006F6CC0061EA22 /* libzstdwrapper */,
@@ -1084,7 +1153,6 @@
 				E651DE823047ED8B00A6BF11 /* FontKit */,
 				E651DE843047ED8B00A6BF11 /* OnboardingKit */,
 				E651DE863047ED8B00A6BF11 /* SettingsKit */,
-				E671D46A3065CE3100FD334E /* SharedDependencies */,
 				E63119B130703B3300336B06 /* AntiqueKit */,
 				E63119B330703B3300336B06 /* ColourKit */,
 				E63119B530703B3300336B06 /* ConstraintKit */,
@@ -1099,6 +1167,14 @@
 				E631111D30D122B800C410C7 /* FontKit */,
 				E631111F30D122B800C410C7 /* OnboardingKit */,
 				E631112130D122B800C410C7 /* SettingsKit */,
+				E67F6C4B30D967E800E451A9 /* AntiqueKit */,
+				E67F6C4D30D967E800E451A9 /* ColourKit */,
+				E67F6C4F30D967E800E451A9 /* ConstraintKit */,
+				E67F6C5130D967E800E451A9 /* ExtensionsKit */,
+				E67F6C5330D967E800E451A9 /* FontKit */,
+				E67F6C5530D967E800E451A9 /* OnboardingKit */,
+				E67F6C5730D967E800E451A9 /* SettingsKit */,
+				E6DCA1A830DD29C800BA973C /* SharedDependencies */,
 			);
 			productName = Folium;
 			productReference = E65A97A12FD0597F001DDEEE /* Folium.app */;
@@ -1118,7 +1194,7 @@
 			);
 			name = Cherry;
 			packageProductDependencies = (
-				E671D46C3065CE4B00FD334E /* SharedDependencies */,
+				E6DCA1AA30DD29D700BA973C /* SharedDependencies */,
 			);
 			productName = Cherry;
 			productReference = E67922CC30286E7700B556A8 /* libCherry.a */;
@@ -1157,9 +1233,6 @@
 				E69E5FD23050696400672845 /* MesenCE */,
 			);
 			name = MesenCE;
-			packageProductDependencies = (
-				E671D47A3065CE7200FD334E /* SharedDependencies */,
-			);
 			productName = MesenCE;
 			productReference = E69E5FD13050696400672845 /* libMesenCE.a */;
 			productType = "com.apple.product-type.library.static";
@@ -1181,7 +1254,7 @@
 			);
 			name = Lychee;
 			packageProductDependencies = (
-				E671D4763065CE6800FD334E /* SharedDependencies */,
+				E6DCA1B630DD2A0600BA973C /* SharedDependencies */,
 			);
 			productName = Lychee;
 			productReference = E69E5FF330508B7B00672845 /* libLychee.a */;
@@ -1204,7 +1277,7 @@
 			);
 			name = Durian;
 			packageProductDependencies = (
-				E671D4703065CE5500FD334E /* SharedDependencies */,
+				E6DCA1AE30DD29EE00BA973C /* SharedDependencies */,
 			);
 			productName = Durian;
 			productReference = E69E60113050A87D00672845 /* libDurian.a */;
@@ -1227,7 +1300,7 @@
 				E656E9A73006F6D60061EA22 /* libseekable_format */,
 				E656E9A93006F6D60061EA22 /* libzstd */,
 				E656E9AB3006F6D60061EA22 /* libzstdwrapper */,
-				E671D46E3065CE5000FD334E /* SharedDependencies */,
+				E6DCA1AC30DD29DE00BA973C /* SharedDependencies */,
 			);
 			productName = Cytrus;
 			productReference = E62C749B2FFCE20100D6760E /* libCytrus.a */;
@@ -1247,7 +1320,7 @@
 			);
 			name = Grape;
 			packageProductDependencies = (
-				E671D4723065CE5C00FD334E /* SharedDependencies */,
+				E6DCA1B030DD29F700BA973C /* SharedDependencies */,
 			);
 			productName = Grape;
 			productReference = E6F139CA2FF04DB700F30081 /* libGrape.a */;
@@ -1270,7 +1343,7 @@
 			);
 			name = Kiwi;
 			packageProductDependencies = (
-				E671D4743065CE6000FD334E /* SharedDependencies */,
+				E6DCA1B430DD2A0200BA973C /* SharedDependencies */,
 			);
 			productName = Kiwi;
 			productReference = E6F48FA82FF6C0700085C59B /* libKiwi.a */;
@@ -1340,12 +1413,18 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				E656E9A03006F6CC0061EA22 /* XCRemoteSwiftPackageReference "zstd" */,
-				E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */,
-				E631111430D122B800C410C7 /* XCLocalSwiftPackageReference "../AntiqueKit" */,
+				E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */,
+				E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */,
 			);
 			preferredProjectObjectVersion = 110;
 			productRefGroup = E65A97A22FD0597F001DDEEE /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = E60D3F3B30DDC97300626F12 /* Products */;
+					ProjectRef = E60D3F3A30DDC97300626F12 /* Vita3K.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				E67922CB30286E7700B556A8 /* Cherry */,
@@ -1442,6 +1521,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		E60D403030DDC97D00626F12 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = VionBridge;
+			targetProxy = E60D402F30DDC97D00626F12 /* PBXContainerItemProxy */;
+		};
 		E618159530C92A14003E8A29 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = E618158130C91EBB003E8A29 /* Guava */;
@@ -1773,10 +1857,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(VION_SRC)/vita3k/any-apple-os/include";
 				INFOPLIST_FILE = Folium/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Folium;
 				INFOPLIST_KEY_GCSupportsControllerUserInteraction = YES;
@@ -1797,8 +1882,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				LIBRARY_SEARCH_PATHS = "";
-				MARKETING_VERSION = 2.4;
+				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/externals/Vion/build/VionBridge/iphoneos/lib";
+				MARKETING_VERSION = 2.6;
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.antique.Folium-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1808,12 +1893,16 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INCLUDE_PATHS = "$(VION_SRC)/vita3k/any-apple-os/include";
+				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_OBJC_INTEROP_MODE = objcxx;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				VION_BUILD = "$(VION_SRC)/build";
+				VION_SRC = "$(SOURCE_ROOT)/externals/Vion";
 			};
 			name = Debug;
 		};
@@ -1824,10 +1913,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(VION_SRC)/vita3k/any-apple-os/include";
 				INFOPLIST_FILE = Folium/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Folium;
 				INFOPLIST_KEY_GCSupportsControllerUserInteraction = YES;
@@ -1848,8 +1938,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				LIBRARY_SEARCH_PATHS = "";
-				MARKETING_VERSION = 2.4;
+				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/externals/Vion/build/VionBridge/iphoneos/lib";
+				MARKETING_VERSION = 2.6;
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.antique.Folium-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1859,12 +1949,16 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INCLUDE_PATHS = "$(VION_SRC)/vita3k/any-apple-os/include";
+				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_OBJC_INTEROP_MODE = objcxx;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				VION_BUILD = "$(VION_SRC)/build";
+				VION_SRC = "$(SOURCE_ROOT)/externals/Vion";
 			};
 			name = Release;
 		};
@@ -2645,9 +2739,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		E631111430D122B800C410C7 /* XCLocalSwiftPackageReference "../AntiqueKit" */ = {
+		E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ../AntiqueKit;
+			relativePath = ../SharedDependencies;
 		};
 /* End XCLocalSwiftPackageReference section */
 
@@ -2660,9 +2754,9 @@
 				kind = branch;
 			};
 		};
-		E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */ = {
+		E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/folium-app/SharedDependencies";
+			repositoryURL = "https://github.com/jarrodnorwell/AntiqueKit";
 			requirement = {
 				branch = main;
 				kind = branch;
@@ -2671,11 +2765,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		E618158F30C91F11003E8A29 /* SharedDependencies */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
-		};
 		E631111530D122B800C410C7 /* AntiqueKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AntiqueKit;
@@ -2802,60 +2891,40 @@
 			package = E656E9A03006F6CC0061EA22 /* XCRemoteSwiftPackageReference "zstd" */;
 			productName = libzstdwrapper;
 		};
-		E671D46A3065CE3100FD334E /* SharedDependencies */ = {
+		E67F6C4B30D967E800E451A9 /* AntiqueKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
+			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
+			productName = AntiqueKit;
 		};
-		E671D46C3065CE4B00FD334E /* SharedDependencies */ = {
+		E67F6C4D30D967E800E451A9 /* ColourKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
+			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
+			productName = ColourKit;
 		};
-		E671D46E3065CE5000FD334E /* SharedDependencies */ = {
+		E67F6C4F30D967E800E451A9 /* ConstraintKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
+			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
+			productName = ConstraintKit;
 		};
-		E671D4703065CE5500FD334E /* SharedDependencies */ = {
+		E67F6C5130D967E800E451A9 /* ExtensionsKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
+			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
+			productName = ExtensionsKit;
 		};
-		E671D4723065CE5C00FD334E /* SharedDependencies */ = {
+		E67F6C5330D967E800E451A9 /* FontKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
+			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
+			productName = FontKit;
 		};
-		E671D4743065CE6000FD334E /* SharedDependencies */ = {
+		E67F6C5530D967E800E451A9 /* OnboardingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
+			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
+			productName = OnboardingKit;
 		};
-		E671D4763065CE6800FD334E /* SharedDependencies */ = {
+		E67F6C5730D967E800E451A9 /* SettingsKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
-		};
-		E671D4783065CE6E00FD334E /* SharedDependencies */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
-		};
-		E671D47A3065CE7200FD334E /* SharedDependencies */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
-		};
-		E671D47C3065CE7700FD334E /* SharedDependencies */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
-		};
-		E671D47E3065CE7B00FD334E /* SharedDependencies */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E671D4693065CE3100FD334E /* XCRemoteSwiftPackageReference "SharedDependencies" */;
-			productName = SharedDependencies;
+			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
+			productName = SettingsKit;
 		};
 		E6979A482FE6ACA10055FA9D /* AntiqueKit */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -2889,10 +2958,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = SharedDependencies;
 		};
-		E6A01B8F300444F800804CD4 /* SharedDependencies */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = SharedDependencies;
-		};
 		E6A0FEDD3007D7FF006FB733 /* AntiqueKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AntiqueKit;
@@ -2921,12 +2986,58 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = SettingsKit;
 		};
-		E6A29C0B300455E200415154 /* SharedDependencies */ = {
+		E6DCA1A830DD29C800BA973C /* SharedDependencies */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SharedDependencies;
 		};
-		E6C462C32FE4B0AA004E5B57 /* SharedDependencies */ = {
+		E6DCA1AA30DD29D700BA973C /* SharedDependencies */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1AC30DD29DE00BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1AE30DD29EE00BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1B030DD29F700BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1B230DD29FC00BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1B430DD2A0200BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1B630DD2A0600BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1B830DD2A0E00BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1BA30DD2A1400BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
+			productName = SharedDependencies;
+		};
+		E6DCA1BC30DD2A1C00BA973C /* SharedDependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */;
 			productName = SharedDependencies;
 		};
 /* End XCSwiftPackageProductDependency section */

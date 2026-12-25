@@ -65,28 +65,28 @@ class CytrusController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(preferredElementSize: .medium, children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard let cytrusGame: CytrusGame = self.game as? CytrusGame else {
+                                        guard case .cytrus(let item) = self.item else {
                                             completion([])
                                             return
                                         }
                                         
                                         Task {
                                             completion([
-                                                UIAction.async(title: await cytrusGame.cytrusSystem.paused ? "Resume" : "Pause",
-                                                               image: UIImage(systemName: await cytrusGame.cytrusSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                   if await cytrusGame.cytrusSystem.paused {
-                                                                       await cytrusGame.cytrusSystem.set(change: true, isPaused: false)
+                                                UIAction.async(title: await item.actorSystem.paused ? "Resume" : "Pause",
+                                                               image: UIImage(systemName: await item.actorSystem.paused ? "play.fill" : "pause.fill")) { action in
+                                                                   if await item.actorSystem.paused {
+                                                                       await item.actorSystem.set(change: true, isPaused: false)
                                                                    } else {
-                                                                       await cytrusGame.cytrusSystem.set(change: true, isPaused: true)
+                                                                       await item.actorSystem.set(change: true, isPaused: true)
                                                                    }
                                                 },
                                                 UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                    await cytrusGame.cytrusSystem.stop()
+                                                    await item.actorSystem.stop()
                                                     
-                                                    self.game = nil
+                                                    self.item = nil
                                                     
                                                     if let tabController: TabController = self.tabBarController as? TabController {
-                                                        tabController.game = nil
+                                                        tabController.item = nil
                                                         
                                                         tabController.selectedIndex = .gamesController
                                                         tabController.switchEmulationController(with: NoEmulationController())
@@ -133,7 +133,7 @@ class CytrusController : ControlsController {
             return
         }
         
-        leftThumbstickView = ThumbstickView()
+        leftThumbstickView = ThumbstickView(minValue: -1, maxValue: 1)
         guard let leftThumbstickView else {
             return
         }
@@ -146,7 +146,7 @@ class CytrusController : ControlsController {
         leftThumbstickView.didUnclick = {}
         view.addSubview(leftThumbstickView)
         
-        rightThumbstickView = ThumbstickView()
+        rightThumbstickView = ThumbstickView(minValue: -1, maxValue: 1)
         guard let rightThumbstickView else {
             return
         }
@@ -320,93 +320,83 @@ class CytrusController : ControlsController {
     
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        guard let cytrusGame: CytrusGame = game as? CytrusGame else {
-            return
-        }
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + (1 / 3)) {
-            Task {
-                guard let primaryRenderingView: MTKView = self.primaryRenderingView as? MTKView,
-                      let top: CAMetalLayer = primaryRenderingView.layer as? CAMetalLayer,
-                      let secondaryRenderingView: MTKView = self.secondaryRenderingView as? MTKView,
-                      let bottom: CAMetalLayer = secondaryRenderingView.layer as? CAMetalLayer else {
-                    return
-                }
-                
-                if await cytrusGame.cytrusSystem.running {
-                    return
-                }
-                
-                await cytrusGame.cytrusSystem.set(layer: top,
-                                                  height: top.frame.size.height,
-                                                  width: top.frame.size.width,
-                                                  secondary: false)
-                
-                await cytrusGame.cytrusSystem.set(layer: bottom,
-                                                  height: bottom.frame.size.height,
-                                                  width: bottom.frame.size.width,
-                                                  secondary: true)
-                
-                cytrusGame.cytrusSystem.ledStatusDidChange { context, red, green, blue in
-                    guard let context: UnsafeMutableRawPointer else {
+        if case .cytrus(let item) = item {
+            DispatchQueue.main.asyncAfter(deadline: .now() + (1 / 3)) {
+                Task {
+                    guard let primaryRenderingView: MTKView = self.primaryRenderingView as? MTKView,
+                          let top: CAMetalLayer = primaryRenderingView.layer as? CAMetalLayer,
+                          let secondaryRenderingView: MTKView = self.secondaryRenderingView as? MTKView,
+                          let bottom: CAMetalLayer = secondaryRenderingView.layer as? CAMetalLayer else {
                         return
                     }
                     
-                    let viewController: CytrusController = Unmanaged<CytrusController>.fromOpaque(context).takeUnretainedValue()
+                    if await item.actorSystem.running {
+                        return
+                    }
                     
-                    if #available(iOS 26.0, *), let ledStatusIndicatorView: UIVisualEffectView = viewController.ledStatusIndicatorView {
-                        if let effect: UIGlassEffect = ledStatusIndicatorView.effect as? UIGlassEffect {
-                            effect.tintColor = UIColor(red: CGFloat(red), green: CGFloat(green), blue: CGFloat(blue), alpha: 1.0)
-                            ledStatusIndicatorView.effect = effect
+                    await item.actorSystem.set(layer: top,
+                                                      height: top.frame.size.height,
+                                                      width: top.frame.size.width,
+                                                      secondary: false)
+                    
+                    await item.actorSystem.set(layer: bottom,
+                                                      height: bottom.frame.size.height,
+                                                      width: bottom.frame.size.width,
+                                                      secondary: true)
+                    
+                    item.actorSystem.ledStatusDidChange { context, red, green, blue in
+                        guard let context: UnsafeMutableRawPointer else {
+                            return
+                        }
+                        
+                        let viewController: CytrusController = Unmanaged<CytrusController>.fromOpaque(context).takeUnretainedValue()
+                        
+                        if #available(iOS 26.0, *), let ledStatusIndicatorView: UIVisualEffectView = viewController.ledStatusIndicatorView {
+                            if let effect: UIGlassEffect = ledStatusIndicatorView.effect as? UIGlassEffect {
+                                effect.tintColor = UIColor(red: CGFloat(red), green: CGFloat(green), blue: CGFloat(blue), alpha: 1.0)
+                                ledStatusIndicatorView.effect = effect
+                            }
                         }
                     }
+                    
+                    await item.actorSystem.insertDisc(at: item.fileDetails.url)
+                    
+                    await item.actorSystem.set(change: true, isRunning: true)
+                    
+                    await item.actorSystem.start()
                 }
-                
-                await cytrusGame.cytrusSystem.insertDisc(at: cytrusGame.details.fileURL)
-                
-                await cytrusGame.cytrusSystem.set(change: true, isRunning: true)
-                
-                await cytrusGame.cytrusSystem.start()
             }
         }
     }
     
     func press(button: CytrusButton) {
-        guard let cytrusGame: CytrusGame = game as? CytrusGame else {
-            return
+        if case .cytrus(let item) = item {
+            press(button: button, using: item.actorSystem)
         }
-        
-        press(button: button, using: cytrusGame.cytrusSystem)
     }
     
     func release(button: CytrusButton) {
-        guard let cytrusGame: CytrusGame = game as? CytrusGame else {
-            return
+        if case .cytrus(let item) = item {
+            release(button: button, using: item.actorSystem)
         }
-        
-        release(button: button, using: cytrusGame.cytrusSystem)
     }
     
     func move(thumbstick: Int32, position: (x: Float, y: Float)) {
-        guard let cytrusGame: CytrusGame = game as? CytrusGame else {
-            return
+        if case .cytrus(let item) = item {
+            move(thumbstick: thumbstick, x: position.x, y: position.y, using: item.actorSystem)
         }
-        
-        move(thumbstick: thumbstick, x: position.x, y: position.y, using: cytrusGame.cytrusSystem)
     }
     
     override func applicationStateDidChange(_ applicationState: ApplicationState) async {
-        guard let cytrusGame: CytrusGame = game as? CytrusGame else {
-            return
-        }
-        
-        switch applicationState {
-        case .backgrounded,
-                .disconnected:
-            await cytrusGame.cytrusSystem.set(change: true, isPaused: true)
-        case .foregrounded:
-            if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
-                await cytrusGame.cytrusSystem.set(change: true, isPaused: false)
+        if case .cytrus(let item) = item {
+            switch applicationState {
+            case .backgrounded,
+                    .disconnected:
+                await item.actorSystem.set(change: true, isPaused: true)
+            case .foregrounded:
+                if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
+                    await item.actorSystem.set(change: true, isPaused: false)
+                }
             }
         }
     }
@@ -523,37 +513,37 @@ class CytrusController : ControlsController {
 extension CytrusController {
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
-        guard let cytrusGame: CytrusGame = game as? CytrusGame, let touch = touches.first else {
+        guard case .cytrus(let item) = item, let touch = touches.first else {
             return
         }
         
         if let secondaryRenderingView {
             Task {
-                await cytrusGame.cytrusSystem.touchBegan(at: touch.location(in: secondaryRenderingView))
+                await item.actorSystem.touchBegan(at: touch.location(in: secondaryRenderingView))
             }
         }
     }
     
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesEnded(touches, with: event)
-        guard let cytrusGame: CytrusGame = game as? CytrusGame else {
+        guard case .cytrus(let item) = item else {
             return
         }
         
         Task {
-            await cytrusGame.cytrusSystem.touchEnded()
+            await item.actorSystem.touchEnded()
         }
     }
     
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesMoved(touches, with: event)
-        guard let cytrusGame: CytrusGame = game as? CytrusGame, let touch = touches.first else {
+        guard case .cytrus(let item) = item, let touch = touches.first else {
             return
         }
         
         if let secondaryRenderingView {
             Task {
-                await cytrusGame.cytrusSystem.touchMoved(at: touch.location(in: secondaryRenderingView))
+                await item.actorSystem.touchMoved(at: touch.location(in: secondaryRenderingView))
             }
         }
     }

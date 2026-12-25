@@ -10,6 +10,7 @@ import UIKit
 
 import Durian
 import Grape
+import Mandarine
 
 typealias SettingsDataSource = UICollectionViewDiffableDataSource<SettingSection, SettingsItem>
 typealias SettingsSnapshot = NSDiffableDataSourceSnapshot<SettingSection, SettingsItem>
@@ -17,7 +18,7 @@ typealias SettingsSnapshot = NSDiffableDataSourceSnapshot<SettingSection, Settin
 final class SettingsController : UICollectionViewController {
     var dataSource: SettingsDataSource?
     
-    var applicationSnapshot, durianSnapshot, grapeSnapshot: SettingsSnapshot?
+    var applicationSnapshot, durianSnapshot, grapeSnapshot, mandarineSnapshot: SettingsSnapshot?
     
     var selectedSnapshot: SelectedSnapshot = .application {
         didSet {
@@ -40,12 +41,14 @@ final class SettingsController : UICollectionViewController {
                 case .lychee:
                     nil
                 case .mandarine:
-                    nil
+                    mandarineSnapshot
                 case .mango:
                     nil
                 case .plum:
                     nil
                 case .tomato:
+                    nil
+                case .vion:
                     nil
                 }
                 
@@ -118,8 +121,11 @@ final class SettingsController : UICollectionViewController {
                 }
             ]),
             UIMenu(title: "Sony", image: UIImage(systemName: "cpu"), children: [
-                UIAction(title: "PlayStation 1", attributes: .disabled) { action in
+                UIAction(title: "PlayStation 1") { action in
                     self.selectedSnapshot = .mandarine
+                },
+                UIAction(title: "PlayStation Vita", attributes: .disabled) { action in
+                    self.selectedSnapshot = .vion
                 }
             ])
         ]))
@@ -308,6 +314,21 @@ extension SettingsController {
         ], type: GrapeSettingsItems.self)
         self.grapeSnapshot = grapeSnapshot
         
+        mandarineSnapshot = SettingsSnapshot()
+        guard var mandarineSnapshot else {
+            return
+        }
+        
+        generateSnapshot(for: &mandarineSnapshot, with: [
+            .debuggingGeneral,
+            .graphicsGeneral,
+            .mandarineGraphicsPGXP,
+            .graphicsResolution,
+            .soundGeneral,
+            .systemGeneral
+        ], type: MandarineSettingsItems.self)
+        self.mandarineSnapshot = mandarineSnapshot
+        
         if #available(iOS 26.0, *) {
             navigationItem.largeSubtitle = selectedSnapshot.system?.console ?? selectedSnapshot.string
             navigationItem.subtitle = navigationItem.largeSubtitle
@@ -321,6 +342,8 @@ extension SettingsController {
                 await dataSource.apply(durianSnapshot)
             case .grape:
                 await dataSource.apply(grapeSnapshot)
+            case .mango:
+                await dataSource.apply(mandarineSnapshot)
             default:
                 break
             }
@@ -342,6 +365,10 @@ extension SettingsController {
                 }, toSection: section)
             case is GrapeSettingsItems.Type:
                 snapshot.appendItems(GrapeSettingsItems.settings(for: section).map { item in
+                    item.configuredSetting(controller: self, delegate: self)
+                }, toSection: section)
+            case is MandarineSettingsItems.Type:
+                snapshot.appendItems(MandarineSettingsItems.settings(for: section).map { item in
                     item.configuredSetting(controller: self, delegate: self)
                 }, toSection: section)
             default:
@@ -439,6 +466,12 @@ extension SettingsController : SettingsDelegate {
                         await tabController.gamePopulationManager.grapeSystem.setSetting(setting: await item.setting, value: newValue)
                     }
                 }
+            case .mandarine:
+                for item in MandarineSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        await tabController.gamePopulationManager.mandarineSystem.setSetting(setting: await item.setting, value: newValue)
+                    }
+                }
             default:
                 break
             }
@@ -473,6 +506,12 @@ extension SettingsController : SettingsDelegate {
                         await tabController.gamePopulationManager.grapeSystem.setSetting(setting: await item.setting, value: newValue)
                     }
                 }
+            case .mandarine:
+                for item in MandarineSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        await tabController.gamePopulationManager.mandarineSystem.setSetting(setting: await item.setting, value: newValue)
+                    }
+                }
             default:
                 break
             }
@@ -505,6 +544,12 @@ extension SettingsController : SettingsDelegate {
                 for item in GrapeSettingsItems.allCases {
                     if item.rawValue == setting.key {
                         await tabController.gamePopulationManager.grapeSystem.setSetting(setting: await item.setting, value: newValue)
+                    }
+                }
+            case .mandarine:
+                for item in MandarineSettingsItems.allCases {
+                    if item.rawValue == setting.key {
+                        await tabController.gamePopulationManager.mandarineSystem.setSetting(setting: await item.setting, value: newValue)
                     }
                 }
             default:

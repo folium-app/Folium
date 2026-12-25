@@ -56,6 +56,8 @@
 		</dict>
 		<key>Guava.xcscheme_^#shared#^_</key>
 		<dict>
+			<key>isShown</key>
+			<false/>
 			<key>orderHint</key>
 			<integer>12</integer>
 		</dict>
@@ -76,7 +78,7 @@
 		<key>Mandarine.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>isShown</key>
-			<true/>
+			<false/>
 			<key>orderHint</key>
 			<integer>1</integer>
 		</dict>
@@ -112,6 +114,11 @@
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
 		<key>E6016A1C303FE0EA006F3A06</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>E618158130C91EBB003E8A29</key>
 		<dict>
 			<key>primary</key>
 			<true/>

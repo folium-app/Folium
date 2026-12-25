@@ -41,3 +41,21 @@ extension Sequence {
         return result
     }
 }
+
+extension Sequence where Element: Hashable {
+    @inlinable
+        func uniqued() -> [Element] {
+            var seen = Set<Element>()
+            var result: [Element] = []
+
+            result.reserveCapacity(underestimatedCount)
+
+            for element in self {
+                if seen.insert(element).inserted {
+                    result.append(element)
+                }
+            }
+
+            return result
+        }
+}

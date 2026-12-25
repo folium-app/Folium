@@ -5,9 +5,11 @@
 //  Created by Jarrod Norwell on 7/6/2026.
 //
 
-/*
 import Foundation
 import SettingsKit
+import UIKit
+
+import Mandarine
 
 enum MandarineSettingsItems : String, CaseIterable {
     // Debugging (General)
@@ -30,30 +32,102 @@ enum MandarineSettingsItems : String, CaseIterable {
     case vsync = "mandarine.vsync"
     case widescreen = "mandarine.widescreen"
     
+    // Graphics (PGXP)
+    case pgxpEnabled = "mandarine.pgxpEnabled"
+    case pgxpTextureCorrection = "mandarine.pgxpTextureCorrection"
+    case pgxpColorCorrection = "mandarine.pgxpColorCorrection"
+    case pgxpCullingCorrection = "mandarine.pgxpCullingCorrection"
+    case pgxpPreserveProjection = "mandarine.pgxpPreserveProjection"
+    case pgxpCpuMode = "mandarine.pgxpCpuMode"
+    case pgxpVertexCache = "mandarine.pgxpVertexCache"
+    
     // Graphics (Resolution)
-    case height = "mandarine.height"
-    case width = "mandarine.width"
+    case multiplier = "mandarine.multiplier"
     
     // Sound (General)
     case soundEnabled = "mandarine.soundEnabled"
     
     // System (General)
+    case cachedInterpreter = "mandarine.cachedInterpreter"
     case extendedMemory = "mandarine.extendedMemory"
     case preserveState = "mandarine.preserveState"
     case timeTravel = "mandarine.timeTravel"
+    
+    var description: String? {
+        switch self {
+        case .logBios:
+            nil
+        case .logCdrom:
+            nil
+        case .logController:
+            nil
+        case .logDma:
+            nil
+        case .logGpu:
+            nil
+        case .logGte:
+            nil
+        case .logMdec:
+            nil
+        case .logMemoryCard:
+            nil
+        case .logMemoryControl:
+            nil
+        case .logSpu:
+            nil
+        case .logSystem:
+            nil
+        case .forceNTSC:
+            nil
+        case .forceWidescreen:
+            nil
+        case .nativeTextureFormat:
+            nil
+        case .vsync:
+            nil
+        case .widescreen:
+            nil
+        case .multiplier:
+            nil
+        case .soundEnabled:
+            nil
+        case .cachedInterpreter:
+            nil
+        case .extendedMemory:
+            nil
+        case .preserveState:
+            nil
+        case .timeTravel:
+            nil
+        case .pgxpEnabled:
+            nil
+        case .pgxpTextureCorrection:
+            nil
+        case .pgxpColorCorrection:
+            nil
+        case .pgxpCullingCorrection:
+            nil
+        case .pgxpPreserveProjection:
+            nil
+        case .pgxpCpuMode:
+            nil
+        case .pgxpVertexCache:
+            nil
+        }
+    }
     
     var title: String {
         switch self {
         case .logBios:
             "Log BIOS"
         case .logCdrom:
-            " Log CDROM"
+            "Log CD-ROM"
         case .logController:
             "Log Controller"
         case .logDma:
             "Log DMA"
         case .logGpu:
-            "Log GPU"
+            "Log DMA"
         case .logGte:
             "Log GTE"
         case .logMdec:
@@ -66,7 +140,6 @@ enum MandarineSettingsItems : String, CaseIterable {
             "Log SPU"
         case .logSystem:
             "Log System"
-            
         case .forceNTSC:
             "Force NTSC"
         case .forceWidescreen:
@@ -74,81 +147,165 @@ enum MandarineSettingsItems : String, CaseIterable {
         case .nativeTextureFormat:
             "Native Texture Format"
         case .vsync:
-            "Vertical Sync"
+            "V-Sync"
         case .widescreen:
             "Widescreen"
-            
-        case .height:
-            "Height"
-        case .width:
-            "Width"
-            
+        case .multiplier:
+            "Multiplier"
         case .soundEnabled:
             "Sound"
-            
+        case .cachedInterpreter:
+            "Cached Interpreter"
         case .extendedMemory:
             "Extended Memory"
         case .preserveState:
             "Preserve State"
         case .timeTravel:
             "Time Travel"
+        case .pgxpEnabled:
+            "Enabled"
+        case .pgxpTextureCorrection:
+            "Texture Correction"
+        case .pgxpColorCorrection:
+            "Color Correction"
+        case .pgxpCullingCorrection:
+            "Culling Correction"
+        case .pgxpPreserveProjection:
+            "Preserve Projection"
+        case .pgxpCpuMode:
+            "CPU Mode"
+        case .pgxpVertexCache:
+            "Vertex Cache"
         }
     }
     
-    var details: String? {
+    var secondaryTitle: String? {
         switch self {
         case .logBios:
-            ""
+            nil
         case .logCdrom:
-            ""
+            nil
         case .logController:
-            ""
+            nil
         case .logDma:
-            ""
+            nil
         case .logGpu:
-            ""
+            nil
         case .logGte:
-            ""
+            nil
         case .logMdec:
-            ""
+            nil
         case .logMemoryCard:
-            ""
+            nil
         case .logMemoryControl:
-            ""
+            nil
         case .logSpu:
-            ""
+            nil
         case .logSystem:
-            ""
-            
+            nil
         case .forceNTSC:
-            "Force NTSC"
+            nil
         case .forceWidescreen:
-            "Force enable widescreen so the renderer outputs 16:9 in 3D"
+            nil
         case .nativeTextureFormat:
-            ""
+            nil
         case .vsync:
-            "Enable vertical sync so the renderer runs at the displays refresh rate"
+            nil
         case .widescreen:
-            "Enable widescreen so the renderer outputs 16:9 in 3D"
-            
-        case .height:
-            "Sets the height at which the renderer will output to"
-        case .width:
-            "Sets the width at which the renderer will output to"
-            
+            nil
+        case .multiplier:
+            nil
         case .soundEnabled:
-            "Enable sound output"
-            
+            nil
+        case .cachedInterpreter:
+            nil
         case .extendedMemory:
-            "Extends the system memory to 8 MB"
+            "Extend to 8 MB"
         case .preserveState:
-            ""
+            nil
         case .timeTravel:
-            ""
+            nil
+        case .pgxpEnabled:
+            nil
+        case .pgxpTextureCorrection:
+            nil
+        case .pgxpColorCorrection:
+            nil
+        case .pgxpCullingCorrection:
+            nil
+        case .pgxpPreserveProjection:
+            nil
+        case .pgxpCpuMode:
+            nil
+        case .pgxpVertexCache:
+            nil
         }
     }
     
-    func setting(_ delegate: SettingDelegate? = nil) -> BaseSetting {
+    var setting: mandarine.SETTING {
+        switch self {
+        case .logBios:
+                .LOG_BIOS
+        case .logCdrom:
+                .LOG_CDROM
+        case .logController:
+                .LOG_CONTROLLER
+        case .logDma:
+                .LOG_DMA
+        case .logGpu:
+                .LOG_GPU
+        case .logGte:
+                .LOG_GTE
+        case .logMdec:
+                .LOG_MDEC
+        case .logMemoryCard:
+                .LOG_MEMORY_CARD
+        case .logMemoryControl:
+                .LOG_MEMORY_CONTROL
+        case .logSpu:
+                .LOG_SPU
+        case .logSystem:
+                .LOG_SYSTEM
+        case .forceNTSC:
+                .FORCE_NTSC
+        case .forceWidescreen:
+                .FORCE_WIDESCREEN
+        case .nativeTextureFormat:
+                .NATIVE_TEXTURE_FORMAT
+        case .vsync:
+                .VSYNC
+        case .widescreen:
+                .WIDESCREEN
+        case .multiplier:
+                .RESOLUTION
+        case .soundEnabled:
+                .SOUND_ENABLED
+        case .cachedInterpreter:
+                .CACHED_INTERPRETER
+        case .extendedMemory:
+                .EXTENDED_MEMORY
+        case .preserveState:
+                .PRESERVE_STATE
+        case .timeTravel:
+                .TIME_TRAVEL
+        case .pgxpEnabled:
+                .PGXP_ENABLED
+        case .pgxpTextureCorrection:
+                .PGXP_TEXTURE_CORRECTION
+        case .pgxpColorCorrection:
+                .PGXP_COLOR_CORRECTION
+        case .pgxpCullingCorrection:
+                .PGXP_CULLING_CORRECTION
+        case .pgxpPreserveProjection:
+                .PGXP_PRESERVE_PROJECTiON
+        case .pgxpCpuMode:
+                .PGXP_CPU_MODE
+        case .pgxpVertexCache:
+                .PGXP_VERTEX_CACHE
+        }
+    }
+    
+    func configuredSetting(controller: UIViewController, delegate: any SettingsDelegate? = nil) -> SettingsItem {
         switch self {
         case .logBios,
                 .logCdrom,
@@ -160,40 +317,65 @@ enum MandarineSettingsItems : String, CaseIterable {
                 .logMemoryCard,
                 .logMemoryControl,
                 .logSpu,
-                .logSystem,
-                .forceNTSC,
+                .logSystem:
+                .selection(SelectionSetting(values: [
+                    SelectionSetting.Selection(index: 0, title: "Off"),
+                    SelectionSetting.Selection(index: 1, title: "Low"),
+                    SelectionSetting.Selection(index: 2, title: "Medium"),
+                    SelectionSetting.Selection(index: 3, title: "High"),
+                ],
+                                            value: UserDefaults.standard.integer(forKey: rawValue),
+                                            key: rawValue,
+                                            title: title,
+                                            description: description,
+                                            secondaryTitle: secondaryTitle,
+                                            delegate: delegate))
+            case .forceNTSC,
                 .forceWidescreen,
                 .nativeTextureFormat,
                 .vsync,
                 .widescreen,
                 .soundEnabled,
+                .cachedInterpreter,
                 .extendedMemory,
                 .preserveState,
-                .timeTravel:
-            BoolSetting(key: rawValue,
-                        title: title,
-                        details: details,
-                        secondaryTitle: nil,
-                        isEnabled: true,
-                        value: UserDefaults.standard.bool(forKey: rawValue),
-                        delegate: delegate)
+                .timeTravel,
+                .pgxpEnabled,
+                .pgxpTextureCorrection,
+                .pgxpColorCorrection,
+                .pgxpCullingCorrection,
+                .pgxpPreserveProjection,
+                .pgxpCpuMode,
+                .pgxpVertexCache:
+                .boolean(BooleanSetting(value: UserDefaults.standard.bool(forKey: rawValue),
+                                        key: rawValue,
+                                        title: title,
+                                        description: description,
+                                        secondaryTitle: secondaryTitle,
+                                        delegate: delegate))
         
-        case .height,
-                .width:
-            InputNumberSetting(key: rawValue,
-                               title: title,
-                               details: details,
-                               secondaryTitle: nil,
-                               isEnabled: true,
-                               min: self == .height ? 480 : 640,
-                               max: self == .height ? 960 : 1280,
-                               value: UserDefaults.standard.double(forKey: rawValue),
-                               delegate: delegate)
+        case .multiplier:
+                .selection(SelectionSetting(values: [
+                    SelectionSetting.Selection(index: 0, title: "Native"),
+                    SelectionSetting.Selection(index: 1, title: "2x"),
+                    SelectionSetting.Selection(index: 2, title: "3x"),
+                    SelectionSetting.Selection(index: 3, title: "4x"),
+                    SelectionSetting.Selection(index: 4, title: "5x"),
+                    SelectionSetting.Selection(index: 5, title: "6x"),
+                    SelectionSetting.Selection(index: 6, title: "7x"),
+                    SelectionSetting.Selection(index: 7, title: "8x")
+                ],
+                                            value: UserDefaults.standard.integer(forKey: rawValue),
+                                            key: rawValue,
+                                            title: title,
+                                            description: description,
+                                            secondaryTitle: secondaryTitle,
+                                            delegate: delegate))
         }
     }
     
-    static func settings(_ header: SettingsHeaders) -> [MandarineSettingsItems] {
-        switch header {
+    static func settings(for section: SettingSection) -> [MandarineSettingsItems] {
+        switch section {
         case .debuggingGeneral:
             [
                 .logBios,
@@ -216,10 +398,19 @@ enum MandarineSettingsItems : String, CaseIterable {
                 .vsync,
                 .widescreen
             ]
+        case .mandarineGraphicsPGXP:
+            [
+                .pgxpEnabled,
+                .pgxpTextureCorrection,
+                .pgxpColorCorrection,
+                .pgxpCullingCorrection,
+                .pgxpPreserveProjection,
+                .pgxpCpuMode,
+                .pgxpVertexCache
+            ]
         case .graphicsResolution:
             [
-                .height,
-                .width
+                .multiplier
             ]
         case .soundGeneral:
             [
@@ -227,6 +418,7 @@ enum MandarineSettingsItems : String, CaseIterable {
             ]
         case .systemGeneral:
             [
+                .cachedInterpreter,
                 .extendedMemory,
                 .preserveState,
                 .timeTravel
@@ -236,4 +428,3 @@ enum MandarineSettingsItems : String, CaseIterable {
         }
     }
 }
-*/

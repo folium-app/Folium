@@ -21,6 +21,8 @@ struct AspectRatioManager {
     static let plum: AspectRatio = ((3.0 / 4.0, 4.0 / 3.0), (3.0 / 4.0, 4.0 / 3.0))
     static let tomato: AspectRatio = ((3.0 / 4.0, 4.0 / 3.0), (3.0 / 4.0, 4.0 / 3.0))
     
+    static let vion: AspectRatio = ((9.0 / 16.0, 16.0 / 9.0), (9.0 / 16.0, 16.0 / 9.0))
+    
     static func aspectRatio(for system: System) -> AspectRatio {
         switch system {
         case .cherry:
@@ -45,6 +47,9 @@ struct AspectRatioManager {
             AspectRatioManager.plum
         case .tomato:
             AspectRatioManager.tomato
+        
+        case .vion:
+            AspectRatioManager.vion
         }
     }
 }

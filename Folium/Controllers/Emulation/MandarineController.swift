@@ -9,6 +9,7 @@ import ConstraintKit
 import ExtensionsKit
 import FontKit
 import GameController
+import MetalKit
 import UIKit
 
 import Mandarine
@@ -38,28 +39,28 @@ class MandarineController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(preferredElementSize: .medium, children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard let mandarineGame: MandarineGame = self.game as? MandarineGame else {
+                                        guard case .mandarine(let item) = self.item else {
                                             completion([])
                                             return
                                         }
                                         
                                         Task {
                                             completion([
-                                                UIAction.async(title: await mandarineGame.mandarineSystem.paused ? "Resume" : "Pause",
-                                                               image: UIImage(systemName: await mandarineGame.mandarineSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                   if await mandarineGame.mandarineSystem.paused {
-                                                                       await mandarineGame.mandarineSystem.set(change: true, isPaused: false)
+                                                UIAction.async(title: await item.actorSystem.paused ? "Resume" : "Pause",
+                                                               image: UIImage(systemName: await item.actorSystem.paused ? "play.fill" : "pause.fill")) { action in
+                                                                   if await item.actorSystem.paused {
+                                                                       await item.actorSystem.set(change: true, isPaused: false)
                                                                    } else {
-                                                                       await mandarineGame.mandarineSystem.set(change: true, isPaused: true)
+                                                                       await item.actorSystem.set(change: true, isPaused: true)
                                                                    }
                                                 },
                                                 UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                    await mandarineGame.mandarineSystem.stop()
+                                                    await item.actorSystem.stop()
                                                     
-                                                    self.game = nil
+                                                    self.item = nil
                                                     
                                                     if let tabController: TabController = self.tabBarController as? TabController {
-                                                        tabController.game = nil
+                                                        tabController.item = nil
                                                         
                                                         tabController.selectedIndex = .gamesController
                                                         tabController.switchEmulationController(with: NoEmulationController())
@@ -106,7 +107,7 @@ class MandarineController : ControlsController {
             return
         }
         
-        leftThumbstickView = ThumbstickView()
+        leftThumbstickView = ThumbstickView(minValue: -1, maxValue: 1)
         guard let leftThumbstickView else {
             return
         }
@@ -119,31 +120,31 @@ class MandarineController : ControlsController {
             self.release(button: .l3)
         }
         leftThumbstickView.didDrag = { point in
-            guard let mandarineGame: MandarineGame = self.game as? MandarineGame else {
+            guard case .mandarine(let item) = self.item else {
                 return
             }
             
             let cx = UInt8(abs(max(-1.0, min(1.0, point.x))) * 127)
             let cy = UInt8(abs(max(-1.0, min(1.0, point.y))) * 127)
             
-            mandarineGame.mandarineSystem.drag(thumbstick: "l_up", value: point.y > 0 ? cy : 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "l_down", value: point.y < 0 ? cy : 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "l_left", value: point.x < 0 ? cx : 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "l_right", value: point.x > 0 ? cx : 0)
+            item.actorSystem.drag(thumbstick: "l_up", value: point.y > 0 ? cy : 0)
+            item.actorSystem.drag(thumbstick: "l_down", value: point.y < 0 ? cy : 0)
+            item.actorSystem.drag(thumbstick: "l_left", value: point.x < 0 ? cx : 0)
+            item.actorSystem.drag(thumbstick: "l_right", value: point.x > 0 ? cx : 0)
         }
         leftThumbstickView.didUndrag = {
-            guard let mandarineGame: MandarineGame = self.game as? MandarineGame else {
+            guard case .mandarine(let item) = self.item else {
                 return
             }
             
-            mandarineGame.mandarineSystem.drag(thumbstick: "l_up", value: 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "l_down", value: 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "l_left", value: 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "l_right", value: 0)
+            item.actorSystem.drag(thumbstick: "l_up", value: 0)
+            item.actorSystem.drag(thumbstick: "l_down", value: 0)
+            item.actorSystem.drag(thumbstick: "l_left", value: 0)
+            item.actorSystem.drag(thumbstick: "l_right", value: 0)
         }
         view.addSubview(leftThumbstickView)
         
-        rightThumbstickView = ThumbstickView()
+        rightThumbstickView = ThumbstickView(minValue: -1, maxValue: 1)
         guard let rightThumbstickView else {
             return
         }
@@ -156,27 +157,27 @@ class MandarineController : ControlsController {
             self.release(button: .r3)
         }
         rightThumbstickView.didDrag = { point in
-            guard let mandarineGame: MandarineGame = self.game as? MandarineGame else {
+            guard case .mandarine(let item) = self.item else {
                 return
             }
             
             let cx = UInt8(abs(max(-1.0, min(1.0, point.x))) * 127)
             let cy = UInt8(abs(max(-1.0, min(1.0, point.y))) * 127)
             
-            mandarineGame.mandarineSystem.drag(thumbstick: "r_up", value: point.y > 0 ? cy : 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "r_down", value: point.y < 0 ? cy : 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "r_left", value: point.x < 0 ? cx : 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "r_right", value: point.x > 0 ? cx : 0)
+            item.actorSystem.drag(thumbstick: "r_up", value: point.y > 0 ? cy : 0)
+            item.actorSystem.drag(thumbstick: "r_down", value: point.y < 0 ? cy : 0)
+            item.actorSystem.drag(thumbstick: "r_left", value: point.x < 0 ? cx : 0)
+            item.actorSystem.drag(thumbstick: "r_right", value: point.x > 0 ? cx : 0)
         }
         rightThumbstickView.didUndrag = {
-            guard let mandarineGame: MandarineGame = self.game as? MandarineGame else {
+            guard case .mandarine(let item) = self.item else {
                 return
             }
             
-            mandarineGame.mandarineSystem.drag(thumbstick: "r_up", value: 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "r_down", value: 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "r_left", value: 0)
-            mandarineGame.mandarineSystem.drag(thumbstick: "r_right", value: 0)
+            item.actorSystem.drag(thumbstick: "r_up", value: 0)
+            item.actorSystem.drag(thumbstick: "r_down", value: 0)
+            item.actorSystem.drag(thumbstick: "r_left", value: 0)
+            item.actorSystem.drag(thumbstick: "r_right", value: 0)
         }
         view.addSubview(rightThumbstickView)
         
@@ -341,21 +342,21 @@ class MandarineController : ControlsController {
     
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        guard let mandarineGame: MandarineGame = game as? MandarineGame else {
+        guard case .mandarine(let item) = self.item, let primaryRenderingView = primaryRenderingView as? MTKView else {
             return
         }
         
         Task {
-            if await mandarineGame.mandarineSystem.running {
+            if await item.actorSystem.running {
                 return
             }
             
-            await mandarineGame.mandarineSystem.insertDisc(at: mandarineGame.details.fileURL)
+            await item.actorSystem.insertDisc(at: item.fileDetails.url)
             
-            await mandarineGame.mandarineSystem.set(change: true, isRunning: true)
+            await item.actorSystem.set(change: true, isRunning: true)
             
-            await mandarineGame.mandarineSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
-            mandarineGame.mandarineSystem.videoBuffer15Bit { context, pointer in
+            await item.actorSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
+            item.actorSystem.videoBuffer15Bit { context, pointer in
                 guard let context, let pointer else {
                     return
                 }
@@ -364,19 +365,19 @@ class MandarineController : ControlsController {
                 
                 guard let imageView: UIImageView = viewController.primaryRenderingView as? UIImageView,
                       let secondaryImageView: UIImageView = viewController.primaryBackgroundRenderingView as? UIImageView,
-                      let game: MandarineGame = viewController.game as? MandarineGame else {
+                      case .mandarine(let item) = viewController.item else {
                     return
                 }
                 
                 let cgImage: CGImage? = CGImage.mandarine15Bit(pointer, 1024, 512)
                 
                 Task { @MainActor in
-                    let height: Int32 = await game.mandarineSystem.framebufferHeight
-                    let width: Int32 = await game.mandarineSystem.framebufferWidth
+                    let height: Int32 = await item.actorSystem.framebufferHeight
+                    let width: Int32 = await item.actorSystem.framebufferWidth
                     
                     guard let cgImage,
-                          let cropped: CGImage = cgImage.cropping(to: CGRectMake(CGFloat(await game.mandarineSystem.framebufferStartX),
-                                                                                 CGFloat(await game.mandarineSystem.framebufferStartY),
+                          let cropped: CGImage = cgImage.cropping(to: CGRectMake(CGFloat(await item.actorSystem.framebufferStartX),
+                                                                                 CGFloat(await item.actorSystem.framebufferStartY),
                                                                                  CGFloat(width),
                                                                                  CGFloat(height))) else {
                         return
@@ -391,7 +392,7 @@ class MandarineController : ControlsController {
                 }
             }
             
-            mandarineGame.mandarineSystem.videoBuffer24Bit { context, pointer in
+            item.actorSystem.videoBuffer24Bit { context, pointer in
                 guard let context, let pointer else {
                     return
                 }
@@ -400,19 +401,19 @@ class MandarineController : ControlsController {
                 
                 guard let imageView: UIImageView = viewController.primaryRenderingView as? UIImageView,
                       let secondaryImageView: UIImageView = viewController.primaryBackgroundRenderingView as? UIImageView,
-                      let game: MandarineGame = viewController.game as? MandarineGame else {
+                      case .mandarine(let item) = viewController.item else {
                     return
                 }
                 
                 let cgImage: CGImage? = CGImage.mandarine24Bit(pointer, 1024, 512)
                 
                 Task { @MainActor in
-                    let height: Int32 = await game.mandarineSystem.framebufferHeight
-                    let width: Int32 = await game.mandarineSystem.framebufferWidth
+                    let height: Int32 = await item.actorSystem.framebufferHeight
+                    let width: Int32 = await item.actorSystem.framebufferWidth
                     
                     guard let cgImage,
-                          let cropped: CGImage = cgImage.cropping(to: CGRectMake(CGFloat(await game.mandarineSystem.framebufferStartX),
-                                                                                 CGFloat(await game.mandarineSystem.framebufferStartY),
+                          let cropped: CGImage = cgImage.cropping(to: CGRectMake(CGFloat(await item.actorSystem.framebufferStartX),
+                                                                                 CGFloat(await item.actorSystem.framebufferStartY),
                                                                                  CGFloat(width),
                                                                                  CGFloat(height))) else {
                         return
@@ -427,50 +428,50 @@ class MandarineController : ControlsController {
                 }
             }
             
-            await mandarineGame.mandarineSystem.start()
+            await item.actorSystem.start(primaryRenderingView)
         }
     }
     
     func press(button: MandarineButton) {
-        guard let mandarineGame: MandarineGame = game as? MandarineGame else {
+        guard case .mandarine(let item) = self.item else {
             return
         }
         
-        press(button: button, using: mandarineGame.mandarineSystem)
+        press(button: button, using: item.actorSystem)
     }
     
     func release(button: MandarineButton) {
-        guard let mandarineGame: MandarineGame = game as? MandarineGame else {
+        guard case .mandarine(let item) = self.item else {
             return
         }
         
-        release(button: button, using: mandarineGame.mandarineSystem)
+        release(button: button, using: item.actorSystem)
     }
     
     override nonisolated func receive(button: MandarineButton, pressed: Bool) {
-        guard let mandarineGame: MandarineGame = game as? MandarineGame else {
+        guard case .mandarine(let item) = self.item else {
             return
         }
         
         if pressed {
-            press(button: button, index: 2, using: mandarineGame.mandarineSystem)
+            press(button: button, index: 2, using: item.actorSystem)
         } else {
-            release(button: button, index: 2, using: mandarineGame.mandarineSystem)
+            release(button: button, index: 2, using: item.actorSystem)
         }
     }
     
     override func applicationStateDidChange(_ applicationState: ApplicationState) async {
-        guard let mandarineGame: MandarineGame = game as? MandarineGame else {
+        guard case .mandarine(let item) = self.item else {
             return
         }
         
         switch applicationState {
         case .backgrounded,
                 .disconnected:
-            await mandarineGame.mandarineSystem.set(change: true, isPaused: true)
+            await item.actorSystem.set(change: true, isPaused: true)
         case .foregrounded:
             if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
-                await mandarineGame.mandarineSystem.set(change: true, isPaused: false)
+                await item.actorSystem.set(change: true, isPaused: false)
             }
         }
     }

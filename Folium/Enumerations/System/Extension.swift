@@ -63,5 +63,12 @@ enum Extension : String {
     case gba = "gba"
     nonisolated static let tomato: [Extension] = [.gba]
     
+    
+    // Vion (Sony - PlayStation Vita)
+    case pkg = "pkg"
+    case pup = "pup"
+    case vpk = "vpk"
+    nonisolated static let vion: [Extension] = [.pkg, .pup, .vpk]
+    
     nonisolated var string: String { rawValue }
 }

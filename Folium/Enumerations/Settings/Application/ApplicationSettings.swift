@@ -227,9 +227,9 @@ enum ApplicationSettingsItems : String, CaseIterable {
                             break
                         }
                         
-                        let alertController: UIAlertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
-                        alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
-                        controller.present(alertController, animated: true)
+                        let alertController: UIAlertController = await UIAlertController(title: title, message: message, preferredStyle: .alert)
+                        await alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+                        await controller.present(alertController, animated: true)
                     }
                 },
                                 key: rawValue,

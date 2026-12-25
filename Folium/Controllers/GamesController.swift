@@ -15,20 +15,30 @@ import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
 
+import VionBridge
+
+enum FileInstallType {
+    case pkg, vpk, firmware, license, unknown
+}
+
 enum HostingOrJoiningState {
     case disconnected,
          hosting,
          joined
 }
 
+typealias DataSource = UICollectionViewDiffableDataSource<String, LibraryItem>
+typealias Snapshot = NSDiffableDataSourceSnapshot<String, LibraryItem>
+
 class GamesController : UICollectionViewController {
     var currentlyImportingSystemFile: String? = nil
     var importFileType: ImportFileType = .game
+    var fileInstallType: FileInstallType = .unknown
     
     var hostingOrJoiningState: HostingOrJoiningState = .disconnected
     var selectedSnapshot: SelectedSnapshot = .durian {
         didSet {
-            guard let dataSource: UICollectionViewDiffableDataSource<String, Game> else {
+            guard let dataSource else {
                 return
             }
             
@@ -105,6 +115,14 @@ class GamesController : UICollectionViewController {
                     }
                     
                     await dataSource.apply(tomatoSnapshot)
+                    
+                    
+                case .vion:
+                    guard let vionSnapshot else {
+                        return
+                    }
+                    
+                    await dataSource.apply(vionSnapshot)
                 default:
                     break
                 }
@@ -112,18 +130,20 @@ class GamesController : UICollectionViewController {
         }
     }
     
-    var dataSource: UICollectionViewDiffableDataSource<String, Game>? = nil
-    var cherrySnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var cytrusSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var durianSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var grapeSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var guavaSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var kiwiSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var lycheeSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var mandarineSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var mangoSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var plumSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
-    var tomatoSnapshot: NSDiffableDataSourceSnapshot<String, Game>? = nil
+    var dataSource: DataSource?
+    var cherrySnapshot: Snapshot?
+    var cytrusSnapshot: Snapshot?
+    var durianSnapshot: Snapshot?
+    var grapeSnapshot: Snapshot?
+    var guavaSnapshot: Snapshot?
+    var kiwiSnapshot: Snapshot?
+    var lycheeSnapshot: Snapshot?
+    var mandarineSnapshot: Snapshot?
+    var mangoSnapshot: Snapshot?
+    var plumSnapshot: Snapshot?
+    var tomatoSnapshot: Snapshot?
+    
+    var vionSnapshot: Snapshot?
     
     nonisolated(unsafe) var advertiser: MCNearbyServiceAdvertiser? = nil
     nonisolated(unsafe) var browser: MCNearbyServiceBrowser? = nil
@@ -146,12 +166,16 @@ class GamesController : UICollectionViewController {
             UIBarButtonItemGroup(barButtonItems: [
                 UIBarButtonItem(image: UIImage(systemName: "plus"),
                                 primaryAction: UIAction(image: UIImage(systemName: "opticaldisc")) { action in
-                                    self.importFileType = .game
-                                    
-                                    let documentPickerController: UIDocumentPickerViewController = UIDocumentPickerViewController(forOpeningContentTypes: self.selectedSnapshot.types, asCopy: true)
-                                    documentPickerController.allowsMultipleSelection = true
-                                    documentPickerController.delegate = self
-                                    self.present(documentPickerController, animated: true)
+                                    if self.fileInstallType == .unknown {
+                                        self.importFileType = .game
+                                        
+                                        let documentPickerController: UIDocumentPickerViewController = UIDocumentPickerViewController(forOpeningContentTypes: self.selectedSnapshot.types, asCopy: true)
+                                        documentPickerController.allowsMultipleSelection = true
+                                        documentPickerController.delegate = self
+                                        self.present(documentPickerController, animated: true)
+                                    } else {
+                                        self.openDocumentPickerForInstall()
+                                    }
                                 }),
                 UIBarButtonItem(image: UIImage(systemName: "ellipsis"), menu: UIMenu(children: [
                     UIDeferredMenuElement.uncached { completion in
@@ -198,6 +222,9 @@ class GamesController : UICollectionViewController {
                                 UIMenu(title: "Sony", image: UIImage(systemName: "cpu"), children: [
                                     UIAction(title: "PlayStation 1") { action in
                                         self.selectedSnapshot = .mandarine
+                                    },
+                                    UIAction(title: "PlayStation Vita") { action in
+                                        self.selectedSnapshot = .vion
                                     }
                                 ])
                             ]),
@@ -288,22 +315,22 @@ class GamesController : UICollectionViewController {
         refreshControl.addTarget(self, action: #selector(repopulate(_:)), for: .valueChanged)
         collectionView.refreshControl = refreshControl
         
-        let cherryCell: UICollectionView.CellRegistration<CherryCell, CherryGame> = CellManager.Library.cherryCell(viewController: self)
-        let cytrusCell: UICollectionView.CellRegistration<CytrusCell, CytrusGame> = CellManager.Library.cytrusCell(viewController: self)
-        let durianCell: UICollectionView.CellRegistration<DurianCell, DurianGame> = CellManager.Library.durianCell(viewController: self)
-        let grapeCell: UICollectionView.CellRegistration<GrapeCell, GrapeGame> = CellManager.Library.grapeCell(viewController: self)
-        let guavaCell: UICollectionView.CellRegistration<GuavaCell, GuavaGame> = CellManager.Library.guavaCell(viewController: self)
-        let kiwiCell: UICollectionView.CellRegistration<KiwiCell, KiwiGame> = CellManager.Library.kiwiCell(viewController: self)
-        let lycheeCell: UICollectionView.CellRegistration<LycheeCell, LycheeGame> = CellManager.Library.lycheeCell(viewController: self)
-        let mandarineCell: UICollectionView.CellRegistration<MandarineCell, MandarineGame> = CellManager.Library.mandarineCell(viewController: self)
-        let mangoCell: UICollectionView.CellRegistration<MangoCell, MangoGame> = CellManager.Library.mangoCell(viewController: self)
-        let plumCell: UICollectionView.CellRegistration<PlumCell, PlumGame> = CellManager.Library.plumCell(viewController: self)
-        let tomatoCell: UICollectionView.CellRegistration<TomatoCell, TomatoGame> = CellManager.Library.tomatoCell(viewController: self)
+        let cherryCell = CellManager.Library.genericCell(viewController: self)
+        let cytrusCell = CellManager.Library.genericCell(viewController: self)
+        let durianCell = CellManager.Library.genericCell(viewController: self)
+        let grapeCell = CellManager.Library.genericCell(viewController: self)
+        let guavaCell = CellManager.Library.genericCell(viewController: self)
+        let kiwiCell = CellManager.Library.genericCell(viewController: self)
+        let lycheeCell = CellManager.Library.genericCell(viewController: self)
+        let mandarineCell = CellManager.Library.genericCell(viewController: self)
+        let mangoCell = CellManager.Library.genericCell(viewController: self)
+        let plumCell = CellManager.Library.genericCell(viewController: self)
+        let tomatoCell = CellManager.Library.genericCell(viewController: self)
+        let vionCell = CellManager.Library.genericCell(viewController: self)
         
         let supplementaryCell: UICollectionView.SupplementaryRegistration<UICollectionViewListCell> = UICollectionView.SupplementaryRegistration(elementKind: .header) { supplementaryView, elementKind, indexPath in
             var contentConfiguration = UIListContentConfiguration.extraProminentInsetGroupedHeader()
-            if let dataSource: UICollectionViewDiffableDataSource<String, Game> = self.dataSource,
-               let system: String = dataSource.sectionIdentifier(for: indexPath.section) {
+            if let dataSource = self.dataSource, let system = dataSource.sectionIdentifier(for: indexPath.section) {
                 contentConfiguration.text = system
             }
             supplementaryView.contentConfiguration = contentConfiguration
@@ -311,30 +338,30 @@ class GamesController : UICollectionViewController {
         
         dataSource = UICollectionViewDiffableDataSource(collectionView: collectionView) { collectionView, indexPath, itemIdentifier in
             switch itemIdentifier {
-            case let cherryGame as CherryGame:
-                collectionView.dequeueConfiguredReusableCell(using: cherryCell, for: indexPath, item: cherryGame)
-            case let cytrusGame as CytrusGame:
-                collectionView.dequeueConfiguredReusableCell(using: cytrusCell, for: indexPath, item: cytrusGame)
-            case let durianGame as DurianGame:
-                collectionView.dequeueConfiguredReusableCell(using: durianCell, for: indexPath, item: durianGame)
-            case let grapeGame as GrapeGame:
-                collectionView.dequeueConfiguredReusableCell(using: grapeCell, for: indexPath, item: grapeGame)
-            case let guavaGame as GuavaGame:
-                collectionView.dequeueConfiguredReusableCell(using: guavaCell, for: indexPath, item: guavaGame)
-            case let kiwiGame as KiwiGame:
-                collectionView.dequeueConfiguredReusableCell(using: kiwiCell, for: indexPath, item: kiwiGame)
-            case let lycheeGame as LycheeGame:
-                collectionView.dequeueConfiguredReusableCell(using: lycheeCell, for: indexPath, item: lycheeGame)
-            case let mandarineGame as MandarineGame:
-                collectionView.dequeueConfiguredReusableCell(using: mandarineCell, for: indexPath, item: mandarineGame)
-            case let mangoGame as MangoGame:
-                collectionView.dequeueConfiguredReusableCell(using: mangoCell, for: indexPath, item: mangoGame)
-            case let plumGame as PlumGame:
-                collectionView.dequeueConfiguredReusableCell(using: plumCell, for: indexPath, item: plumGame)
-            case let tomatoGame as TomatoGame:
-                collectionView.dequeueConfiguredReusableCell(using: tomatoCell, for: indexPath, item: tomatoGame)
-            default:
-                nil
+            case .cherry(let item):
+                collectionView.dequeueConfiguredReusableCell(using: cherryCell, for: indexPath, item: .cherry(item))
+            case .cytrus(let item):
+                collectionView.dequeueConfiguredReusableCell(using: cytrusCell, for: indexPath, item: .cytrus(item))
+            case .durian(let item):
+                collectionView.dequeueConfiguredReusableCell(using: durianCell, for: indexPath, item: .durian(item))
+            case .grape(let item):
+                collectionView.dequeueConfiguredReusableCell(using: grapeCell, for: indexPath, item: .grape(item))
+            case .guava(let item):
+                collectionView.dequeueConfiguredReusableCell(using: guavaCell, for: indexPath, item: .guava(item))
+            case .kiwi(let item):
+                collectionView.dequeueConfiguredReusableCell(using: kiwiCell, for: indexPath, item: .kiwi(item))
+            case .lychee(let item):
+                collectionView.dequeueConfiguredReusableCell(using: lycheeCell, for: indexPath, item: .lychee(item))
+            case .mandarine(let item):
+                collectionView.dequeueConfiguredReusableCell(using: mandarineCell, for: indexPath, item: .mandarine(item))
+            case .mango(let item):
+                collectionView.dequeueConfiguredReusableCell(using: mangoCell, for: indexPath, item: .mango(item))
+            case .plum(let item):
+                collectionView.dequeueConfiguredReusableCell(using: plumCell, for: indexPath, item: .plum(item))
+            case .tomato(let item):
+                collectionView.dequeueConfiguredReusableCell(using: tomatoCell, for: indexPath, item: .tomato(item))
+            case .vion(let item):
+                collectionView.dequeueConfiguredReusableCell(using: vionCell, for: indexPath, item: .vion(item))
             }
         }
         
@@ -354,12 +381,6 @@ class GamesController : UICollectionViewController {
             await populateGames()
         }
         
-        if !UserDefaults.standard.bool(forKey: "folium.2.4.4.whatsNewComplete") {
-            let whatsNewController: WhatsNewController = WhatsNewController()
-            whatsNewController.modalPresentationStyle = .overFullScreen
-            present(whatsNewController, animated: true)
-        }
-        
         let peerID: MCPeerID = MCPeerID(displayName: UIDevice.current.name)
         advertiser = MCNearbyServiceAdvertiser(peer: peerID, discoveryInfo: nil, serviceType: "foliumlink")
         browser = MCNearbyServiceBrowser(peer: peerID, serviceType: "foliumlink")
@@ -369,6 +390,15 @@ class GamesController : UICollectionViewController {
             advertiser.delegate = self
             browser.delegate = self
             session.delegate = self
+        }
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if !UserDefaults.standard.bool(forKey: "folium.2.6.2.whatsNewComplete") {
+            let whatsNewController: WhatsNewController = WhatsNewController()
+            whatsNewController.modalPresentationStyle = .overFullScreen
+            present(whatsNewController, animated: true)
         }
     }
     
@@ -382,9 +412,9 @@ class GamesController : UICollectionViewController {
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         collectionView.deselectItem(at: indexPath, animated: true)
         guard let tabController: TabController = tabBarController as? TabController,
-              tabController.game == nil,
-              let dataSource: UICollectionViewDiffableDataSource<String, Game>,
-              let game: Game = dataSource.itemIdentifier(for: indexPath) else {
+              tabController.item == nil,
+              let dataSource,
+              let item = dataSource.itemIdentifier(for: indexPath) else {
             return
         }
         
@@ -407,9 +437,9 @@ class GamesController : UICollectionViewController {
                                                                    preferredStyle: .alert)
         
         Task {
-            switch game {
-            case let cherryGame as CherryGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: cherryGame.system)
+            switch item {
+            case .cherry(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -421,7 +451,7 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = cherryGame
+                    tabController.item = LibraryItem.cherry(item)
                     
                     let cherryController: CherryController = CherryController()
                     tabController.switchEmulationController(with: cherryController)
@@ -437,8 +467,8 @@ class GamesController : UICollectionViewController {
                     //     print(error, error.localizedDescription)
                     // }
                 }
-            case let cytrusGame as CytrusGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: cytrusGame.system)
+            case .cytrus(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -450,14 +480,14 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = cytrusGame
+                    tabController.item = LibraryItem.cytrus(item)
                     
                     let cytrusController: CytrusController = CytrusController()
                     tabController.switchEmulationController(with: cytrusController)
                     // tabController.switchSettingsSnapshot(for: .cytrus)
                 }
-            case let durianGame as DurianGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: durianGame.system)
+            case .durian(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -469,14 +499,14 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = durianGame
+                    tabController.item = LibraryItem.durian(item)
                     
                     let durianController: DurianController = DurianController()
                     tabController.switchEmulationController(with: durianController)
                     tabController.switchSettingsSnapshot(for: .durian)
                 }
-            case let grapeGame as GrapeGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: grapeGame.system)
+            case .grape(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -488,14 +518,14 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = grapeGame
+                    tabController.item = LibraryItem.grape(item)
                     
                     let grapeController: GrapeController = GrapeController()
                     tabController.switchEmulationController(with: grapeController)
                     tabController.switchSettingsSnapshot(for: .grape)
                 }
-            case let guavaGame as GuavaGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: guavaGame.system)
+            case .guava(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -507,14 +537,14 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = guavaGame
+                    tabController.item = LibraryItem.guava(item)
                     
                     let guavaController: GuavaController = GuavaController()
                     tabController.switchEmulationController(with: guavaController)
                     // tabController.switchSettingsSnapshot(for: .guava)
                 }
-            case let kiwiGame as KiwiGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: kiwiGame.system)
+            case .kiwi(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -526,14 +556,14 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = kiwiGame
+                    tabController.item = LibraryItem.kiwi(item)
                     
                     let kiwiController: KiwiController = KiwiController()
                     tabController.switchEmulationController(with: kiwiController)
                     tabController.switchSettingsSnapshot(for: .kiwi)
                 }
-            case let lycheeGame as LycheeGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: lycheeGame.system)
+            case .lychee(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -545,14 +575,14 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = lycheeGame
+                    tabController.item = LibraryItem.lychee(item)
                     
                     let lycheeController: LycheeController = LycheeController()
                     tabController.switchEmulationController(with: lycheeController)
                     // tabController.switchSettingsSnapshot(for: .lychee)
                 }
-            case let mandarineGame as MandarineGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: mandarineGame.system)
+            case .mandarine(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -564,7 +594,7 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = mandarineGame
+                    tabController.item = LibraryItem.mandarine(item)
                     
                     let mandarineController: MandarineController = MandarineController()
                     tabController.switchEmulationController(with: mandarineController)
@@ -580,8 +610,8 @@ class GamesController : UICollectionViewController {
                         print(error, error.localizedDescription)
                     }
                 }
-            case let mangoGame as MangoGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: mangoGame.system)
+            case .mango(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -593,14 +623,14 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = mangoGame
+                    tabController.item = LibraryItem.mango(item)
                     
                     let mangoController: MangoController = MangoController()
                     tabController.switchEmulationController(with: mangoController)
                     // tabController.switchSettingsSnapshot(for: .mango)
                 }
-            case let plumGame as PlumGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: plumGame.system)
+            case .plum(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -612,7 +642,7 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = plumGame
+                    tabController.item = LibraryItem.plum(item)
                     
                     let plumController: PlumController = PlumController()
                     tabController.switchEmulationController(with: plumController)
@@ -628,8 +658,8 @@ class GamesController : UICollectionViewController {
                         print(error, error.localizedDescription)
                     }
                 }
-            case let tomatoGame as TomatoGame:
-                let (result, systemFiles) = await requiresSystemFiles(for: tomatoGame.system)
+            case .tomato(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     importFileType = .system
                     
@@ -641,213 +671,212 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.game = tomatoGame
+                    tabController.item = LibraryItem.tomato(item)
                     
                     let tomatoController: TomatoController = TomatoController()
                     tabController.switchEmulationController(with: tomatoController)
                     tabController.switchSettingsSnapshot(for: .tomato)
                 }
-            default:
-                break
+            case .vion(let item):
+                if fonts_installed() && main_firmware_installed() && preins_installed() {
+                    tabController.item = LibraryItem.vion(item)
+                    
+                    let vionController: VionController = VionController(titleId: item.applicationEntryDetails.titleIdentifier)
+                    tabController.switchEmulationController(with: vionController)
+                    tabController.switchSettingsSnapshot(for: .vion)
+                } else {
+                    var actions: [UIAlertAction] = []
+                    
+                    if !fonts_installed() {
+                        actions.append(UIAlertAction(title: "Install Font Package", style: .default) { action in
+                            self.alertForFirmwareInstallation()
+                        })
+                    }
+                    
+                    if !main_firmware_installed() {
+                        actions.append(UIAlertAction(title: "Install Main Firmware Package", style: .default) { action in
+                            self.alertForFirmwareInstallation()
+                        })
+                    }
+                    
+                    if !preins_installed() {
+                        actions.append(UIAlertAction(title: "Install Pre-Install Package", style: .default) { action in
+                            self.alertForFirmwareInstallation()
+                        })
+                    }
+                    
+                    for action in actions {
+                        alertController.addAction(action)
+                    }
+                    
+                    present(alertController, animated: true)
+                }
             }
         }
     }
     
-    func generateSnapshot<T>(for snapshot: inout NSDiffableDataSourceSnapshot<String, Game>, for games: [T], type: T.Type) {
-        switch T.self {
-        case is CherryGame.Type:
-            if let games: [CherryGame] = games as? [CherryGame] {
-                let sections: [CherryGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
+    func generateSnapshot(for snapshot: inout Snapshot, for items: [LibraryItem]) {
+        func identifier(for item: LibraryItem) -> UUID {
+            switch item {
+            case .cherry(let item):
+                item.gameDetails.id
+            case .cytrus(let item):
+                item.gameDetails.id
+            case .durian(let item):
+                item.gameDetails.id
+            case .grape(let item):
+                item.gameDetails.id
+            case .guava(let item):
+                item.gameDetails.id
+            case .kiwi(let item):
+                item.gameDetails.id
+            case .lychee(let item):
+                item.gameDetails.id
+            case .mandarine(let item):
+                item.gameDetails.id
+            case .mango(let item):
+                item.gameDetails.id
+            case .plum(let item):
+                item.gameDetails.id
+            case .tomato(let item):
+                item.gameDetails.id
+            case .vion(let item):
+                item.applicationEntryDetails.id
             }
-        case is CytrusGame.Type:
-            if let games: [CytrusGame] = games as? [CytrusGame] {
-                let sections: [CytrusGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
+        }
+
+        func prefix(for item: LibraryItem) -> String {
+            switch item {
+            case .cherry(let item):
+                item.gameDetails.prefix
+            case .cytrus(let item):
+                item.gameDetails.prefix
+            case .durian(let item):
+                item.gameDetails.prefix
+            case .grape(let item):
+                item.gameDetails.prefix
+            case .guava(let item):
+                item.gameDetails.prefix
+            case .kiwi(let item):
+                item.gameDetails.prefix
+            case .lychee(let item):
+                item.gameDetails.prefix
+            case .mandarine(let item):
+                item.gameDetails.prefix
+            case .mango(let item):
+                item.gameDetails.prefix
+            case .plum(let item):
+                item.gameDetails.prefix
+            case .tomato(let item):
+                item.gameDetails.prefix
+            case .vion(let item):
+                item.applicationEntryDetails.prefix
             }
-        case is DurianGame.Type:
-            if let games: [DurianGame] = games as? [DurianGame] {
-                let sections: [DurianGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        case is GrapeGame.Type:
-            if let games: [GrapeGame] = games as? [GrapeGame] {
-                let sections: [GrapeGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        case is GuavaGame.Type:
-            if let games: [GuavaGame] = games as? [GuavaGame] {
-                let sections: [GuavaGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        case is KiwiGame.Type:
-            if let games: [KiwiGame] = games as? [KiwiGame] {
-                let sections: [KiwiGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        case is LycheeGame.Type:
-            if let games: [LycheeGame] = games as? [LycheeGame] {
-                let sections: [LycheeGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        case is MandarineGame.Type:
-            if let games: [MandarineGame] = games as? [MandarineGame] {
-                let sections: [MandarineGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        case is MangoGame.Type:
-            if let games: [MangoGame] = games as? [MangoGame] {
-                let sections: [MangoGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        case is PlumGame.Type:
-            if let games: [PlumGame] = games as? [PlumGame] {
-                let sections: [PlumGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        case is TomatoGame.Type:
-            if let games: [TomatoGame] = games as? [TomatoGame] {
-                let sections: [TomatoGame] = games.mapUniqueBy({ game in game }, key: { game in game.prefix })
-                let sectionsStrings: [String] = sections.map(\.prefix)
-                
-                snapshot.appendSections(sectionsStrings.sorted())
-                snapshot.sectionIdentifiers.forEach { section in
-                    snapshot.appendItems(games.filter { game in game.prefix == section }.sorted(), toSection: section)
-                }
-            }
-        default:
-            break
+        }
+
+        let sections = items
+            .mapUniqueBy({ $0 }, key: prefix(for:))
+            .map(prefix(for:))
+            .uniqued()
+            .sorted()
+
+        snapshot.appendSections(sections)
+
+        for section in sections {
+            snapshot.appendItems(
+                items.filter { prefix(for: $0) == section },
+                toSection: section
+            )
         }
     }
     
     func populateGames(_ reinitialisingSystem: Bool = false) async {
         if let dataSource, let tabController: TabController = tabBarController as? TabController {
-            cherrySnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            cherrySnapshot = Snapshot()
             guard var cherrySnapshot else {
                 return
             }
-            generateSnapshot(for: &cherrySnapshot, for: await tabController.gamePopulationManager.retrieveGames(.cherry), type: CherryGame.self)
+            generateSnapshot(for: &cherrySnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .cherry))
             self.cherrySnapshot = cherrySnapshot
             
-            cytrusSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            cytrusSnapshot = Snapshot()
             guard var cytrusSnapshot else {
                 return
             }
-            generateSnapshot(for: &cytrusSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.cytrus), type: CytrusGame.self)
+            generateSnapshot(for: &cytrusSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .cytrus))
             self.cytrusSnapshot = cytrusSnapshot
             
-            durianSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            durianSnapshot = Snapshot()
             guard var durianSnapshot else {
                 return
             }
-            generateSnapshot(for: &durianSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.durian), type: DurianGame.self)
+            generateSnapshot(for: &durianSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .durian))
             self.durianSnapshot = durianSnapshot
             
-            grapeSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            grapeSnapshot = Snapshot()
             guard var grapeSnapshot else {
                 return
             }
-            generateSnapshot(for: &grapeSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.grape), type: GrapeGame.self)
+            generateSnapshot(for: &grapeSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .grape))
             self.grapeSnapshot = grapeSnapshot
             
-            guavaSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            guavaSnapshot = Snapshot()
             guard var guavaSnapshot else {
                 return
             }
-            generateSnapshot(for: &guavaSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.guava), type: GuavaGame.self)
+            generateSnapshot(for: &guavaSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .guava))
             self.guavaSnapshot = guavaSnapshot
             
-            kiwiSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            kiwiSnapshot = Snapshot()
             guard var kiwiSnapshot else {
                 return
             }
-            generateSnapshot(for: &kiwiSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.kiwi), type: KiwiGame.self)
+            generateSnapshot(for: &kiwiSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .kiwi))
             self.kiwiSnapshot = kiwiSnapshot
             
-            lycheeSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            lycheeSnapshot = Snapshot()
             guard var lycheeSnapshot else {
                 return
             }
-            generateSnapshot(for: &lycheeSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.lychee), type: LycheeGame.self)
+            generateSnapshot(for: &lycheeSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .lychee))
             self.lycheeSnapshot = lycheeSnapshot
             
-            mandarineSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            mandarineSnapshot = Snapshot()
             guard var mandarineSnapshot else {
                 return
             }
-            generateSnapshot(for: &mandarineSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.mandarine), type: MandarineGame.self)
+            generateSnapshot(for: &mandarineSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .mandarine))
             self.mandarineSnapshot = mandarineSnapshot
             
-            mangoSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            mangoSnapshot = Snapshot()
             guard var mangoSnapshot else {
                 return
             }
-            generateSnapshot(for: &mangoSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.mango), type: MangoGame.self)
+            generateSnapshot(for: &mangoSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .mango))
             self.mangoSnapshot = mangoSnapshot
             
-            plumSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            plumSnapshot = Snapshot()
             guard var plumSnapshot else {
                 return
             }
-            generateSnapshot(for: &plumSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.plum), type: PlumGame.self)
+            generateSnapshot(for: &plumSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .plum))
             self.plumSnapshot = plumSnapshot
             
-            tomatoSnapshot = NSDiffableDataSourceSnapshot<String, Game>()
+            tomatoSnapshot = Snapshot()
             guard var tomatoSnapshot else {
                 return
             }
-            generateSnapshot(for: &tomatoSnapshot, for: await tabController.gamePopulationManager.retrieveGames(.tomato), type: TomatoGame.self)
+            generateSnapshot(for: &tomatoSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .tomato))
             self.tomatoSnapshot = tomatoSnapshot
+            
+            
+            vionSnapshot = Snapshot()
+            guard var vionSnapshot else {
+                return
+            }
+            generateSnapshot(for: &vionSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .vion))
+            self.vionSnapshot = vionSnapshot
+            
             
             Task {
                 if #available(iOS 26.0, *) {
@@ -878,6 +907,9 @@ class GamesController : UICollectionViewController {
                     await dataSource.apply(plumSnapshot)
                 case .tomato:
                     await dataSource.apply(tomatoSnapshot)
+                    
+                case .vion:
+                    await dataSource.apply(vionSnapshot)
                 default:
                     break
                 }
@@ -892,6 +924,13 @@ class GamesController : UICollectionViewController {
             refreshControl.endRefreshing()
         }
     }
+    
+    func openDocumentPickerForInstall() {
+        let documentPickerController: UIDocumentPickerViewController = UIDocumentPickerViewController(forOpeningContentTypes: [.item],
+                                                                                                      asCopy: true)
+        documentPickerController.delegate = self
+        present(documentPickerController, animated: true)
+    }
 }
 
 extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDelegate {
@@ -900,53 +939,83 @@ extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDele
     }
     
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        guard let documentDirectoryURL: URL = .documentDirectoryURL else {
-            return
-        }
-        
-        var gamesDirectoryURL: URL = documentDirectoryURL
-        switch selectedSnapshot {
-        case .cherry,
-                .cytrus,
-                .durian,
-                .grape,
-                .guava,
-                .kiwi,
-                .lychee,
-                .mandarine,
-                .mango,
-                .plum,
-                .tomato:
-            gamesDirectoryURL.append(component: selectedSnapshot.string)
-        default:
-            break
-        }
-        
-        gamesDirectoryURL.append(component: importFileType.directory)
-        
-        Task {
-            await urls.asyncForEach { url in
-                let toURL: URL = if importFileType == .game {
-                    gamesDirectoryURL.appending(component: url.lastPathComponent)
-                } else {
-                    gamesDirectoryURL.appending(component: currentlyImportingSystemFile ?? url.lastPathComponent)
+        if let url = urls.first {
+            switch url.lowercasedPathExtension {
+            case "pkg":
+                fileInstallType = .pkg
+            case "pup":
+                fileInstallType = .firmware
+            case "vpk", "zip":
+                fileInstallType = .vpk
+            case "bin":
+                if url.lastPathComponent.lowercased() == "work.bin" {
+                    fileInstallType = .license
                 }
+            default:
+                fileInstallType = .unknown
+            }
+        }
+        
+        if fileInstallType == .unknown {
+            var gamesDirectoryURL = URL.documentsDirectory
+            switch selectedSnapshot {
+            case .cherry,
+                    .cytrus,
+                    .durian,
+                    .grape,
+                    .guava,
+                    .kiwi,
+                    .lychee,
+                    .mandarine,
+                    .mango,
+                    .plum,
+                    .tomato,
                 
-                do {
-                    try FileManager.default.copyItem(at: url, to: toURL)
-                    
-                    if let currentlyImportingSystemFile: String, let tabController: TabController = tabBarController as? TabController {
-                        await tabController.directoryManager.removeUnavailableSystemFile(currentlyImportingSystemFile)
-                    }
-                } catch {
-                    print(error, error.localizedDescription)
-                }
+                    .vion:
+                gamesDirectoryURL.append(component: selectedSnapshot.string)
+            default:
+                break
             }
             
-            controller.dismiss(animated: true) {
-                Task {
-                    await self.populateGames()
+            gamesDirectoryURL.append(component: importFileType.directory)
+            
+            Task {
+                await urls.asyncForEach { url in
+                    let toURL: URL = if importFileType == .game {
+                        gamesDirectoryURL.appending(component: url.lastPathComponent)
+                    } else {
+                        gamesDirectoryURL.appending(component: currentlyImportingSystemFile ?? url.lastPathComponent)
+                    }
+                    
+                    do {
+                        try FileManager.default.copyItem(at: url, to: toURL)
+                        
+                        if let currentlyImportingSystemFile: String, let tabController: TabController = tabBarController as? TabController {
+                            await tabController.directoryManager.removeUnavailableSystemFile(currentlyImportingSystemFile)
+                        }
+                    } catch {
+                        print(error, error.localizedDescription)
+                    }
                 }
+                
+                controller.dismiss(animated: true) {
+                    Task {
+                        await self.populateGames()
+                    }
+                }
+            }
+        } else {
+            switch fileInstallType {
+            case .pkg:
+                installPackagePKGs(urls)
+            case .vpk:
+                installPackageZIPVPKs(urls)
+            case .firmware:
+                installFirmwarePUP(urls.first)
+            case .license:
+                installBINRIFs(urls)
+            default:
+                break
             }
         }
     }
@@ -1076,3 +1145,214 @@ extension GamesController : MCSessionDelegate {
     }
 }
 
+
+
+// MARK: PKG Install
+extension GamesController {
+    func alertForPKGInstallation() {
+        let alertController: UIAlertController = UIAlertController(title: "Install Package",
+                                                                   message: "Select a PKG package file to install its associated package",
+                                                                   preferredStyle: .alert)
+        
+        alertController.addAction(UIAlertAction(title: "Select File", style: .default) { action in
+            self.installPackageFromPKG()
+        })
+        
+        alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+        
+        alertController.preferredAction = alertController.actions.first
+        present(alertController, animated: true)
+    }
+    
+    func installPackageFromPKG() {
+        fileInstallType = .pkg
+        openDocumentPickerForInstall()
+    }
+    
+    // TODO: clean this up... wow it's bad
+    func installPackagePKGs(_ urls: [URL]) {
+        Thread.detachNewThread {
+            for url in urls {
+                let packageHeader: PackageHeader = get_package_header(std.string(url.path), Unmanaged.passUnretained(self).toOpaque())
+                zrif_exists(std.string(url.path), packageHeader, { path, zrif, exists, context in
+                    guard let context else {
+                        return
+                    }
+                    
+                    let gamesController: GamesController = Unmanaged<GamesController>.fromOpaque(context).takeUnretainedValue()
+                    
+                    if exists {
+                        install_package_with_zrif(path, zrif, { progress, result, context in
+                            if let context, progress >= 100 {
+                                let gamesController: GamesController = Unmanaged<GamesController>.fromOpaque(context).takeUnretainedValue()
+                                
+                                Task { @MainActor in
+                                    let alertController: UIAlertController = UIAlertController(title: "Install Successful",
+                                                                                               message: "Successfully installed \(String(get_package_title()))",
+                                                                                               preferredStyle: .alert)
+                                    alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel) { action in
+                                        Task { @MainActor in
+                                            gamesController.fileInstallType = .unknown
+                                            await gamesController.populateGames()
+                                        }
+                                    })
+                                    alertController.preferredAction = alertController.actions.last
+                                    gamesController.present(alertController, animated: true)
+                                }
+                            }
+                        }, Unmanaged.passUnretained(gamesController).toOpaque())
+                    } else {
+                        // TODO: request user
+                    }
+                }, Unmanaged.passUnretained(self).toOpaque())
+            }
+        }
+    }
+}
+
+// MARK: ZIP/VPK Install
+extension GamesController {
+    func alertForZIPVPKInstallation() {
+        let alertController: UIAlertController = UIAlertController(title: "Install Package",
+                                                                   message: "Select a ZIP/VPK package file to install its associated package",
+                                                                   preferredStyle: .alert)
+        
+        alertController.addAction(UIAlertAction(title: "Select File", style: .default) { action in
+            self.installPackageFromZIPVPK()
+        })
+        
+        alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+        
+        alertController.preferredAction = alertController.actions.first
+        present(alertController, animated: true)
+    }
+    
+    func installPackageFromZIPVPK() {
+        fileInstallType = .vpk
+        openDocumentPickerForInstall()
+    }
+    
+    // TODO: clean this up... wow it's bad
+    func installPackageZIPVPKs(_ urls: [URL]) {
+        Thread.detachNewThread {
+            for url in urls {
+                install_archive(std.string(url.path), { progress, result, context in
+                    if let context, progress >= 100 {
+                        let gamesController: GamesController = Unmanaged<GamesController>.fromOpaque(context).takeUnretainedValue()
+                        
+                        Task { @MainActor in
+                            let alertController: UIAlertController = UIAlertController(title: "Install Successful",
+                                                                                       message: "Successfully installed \(String(get_package_title()))",
+                                                                                       preferredStyle: .alert)
+                            alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel) { action in
+                                Task { @MainActor in
+                                    gamesController.fileInstallType = .unknown
+                                    await gamesController.populateGames()
+                                }
+                            })
+                            alertController.preferredAction = alertController.actions.last
+                            gamesController.present(alertController, animated: true)
+                        }
+                    }
+                }, Unmanaged.passUnretained(self).toOpaque())
+            }
+        }
+    }
+}
+
+// MARK: Firmware Install
+extension GamesController {
+    func alertForFirmwareInstallation() {
+        let alertController: UIAlertController = UIAlertController(title: "Install Firmware",
+                                                                   message: "Select a PUP firmware file to install its associated firmware",
+                                                                   preferredStyle: .alert)
+        
+        alertController.addAction(UIAlertAction(title: "Select File", style: .default) { action in
+            self.installFirmwareFromPUP()
+        })
+        
+        alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+        
+        alertController.preferredAction = alertController.actions.first
+        present(alertController, animated: true)
+    }
+    
+    func installFirmwareFromPUP() {
+        fileInstallType = .firmware
+        openDocumentPickerForInstall()
+    }
+    
+    func installFirmwarePUP(_ url: URL? = nil) {
+        guard let url: URL else {
+            return
+        }
+        
+        let alertController: UIAlertController = UIAlertController(title: "Installing Firmware", message: "0%", preferredStyle: .alert)
+        present(alertController, animated: true)
+        
+        Thread.detachNewThread {
+            let firmwareVersion: std.string = install_firmware(std.string(url.path), { progress, context in
+                guard let context else {
+                    return
+                }
+                
+                let alertController: UIAlertController = Unmanaged.fromOpaque(context).takeUnretainedValue()
+                
+                DispatchQueue.main.async {
+                    alertController.message = "Installation Progress: \(progress)%"
+                }
+            }, Unmanaged.passUnretained(alertController).toOpaque())
+            
+            DispatchQueue.main.async {
+                alertController.title = "Install Successful"
+                alertController.message = "Successfully installed firmware file"
+                
+                alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+            }
+        }
+    }
+}
+
+// MARK: License Install
+extension GamesController {
+    func alertForLicenseInstallation() {
+        let alertController: UIAlertController = UIAlertController(title: "Install License",
+                                                                   message: "Select a BIN or RIF license file to allow for the associated game to be installed",
+                                                                   preferredStyle: .alert)
+        
+        alertController.addAction(UIAlertAction(title: "Select File", style: .default) { action in
+            self.installLicenseFromBINRIF()
+        })
+        
+        alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+        
+        alertController.preferredAction = alertController.actions.first
+        present(alertController, animated: true)
+    }
+    
+    func installLicenseFromBINRIF() {
+        fileInstallType = .license
+        openDocumentPickerForInstall()
+        if fileInstallType == .unknown {
+            fileInstallType = .pkg
+        }
+    }
+    
+    func installBINRIFs(_ urls: [URL]) {
+        for url in urls {
+            var title: String = "Install Successful"
+            var message: String = "Successfully installed license file"
+            
+            if !install_license(std.string(url.path)) {
+                title = "Install Unsuccessful"
+                message = "Failed to install license file\n\nCheck the log file for more information"
+            }
+            
+            let alertController: UIAlertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+            alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+            present(alertController, animated: true)
+        }
+        
+        fileInstallType = .unknown
+    }
+}

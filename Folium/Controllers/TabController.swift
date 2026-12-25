@@ -8,7 +8,7 @@
 import UIKit
 
 class TabController : UITabBarController {
-    var game: Game? = nil
+    var item: LibraryItem? = nil
     
     let directoryManager: DirectoryManager
     let gamePopulationManager: GamePopulationManager

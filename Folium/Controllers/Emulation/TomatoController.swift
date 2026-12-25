@@ -39,7 +39,7 @@ class TomatoController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard let tomatoGame: TomatoGame = self.game as? TomatoGame else {
+                                        guard case .tomato(let item) = self.item else {
                                             completion([])
                                             return
                                         }
@@ -51,40 +51,40 @@ class TomatoController : ControlsController {
                                             completion([
                                                 UIMenu(options: .displayInline, preferredElementSize: .medium, children: [
                                                     UIMenu(title: "Load", image: UIImage(systemName: "square.and.arrow.up"), children: await indexes.asyncMap  { index in
-                                                        UIAction.async(title: "State \(index + 1)", attributes: await tomatoGame.tomatoSystem.saveStateExists(for: index) ? [] : .disabled) { action in
-                                                            await tomatoGame.tomatoSystem.saveStateLoad(for: index)
+                                                        UIAction.async(title: "State \(index + 1)", attributes: await item.actorSystem.saveStateExists(for: index) ? [] : .disabled) { action in
+                                                            await item.actorSystem.saveStateLoad(for: index)
                                                             self.notifySuccess()
                                                         }
                                                     }.reversed()),
                                                     UIMenu(title: "Save", image: UIImage(systemName: "square.and.arrow.down"), children: await indexes.asyncMap { index in
                                                         UIAction.async(title: "State \(index + 1)") { action in
-                                                            if await tomatoGame.tomatoSystem.saveStateExists(for: index) {
+                                                            if await item.actorSystem.saveStateExists(for: index) {
                                                                 let alertController: UIAlertController = UIAlertController(title: "Overwrite Save State?",
                                                                                                                            message: "A save state already exists for this slot. Are you sure you want to overwrite it?",
                                                                                                                            preferredStyle: .alert)
                                                                 alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
                                                                 alertController.addAction(UIAlertAction(title: "Overwrite", style: .destructive) { action in
                                                                     Task {
-                                                                        await tomatoGame.tomatoSystem.saveStateSave(for: index)
+                                                                        await item.actorSystem.saveStateSave(for: index)
                                                                         self.notifySuccess()
                                                                     }
                                                                 })
                                                                 self.present(alertController, animated: true)
                                                             } else {
-                                                                await tomatoGame.tomatoSystem.saveStateSave(for: index)
+                                                                await item.actorSystem.saveStateSave(for: index)
                                                                 self.notifySuccess()
                                                             }
                                                         }
                                                     }.reversed()),
                                                     UIMenu(title: "Delete", image: UIImage(systemName: "trash"), options: .destructive, children: await indexes.asyncMap { index in
-                                                        UIAction.async(title: "State \(index + 1)", attributes: await tomatoGame.tomatoSystem.saveStateExists(for: index) ? .destructive : .disabled) { action in
+                                                        UIAction.async(title: "State \(index + 1)", attributes: await item.actorSystem.saveStateExists(for: index) ? .destructive : .disabled) { action in
                                                             let alertController: UIAlertController = UIAlertController(title: "Delete Save State?",
                                                                                                                        message: "Deleting this save state is destructive and cannot be undone",
                                                                                                                        preferredStyle: .alert)
                                                             alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
                                                             alertController.addAction(UIAlertAction(title: "Delete", style: .destructive) { action in
                                                                 _ = Task {
-                                                                    try FileManager.default.removeItem(atPath: tomatoGame.tomatoSystem.saveStatePath(for: index))
+                                                                    try FileManager.default.removeItem(atPath: item.actorSystem.saveStatePath(for: index))
                                                                     self.notifySuccess()
                                                                 }
                                                             })
@@ -93,21 +93,21 @@ class TomatoController : ControlsController {
                                                     }.reversed())
                                                 ]),
                                                 UIMenu(options: .displayInline, preferredElementSize: .medium, children: [
-                                                    UIAction.async(title: await tomatoGame.tomatoSystem.paused ? "Resume" : "Pause",
-                                                                   image: UIImage(systemName: await tomatoGame.tomatoSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                       if await tomatoGame.tomatoSystem.paused {
-                                                                           await tomatoGame.tomatoSystem.set(change: true, isPaused: false)
+                                                    UIAction.async(title: await item.actorSystem.paused ? "Resume" : "Pause",
+                                                                   image: UIImage(systemName: await item.actorSystem.paused ? "play.fill" : "pause.fill")) { action in
+                                                                       if await item.actorSystem.paused {
+                                                                           await item.actorSystem.set(change: true, isPaused: false)
                                                                        } else {
-                                                                           await tomatoGame.tomatoSystem.set(change: true, isPaused: true)
+                                                                           await item.actorSystem.set(change: true, isPaused: true)
                                                                        }
                                                     },
                                                     UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                        await tomatoGame.tomatoSystem.stop()
+                                                        await item.actorSystem.stop()
                                                         
-                                                        self.game = nil
+                                                        self.item = nil
                                                         
                                                         if let tabController: TabController = self.tabBarController as? TabController {
-                                                            tabController.game = nil
+                                                            tabController.item = nil
                                                             
                                                             tabController.selectedIndex = .gamesController
                                                             tabController.switchEmulationController(with: NoEmulationController())
@@ -272,21 +272,21 @@ class TomatoController : ControlsController {
     
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        guard let tomatoGame: TomatoGame = game as? TomatoGame else {
+        guard case .tomato(let item) = self.item else {
             return
         }
         
         Task {
-            if await tomatoGame.tomatoSystem.running {
+            if await item.actorSystem.running {
                 return
             }
             
-            await tomatoGame.tomatoSystem.insertDisc(at: tomatoGame.details.fileURL)
+            await item.actorSystem.insertDisc(at: item.fileDetails.url)
             
-            await tomatoGame.tomatoSystem.set(change: true, isRunning: true)
+            await item.actorSystem.set(change: true, isRunning: true)
             
-            await tomatoGame.tomatoSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
-            tomatoGame.tomatoSystem.videoBuffer { context, pointer, _ in
+            await item.actorSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
+            item.actorSystem.videoBuffer { context, pointer, _ in
                 guard let context, let pointer else {
                     return
                 }
@@ -295,13 +295,13 @@ class TomatoController : ControlsController {
                 
                 guard let imageView: UIImageView = viewController.primaryRenderingView as? UIImageView,
                       let secondaryImageView: UIImageView = viewController.primaryBackgroundRenderingView as? UIImageView,
-                      let game: TomatoGame = viewController.game as? TomatoGame else {
+                      case .tomato(let item) = viewController.item else {
                     return
                 }
                 
                 Task { @MainActor in
-                    let height: Int32 = await game.tomatoSystem.framebufferHeight
-                    let width: Int32 = await game.tomatoSystem.framebufferWidth
+                    let height: Int32 = await item.actorSystem.framebufferHeight
+                    let width: Int32 = await item.actorSystem.framebufferWidth
                     
                     let cgImage: CGImage? = CGImage.from(rgba32: pointer, width: width, height: height)
                     
@@ -314,38 +314,38 @@ class TomatoController : ControlsController {
                 }
             }
             
-            await tomatoGame.tomatoSystem.start()
+            await item.actorSystem.start()
         }
     }
     
     func press(button: TomatoButton) {
-        guard let tomatoGame: TomatoGame = game as? TomatoGame else {
+        guard case .tomato(let item) = self.item else {
             return
         }
         
-        press(button: button, using: tomatoGame.tomatoSystem)
+        press(button: button, using: item.actorSystem)
     }
     
     func release(button: TomatoButton) {
-        guard let tomatoGame: TomatoGame = game as? TomatoGame else {
+        guard case .tomato(let item) = self.item else {
             return
         }
         
-        release(button: button, using: tomatoGame.tomatoSystem)
+        release(button: button, using: item.actorSystem)
     }
     
     override func applicationStateDidChange(_ applicationState: ApplicationState) async {
-        guard let tomatoGame: TomatoGame = game as? TomatoGame else {
+        guard case .tomato(let item) = self.item else {
             return
         }
         
         switch applicationState {
         case .backgrounded,
                 .disconnected:
-            await tomatoGame.tomatoSystem.set(change: true, isPaused: true)
+            await item.actorSystem.set(change: true, isPaused: true)
         case .foregrounded:
             if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
-                await tomatoGame.tomatoSystem.set(change: true, isPaused: false)
+                await item.actorSystem.set(change: true, isPaused: false)
             }
         }
     }

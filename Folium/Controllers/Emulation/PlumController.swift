@@ -38,28 +38,28 @@ class PlumController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(preferredElementSize: .medium, children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard let plumGame: PlumGame = self.game as? PlumGame else {
+                                        guard case .plum(let item) = self.item else {
                                             completion([])
                                             return
                                         }
                                         
                                         Task {
                                             completion([
-                                                UIAction.async(title: await plumGame.plumSystem.paused ? "Resume" : "Pause",
-                                                               image: UIImage(systemName: await plumGame.plumSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                   if await plumGame.plumSystem.paused {
-                                                                       await plumGame.plumSystem.set(change: true, isPaused: false)
+                                                UIAction.async(title: await item.actorSystem.paused ? "Resume" : "Pause",
+                                                               image: UIImage(systemName: await item.actorSystem.paused ? "play.fill" : "pause.fill")) { action in
+                                                                   if await item.actorSystem.paused {
+                                                                       await item.actorSystem.set(change: true, isPaused: false)
                                                                    } else {
-                                                                       await plumGame.plumSystem.set(change: true, isPaused: true)
+                                                                       await item.actorSystem.set(change: true, isPaused: true)
                                                                    }
                                                 },
                                                 UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                    await plumGame.plumSystem.stop()
+                                                    await item.actorSystem.stop()
                                                     
-                                                    self.game = nil
+                                                    self.item = nil
                                                     
                                                     if let tabController: TabController = self.tabBarController as? TabController {
-                                                        tabController.game = nil
+                                                        tabController.item = nil
                                                         
                                                         tabController.selectedIndex = .gamesController
                                                         tabController.switchEmulationController(with: NoEmulationController())
@@ -243,22 +243,22 @@ class PlumController : ControlsController {
     
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        guard let plumGame: PlumGame = game as? PlumGame else {
+        guard case .plum(let item) = self.item else {
             return
         }
         
         _ = Task {
-            if await plumGame.plumSystem.running {
+            if await item.actorSystem.running {
                 return
             }
             
-            await plumGame.plumSystem.insertDisc(at: plumGame.details.fileURL)
+            await item.actorSystem.insertDisc(at: item.fileDetails.url)
             
-            await plumGame.plumSystem.set(change: true, isRunning: true)
+            await item.actorSystem.set(change: true, isRunning: true)
             
-            await plumGame.plumSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
+            await item.actorSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
             
-            plumGame.plumSystem.videoBuffer { context, pointer in
+            item.actorSystem.videoBuffer { context, pointer in
                 guard let context, let pointer else {
                     return
                 }
@@ -267,13 +267,13 @@ class PlumController : ControlsController {
                 
                 guard let imageView: UIImageView = viewController.primaryRenderingView as? UIImageView,
                       let secondaryImageView: UIImageView = viewController.primaryBackgroundRenderingView as? UIImageView,
-                      let game: PlumGame = viewController.game as? PlumGame else {
+                      case .plum(let item) = viewController.item else {
                     return
                 }
                 
                 Task { @MainActor in
-                    let height: Int32 = await game.plumSystem.framebufferHeight
-                    let width: Int32 = await game.plumSystem.framebufferWidth
+                    let height: Int32 = await item.actorSystem.framebufferHeight
+                    let width: Int32 = await item.actorSystem.framebufferWidth
                     
                     let cgImage: CGImage? = CGImage.from(rgba32: pointer, width: width, height: height, forGEN: true)
                     
@@ -291,50 +291,50 @@ class PlumController : ControlsController {
                 }
             }
             
-            await plumGame.plumSystem.start()
+            await item.actorSystem.start()
         }
     }
     
     func press(button: PlumButton) {
-        guard let plumGame: PlumGame = game as? PlumGame else {
+        guard case .plum(let item) = self.item else {
             return
         }
         
-        press(button: button, using: plumGame.plumSystem)
+        press(button: button, using: item.actorSystem)
     }
     
     func release(button: PlumButton) {
-        guard let plumGame: PlumGame = game as? PlumGame else {
+        guard case .plum(let item) = self.item else {
             return
         }
         
-        release(button: button, using: plumGame.plumSystem)
+        release(button: button, using: item.actorSystem)
     }
     
     override nonisolated func receive(button: PlumButton, pressed: Bool) {
-        guard let plumGame: PlumGame = game as? PlumGame else {
+        guard case .plum(let item) = self.item else {
             return
         }
         
         if pressed {
-            press(button: button, index: 1, using: plumGame.plumSystem)
+            press(button: button, index: 1, using: item.actorSystem)
         } else {
-            release(button: button, index: 1, using: plumGame.plumSystem)
+            release(button: button, index: 1, using: item.actorSystem)
         }
     }
     
     override func applicationStateDidChange(_ applicationState: ApplicationState) async {
-        guard let plumGame: PlumGame = game as? PlumGame else {
+        guard case .plum(let item) = self.item else {
             return
         }
         
         switch applicationState {
         case .backgrounded,
                 .disconnected:
-            await plumGame.plumSystem.set(change: true, isPaused: true)
+            await item.actorSystem.set(change: true, isPaused: true)
         case .foregrounded:
             if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
-                await plumGame.plumSystem.set(change: true, isPaused: false)
+                await item.actorSystem.set(change: true, isPaused: false)
             }
         }
     }

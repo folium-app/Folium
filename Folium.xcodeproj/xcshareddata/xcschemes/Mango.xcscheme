@@ -17,6 +17,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E63619783048010100C93070"
                BuildableName = "libMango.a"
+               BlueprintName = "Mango"
                ReferencedContainer = "container:Folium.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -52,6 +53,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E63619783048010100C93070"
             BuildableName = "libMango.a"
+            BlueprintName = "Mango"
             ReferencedContainer = "container:Folium.xcodeproj">
          </BuildableReference>
       </MacroExpansion>

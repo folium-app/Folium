@@ -9,49 +9,56 @@ import UniformTypeIdentifiers
 
 extension UTType {
     // Common
-    static let bin: UTType? = UTType(filenameExtension: "bin")
-    static let chd: UTType? = UTType(filenameExtension: "chd")
-    static let cue: UTType? = UTType(filenameExtension: "cue")
-    static let img: UTType? = UTType(filenameExtension: "img")
-    static let iso: UTType? = UTType(filenameExtension: "iso")
+    static let bin = UTType(filenameExtension: "bin")
+    static let chd = UTType(filenameExtension: "chd")
+    static let cue = UTType(filenameExtension: "cue")
+    static let img = UTType(filenameExtension: "img")
+    static let iso = UTType(filenameExtension: "iso")
+    static let zip = UTType(filenameExtension: "zip")
     
     // Cherry (Coleco - ColecoVision)
-    static let col: UTType? = UTType(filenameExtension: "col")
-    static let rom: UTType? = UTType(filenameExtension: "rom")
+    static let col = UTType(filenameExtension: "col")
+    static let rom = UTType(filenameExtension: "rom")
     
     // Cytrus (Nintendo - Nintendo 3DS)
-    static let `3ds`: UTType? = UTType(filenameExtension: "3ds")
-    static let cci: UTType? = UTType(filenameExtension: "cci")
-    static let cxi: UTType? = UTType(filenameExtension: "cxi")
+    static let `3ds` = UTType(filenameExtension: "3ds")
+    static let cci = UTType(filenameExtension: "cci")
+    static let cxi = UTType(filenameExtension: "cxi")
     
     // Durian (Bandai - WonderSwan, Bandai - WonderSwan Color)
-    static let ws: UTType? = UTType(filenameExtension: "ws")
-    static let wsc: UTType? = UTType(filenameExtension: "wsc")
+    static let ws = UTType(filenameExtension: "ws")
+    static let wsc = UTType(filenameExtension: "wsc")
     
     // Grape (Nintendo - Nintendo DS)
-    static let dsi: UTType? = UTType(filenameExtension: "dsi")
-    static let nds: UTType? = UTType(filenameExtension: "nds")
+    static let dsi = UTType(filenameExtension: "dsi")
+    static let nds = UTType(filenameExtension: "nds")
     
     // Guava (PC Engine)
-    static let pce: UTType? = UTType(filenameExtension: "pce")
+    static let pce = UTType(filenameExtension: "pce")
     
     // Kiwi - (Nintendo - Game Boy, Nintendo - Game Boy Color)
-    static let gb: UTType? = UTType(filenameExtension: "gb")
-    static let gbc: UTType? = UTType(filenameExtension: "gbc")
+    static let gb = UTType(filenameExtension: "gb")
+    static let gbc = UTType(filenameExtension: "gbc")
     
     // Lychee (Nintendo - Super Nintendo Entertainment System)
-    static let sfc: UTType? = UTType(filenameExtension: "sfc")
-    static let smc: UTType? = UTType(filenameExtension: "smc")
+    static let sfc = UTType(filenameExtension: "sfc")
+    static let smc = UTType(filenameExtension: "smc")
     
     // Mango (Nintendo - Nintendo Entertainment System)
-    static let nes: UTType? = UTType(filenameExtension: "nes")
+    static let nes = UTType(filenameExtension: "nes")
     
     // Plum (SEGA - SEGA Genesis, SEGA - SEGA Mega Drive)
-    static let gen: UTType? = UTType(filenameExtension: "gen")
-    static let md: UTType? = UTType(filenameExtension: "md")
+    static let gen = UTType(filenameExtension: "gen")
+    static let md = UTType(filenameExtension: "md")
     
     // Tomato (Nintendo - Game Boy Advance)
-    static let gba: UTType? = UTType(filenameExtension: "gba")
+    static let gba = UTType(filenameExtension: "gba")
+    
+    
+    // Vion (Sony - PlayStation Vita)
+    static let pkg = UTType(filenameExtension: "pkg")
+    static let pup = UTType(filenameExtension: "pup")
+    static let vpk = UTType(filenameExtension: "vpk")
 }
 
 extension Array where Element == UTType {
@@ -66,4 +73,6 @@ extension Array where Element == UTType {
     static let mandarine: [UTType] = [.bin, .chd, .cue, .img, .iso].compactMap(\.self)
     static let plum: [UTType] = [.gen, .md].compactMap(\.self)
     static let tomato: [UTType] = [.gba].compactMap(\.self)
+    
+    static let vion: [UTType] = [.pkg, .pup, .vpk].compactMap(\.self)
 }

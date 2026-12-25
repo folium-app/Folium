@@ -17,12 +17,16 @@ enum SettingSection : String, Hashable, Sendable {
          soundGeneral,
          systemGeneral
     
+    case graphicsResolution
+    
     case durianGraphicsBackgroundLayers,
          durianGraphicsLCD,
          durianSoundVolume
     
     case grapeSystemDSi,
          grapeSystemStartup
+    
+    case mandarineGraphicsPGXP
     
     case premiumExtraFeatures
     
@@ -39,8 +43,10 @@ enum SettingSection : String, Hashable, Sendable {
             "Filesystem"
             
         case .graphicsGeneral,
+                .graphicsResolution,
                 .durianGraphicsBackgroundLayers,
-                .durianGraphicsLCD:
+                .durianGraphicsLCD,
+                .mandarineGraphicsPGXP:
             "Graphics"
             
         case .soundGeneral,
@@ -68,6 +74,9 @@ enum SettingSection : String, Hashable, Sendable {
                 .systemGeneral:
             "General"
             
+        case .graphicsResolution:
+            "Resolution"
+            
         case .durianGraphicsBackgroundLayers:
             "Background Layers"
             
@@ -83,6 +92,9 @@ enum SettingSection : String, Hashable, Sendable {
         case .grapeSystemStartup:
             "Startup"
             
+        case .mandarineGraphicsPGXP:
+            "PGXP"
+            
         case .premiumExtraFeatures:
             "Extra Features"
         }
@@ -94,7 +106,8 @@ enum SettingSection : String, Hashable, Sendable {
                 .durianGraphicsBackgroundLayers,
                 .durianGraphicsLCD,
                 .grapeSystemDSi,
-                .grapeSystemStartup:
+                .grapeSystemStartup,
+                .mandarineGraphicsPGXP:
             false
         default:
             true

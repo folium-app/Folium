@@ -38,7 +38,7 @@ class GuavaController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard let guavaGame: GuavaGame = self.game as? GuavaGame else {
+                                        guard case .guava(let item) = self.item else {
                                             completion([])
                                             return
                                         }
@@ -50,40 +50,40 @@ class GuavaController : ControlsController {
                                             completion([
                                                 UIMenu(options: .displayInline, preferredElementSize: .medium, children: [
                                                     UIMenu(title: "Load", image: UIImage(systemName: "square.and.arrow.up"), children: await indexes.asyncMap  { index in
-                                                        UIAction.async(title: "State \(index + 1)", attributes: await guavaGame.guavaSystem.saveStateExists(for: index) ? [] : .disabled) { action in
-                                                            await guavaGame.guavaSystem.saveStateLoad(for: index)
+                                                        UIAction.async(title: "State \(index + 1)", attributes: await item.actorSystem.saveStateExists(for: index) ? [] : .disabled) { action in
+                                                            await item.actorSystem.saveStateLoad(for: index)
                                                             self.notifySuccess()
                                                         }
                                                     }.reversed()),
                                                     UIMenu(title: "Save", image: UIImage(systemName: "square.and.arrow.down"), children: await indexes.asyncMap { index in
                                                         UIAction.async(title: "State \(index + 1)") { action in
-                                                            if await guavaGame.guavaSystem.saveStateExists(for: index) {
+                                                            if await item.actorSystem.saveStateExists(for: index) {
                                                                 let alertController: UIAlertController = UIAlertController(title: "Overwrite Save State?",
                                                                                                                            message: "A save state already exists for this slot. Are you sure you want to overwrite it?",
                                                                                                                            preferredStyle: .alert)
                                                                 alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
                                                                 alertController.addAction(UIAlertAction(title: "Overwrite", style: .destructive) { action in
                                                                     Task {
-                                                                        await guavaGame.guavaSystem.saveStateSave(for: index)
+                                                                        await item.actorSystem.saveStateSave(for: index)
                                                                         self.notifySuccess()
                                                                     }
                                                                 })
                                                                 self.present(alertController, animated: true)
                                                             } else {
-                                                                await guavaGame.guavaSystem.saveStateSave(for: index)
+                                                                await item.actorSystem.saveStateSave(for: index)
                                                                 self.notifySuccess()
                                                             }
                                                         }
                                                     }.reversed()),
                                                     UIMenu(title: "Delete", image: UIImage(systemName: "trash"), options: .destructive, children: await indexes.asyncMap { index in
-                                                        UIAction.async(title: "State \(index + 1)", attributes: await guavaGame.guavaSystem.saveStateExists(for: index) ? .destructive : .disabled) { action in
+                                                        UIAction.async(title: "State \(index + 1)", attributes: await item.actorSystem.saveStateExists(for: index) ? .destructive : .disabled) { action in
                                                             let alertController: UIAlertController = UIAlertController(title: "Delete Save State?",
                                                                                                                        message: "Deleting this save state is destructive and cannot be undone",
                                                                                                                        preferredStyle: .alert)
                                                             alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
                                                             alertController.addAction(UIAlertAction(title: "Delete", style: .destructive) { action in
                                                                 _ = Task {
-                                                                    try FileManager.default.removeItem(atPath: guavaGame.guavaSystem.saveStatePath(for: index))
+                                                                    try FileManager.default.removeItem(atPath: item.actorSystem.saveStatePath(for: index))
                                                                     self.notifySuccess()
                                                                 }
                                                             })
@@ -92,21 +92,21 @@ class GuavaController : ControlsController {
                                                     }.reversed())
                                                 ]),
                                                 UIMenu(options: .displayInline, preferredElementSize: .medium, children: [
-                                                    UIAction.async(title: await guavaGame.guavaSystem.paused ? "Resume" : "Pause",
-                                                                   image: UIImage(systemName: await guavaGame.guavaSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                       if await guavaGame.guavaSystem.paused {
-                                                                           await guavaGame.guavaSystem.set(change: true, isPaused: false)
+                                                    UIAction.async(title: await item.actorSystem.paused ? "Resume" : "Pause",
+                                                                   image: UIImage(systemName: await item.actorSystem.paused ? "play.fill" : "pause.fill")) { action in
+                                                                       if await item.actorSystem.paused {
+                                                                           await item.actorSystem.set(change: true, isPaused: false)
                                                                        } else {
-                                                                           await guavaGame.guavaSystem.set(change: true, isPaused: true)
+                                                                           await item.actorSystem.set(change: true, isPaused: true)
                                                                        }
                                                     },
                                                     UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                        await guavaGame.guavaSystem.stop()
+                                                        await item.actorSystem.stop()
                                                         
-                                                        self.game = nil
+                                                        self.item = nil
                                                         
                                                         if let tabController: TabController = self.tabBarController as? TabController {
-                                                            tabController.game = nil
+                                                            tabController.item = nil
                                                             
                                                             tabController.selectedIndex = .gamesController
                                                             tabController.switchEmulationController(with: NoEmulationController())
@@ -130,7 +130,7 @@ class GuavaController : ControlsController {
         
         let selectConfiguration: UIButton.Configuration = .configuration(.medium, .capsule, UIImage(systemName: "minus"), nil, .medium)
         selectButton = .button(with: selectConfiguration, actions: ({ action in
-            if let game: GuavaGame = self.game as? GuavaGame {
+            if case .guava(let item) = self.item {
                 // await game.guavaSystem.set(soundVolume: game.guavaSystem.soundVolume.next)
             }
             
@@ -146,7 +146,7 @@ class GuavaController : ControlsController {
             return
         }
         selectButton.configurationUpdateHandler = { button in
-            guard let game: GuavaGame = self.game as? GuavaGame,
+            guard case .guava(let item) = self.item,
                   var configuration: UIButton.Configuration = button.configuration else {
                 return
             }
@@ -269,22 +269,22 @@ class GuavaController : ControlsController {
     
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        guard let guavaGame: GuavaGame = game as? GuavaGame else {
+        guard case .guava(let item) = self.item else {
             return
         }
         
         _ = Task {
-            if await guavaGame.guavaSystem.running {
+            if await item.actorSystem.running {
                 return
             }
             
-            await guavaGame.guavaSystem.insertDisc(at: guavaGame.details.fileURL)
+            await item.actorSystem.insertDisc(at: item.fileDetails.url)
             
-            await guavaGame.guavaSystem.set(change: true, isRunning: true)
+            await item.actorSystem.set(change: true, isRunning: true)
             
-            await guavaGame.guavaSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
+            await item.actorSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
             
-            guavaGame.guavaSystem.audioBuffer { context, pointer, samples in
+            item.actorSystem.audioBuffer { context, pointer, samples in
                 guard let context: UnsafeMutableRawPointer, let pointer: UnsafeMutablePointer<UInt32> else {
                     return
                 }
@@ -292,7 +292,7 @@ class GuavaController : ControlsController {
                 let viewController: GuavaController = Unmanaged<GuavaController>.fromOpaque(context).takeUnretainedValue()
             }
             
-            guavaGame.guavaSystem.videoBuffer { context, pointer, _ in
+            item.actorSystem.videoBuffer { context, pointer, _ in
                 guard let context, let pointer else {
                     return
                 }
@@ -301,13 +301,13 @@ class GuavaController : ControlsController {
                 
                 guard let imageView: UIImageView = viewController.primaryRenderingView as? UIImageView,
                       let secondaryImageView: UIImageView = viewController.primaryBackgroundRenderingView as? UIImageView,
-                      let game: GuavaGame = viewController.game as? GuavaGame else {
+                      case .guava(let item) = viewController.item else {
                     return
                 }
                 
                 Task { @MainActor in
-                    let height: Int32 = await game.guavaSystem.framebufferHeight
-                    let width: Int32 = await game.guavaSystem.framebufferWidth
+                    let height: Int32 = await item.actorSystem.framebufferHeight
+                    let width: Int32 = await item.actorSystem.framebufferWidth
                     
                     print(height, width, "running")
                     let cgImage: CGImage? = CGImage.from(rgba32: pointer, width: width, height: height)
@@ -322,38 +322,38 @@ class GuavaController : ControlsController {
                 }
             }
             
-            await guavaGame.guavaSystem.start()
+            await item.actorSystem.start()
         }
     }
     
     func press(button: GuavaButton) {
-        guard let guavaGame: GuavaGame = game as? GuavaGame else {
+        guard case .guava(let item) = self.item else {
             return
         }
         
-        press(button: button, using: guavaGame.guavaSystem)
+        press(button: button, using: item.actorSystem)
     }
     
     func release(button: GuavaButton) {
-        guard let guavaGame: GuavaGame = game as? GuavaGame else {
+        guard case .guava(let item) = self.item else {
             return
         }
         
-        release(button: button, using: guavaGame.guavaSystem)
+        release(button: button, using: item.actorSystem)
     }
     
     override func applicationStateDidChange(_ applicationState: ApplicationState) async {
-        guard let guavaGame: GuavaGame = game as? GuavaGame else {
+        guard case .guava(let item) = self.item else {
             return
         }
         
         switch applicationState {
         case .backgrounded,
                 .disconnected:
-            await guavaGame.guavaSystem.set(change: true, isPaused: true)
+            await item.actorSystem.set(change: true, isPaused: true)
         case .foregrounded:
             if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
-                await guavaGame.guavaSystem.set(change: true, isPaused: false)
+                await item.actorSystem.set(change: true, isPaused: false)
             }
         }
     }

@@ -38,7 +38,7 @@ class DurianController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard let durianGame: DurianGame = self.game as? DurianGame else {
+                                        guard case .durian(let item) = self.item else {
                                             completion([])
                                             return
                                         }
@@ -50,40 +50,40 @@ class DurianController : ControlsController {
                                             completion([
                                                 UIMenu(options: .displayInline, preferredElementSize: .medium, children: [
                                                     UIMenu(title: "Load", image: UIImage(systemName: "square.and.arrow.up"), children: await indexes.asyncMap  { index in
-                                                        UIAction.async(title: "State \(index + 1)", attributes: await durianGame.durianSystem.saveStateExists(for: index) ? [] : .disabled) { action in
-                                                            await durianGame.durianSystem.saveStateLoad(for: index)
+                                                        UIAction.async(title: "State \(index + 1)", attributes: await item.actorSystem.saveStateExists(for: index) ? [] : .disabled) { action in
+                                                            await item.actorSystem.saveStateLoad(for: index)
                                                             self.notifySuccess()
                                                         }
                                                     }.reversed()),
                                                     UIMenu(title: "Save", image: UIImage(systemName: "square.and.arrow.down"), children: await indexes.asyncMap { index in
                                                         UIAction.async(title: "State \(index + 1)") { action in
-                                                            if await durianGame.durianSystem.saveStateExists(for: index) {
+                                                            if await item.actorSystem.saveStateExists(for: index) {
                                                                 let alertController: UIAlertController = UIAlertController(title: "Overwrite Save State?",
                                                                                                                            message: "A save state already exists for this slot. Are you sure you want to overwrite it?",
                                                                                                                            preferredStyle: .alert)
                                                                 alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
                                                                 alertController.addAction(UIAlertAction(title: "Overwrite", style: .destructive) { action in
                                                                     Task {
-                                                                        await durianGame.durianSystem.saveStateSave(for: index)
+                                                                        await item.actorSystem.saveStateSave(for: index)
                                                                         self.notifySuccess()
                                                                     }
                                                                 })
                                                                 self.present(alertController, animated: true)
                                                             } else {
-                                                                await durianGame.durianSystem.saveStateSave(for: index)
+                                                                await item.actorSystem.saveStateSave(for: index)
                                                                 self.notifySuccess()
                                                             }
                                                         }
                                                     }.reversed()),
                                                     UIMenu(title: "Delete", image: UIImage(systemName: "trash"), options: .destructive, children: await indexes.asyncMap { index in
-                                                        UIAction.async(title: "State \(index + 1)", attributes: await durianGame.durianSystem.saveStateExists(for: index) ? .destructive : .disabled) { action in
+                                                        UIAction.async(title: "State \(index + 1)", attributes: await item.actorSystem.saveStateExists(for: index) ? .destructive : .disabled) { action in
                                                             let alertController: UIAlertController = UIAlertController(title: "Delete Save State?",
                                                                                                                        message: "Deleting this save state is destructive and cannot be undone",
                                                                                                                        preferredStyle: .alert)
                                                             alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
                                                             alertController.addAction(UIAlertAction(title: "Delete", style: .destructive) { action in
                                                                 _ = Task {
-                                                                    try FileManager.default.removeItem(atPath: durianGame.durianSystem.saveStatePath(for: index))
+                                                                    try FileManager.default.removeItem(atPath: item.actorSystem.saveStatePath(for: index))
                                                                     self.notifySuccess()
                                                                 }
                                                             })
@@ -92,21 +92,21 @@ class DurianController : ControlsController {
                                                     }.reversed())
                                                 ]),
                                                 UIMenu(options: .displayInline, preferredElementSize: .medium, children: [
-                                                    UIAction.async(title: await durianGame.durianSystem.paused ? "Resume" : "Pause",
-                                                                   image: UIImage(systemName: await durianGame.durianSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                       if await durianGame.durianSystem.paused {
-                                                                           await durianGame.durianSystem.set(change: true, isPaused: false)
+                                                    UIAction.async(title: await item.actorSystem.paused ? "Resume" : "Pause",
+                                                                   image: UIImage(systemName: await item.actorSystem.paused ? "play.fill" : "pause.fill")) { action in
+                                                                       if await item.actorSystem.paused {
+                                                                           await item.actorSystem.set(change: true, isPaused: false)
                                                                        } else {
-                                                                           await durianGame.durianSystem.set(change: true, isPaused: true)
+                                                                           await item.actorSystem.set(change: true, isPaused: true)
                                                                        }
                                                     },
                                                     UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                        await durianGame.durianSystem.stop()
+                                                        await item.actorSystem.stop()
                                                         
-                                                        self.game = nil
+                                                        self.item = nil
                                                         
                                                         if let tabController: TabController = self.tabBarController as? TabController {
-                                                            tabController.game = nil
+                                                            tabController.item = nil
                                                             
                                                             tabController.selectedIndex = .gamesController
                                                             tabController.switchEmulationController(with: NoEmulationController())
@@ -130,8 +130,8 @@ class DurianController : ControlsController {
         
         let selectConfiguration: UIButton.Configuration = .configuration(.medium, .capsule, UIImage(systemName: "speaker.wave.3"), nil, .medium)
         selectButton = .button(with: selectConfiguration, actions: ({ action in
-            if let game: DurianGame = self.game as? DurianGame {
-                await game.durianSystem.set(soundVolume: game.durianSystem.soundVolume.next)
+            if case .durian(let item) = self.item {
+                await item.actorSystem.set(soundVolume: item.actorSystem.soundVolume.next)
             }
             
             if let button: UIButton = action.sender as? UIButton {
@@ -146,13 +146,13 @@ class DurianController : ControlsController {
             return
         }
         selectButton.configurationUpdateHandler = { button in
-            guard let game: DurianGame = self.game as? DurianGame,
+            guard case .durian(let item) = self.item,
                   var configuration: UIButton.Configuration = button.configuration else {
                 return
             }
             
             Task {
-                configuration.image = await game.durianSystem.soundVolume.image?
+                configuration.image = await item.actorSystem.soundVolume.image?
                     .applyingSymbolConfiguration(UIImage.SymbolConfiguration(scale: .medium))
                 button.configuration = configuration
             }
@@ -313,22 +313,22 @@ class DurianController : ControlsController {
     
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        guard let durianGame: DurianGame = game as? DurianGame else {
+        guard case .durian(let item) = self.item else {
             return
         }
         
         _ = Task {
-            if await durianGame.durianSystem.running {
+            if await item.actorSystem.running {
                 return
             }
             
-            await durianGame.durianSystem.insertDisc(at: durianGame.details.fileURL)
+            await item.actorSystem.insertDisc(at: item.fileDetails.url)
             
-            await durianGame.durianSystem.set(change: true, isRunning: true)
+            await item.actorSystem.set(change: true, isRunning: true)
             
-            await durianGame.durianSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
+            await item.actorSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
             
-            durianGame.durianSystem.audioBuffer { context, pointer, samples in
+            item.actorSystem.audioBuffer { context, pointer, samples in
                 guard let context: UnsafeMutableRawPointer, let pointer: UnsafeMutablePointer<UInt32> else {
                     return
                 }
@@ -336,7 +336,7 @@ class DurianController : ControlsController {
                 let viewController: DurianController = Unmanaged<DurianController>.fromOpaque(context).takeUnretainedValue()
             }
             
-            durianGame.durianSystem.videoBuffer { context, pointer, _ in
+            item.actorSystem.videoBuffer { context, pointer, _ in
                 guard let context, let pointer else {
                     return
                 }
@@ -345,13 +345,13 @@ class DurianController : ControlsController {
                 
                 guard let imageView: UIImageView = viewController.primaryRenderingView as? UIImageView,
                       let secondaryImageView: UIImageView = viewController.primaryBackgroundRenderingView as? UIImageView,
-                      let game: DurianGame = viewController.game as? DurianGame else {
+                      case .durian(let item) = viewController.item else {
                     return
                 }
                 
                 Task { @MainActor in
-                    let height: Int32 = await game.durianSystem.framebufferHeight
-                    let width: Int32 = await game.durianSystem.framebufferWidth
+                    let height: Int32 = await item.actorSystem.framebufferHeight
+                    let width: Int32 = await item.actorSystem.framebufferWidth
                     
                     let cgImage: CGImage? = CGImage.from(rgba32: pointer, width: width, height: height)
                     
@@ -365,38 +365,38 @@ class DurianController : ControlsController {
                 }
             }
             
-            await durianGame.durianSystem.start()
+            await item.actorSystem.start()
         }
     }
     
     func press(button: DurianButton) {
-        guard let durianGame: DurianGame = game as? DurianGame else {
+        guard case .durian(let item) = self.item else {
             return
         }
         
-        press(button: button, using: durianGame.durianSystem)
+        press(button: button, using: item.actorSystem)
     }
     
     func release(button: DurianButton) {
-        guard let durianGame: DurianGame = game as? DurianGame else {
+        guard case .durian(let item) = self.item else {
             return
         }
         
-        release(button: button, using: durianGame.durianSystem)
+        release(button: button, using: item.actorSystem)
     }
     
     override func applicationStateDidChange(_ applicationState: ApplicationState) async {
-        guard let durianGame: DurianGame = game as? DurianGame else {
+        guard case .durian(let item) = self.item else {
             return
         }
         
         switch applicationState {
         case .backgrounded,
                 .disconnected:
-            await durianGame.durianSystem.set(change: true, isPaused: true)
+            await item.actorSystem.set(change: true, isPaused: true)
         case .foregrounded:
             if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
-                await durianGame.durianSystem.set(change: true, isPaused: false)
+                await item.actorSystem.set(change: true, isPaused: false)
             }
         }
     }

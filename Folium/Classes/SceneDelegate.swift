@@ -26,6 +26,8 @@ import Mango
 import Plum
 import Tomato
 
+import VionBridge
+
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private let userDefaults = UserDefaults.standard
     
@@ -65,35 +67,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
         
-        print(URL.documentsDirectory.path)
-        
-        guard let windowScene = scene as? UIWindowScene else {
-            return
-        }
-        
-        let gamePopulationManager = GamePopulationManager(cherrySystem, cytrusSystem, durianSystem, grapeSystem,
-                                                          guavaSystem, kiwiSystem, lycheeSystem, mandarineSystem,
-                                                          mangoSystem, plumSystem, tomatoSystem)
-        let onboardingFlow = OnboardingFlow(authorizationActors, directoryManager, gamePopulationManager)
-        
-        window = UIWindow(windowScene: windowScene)
-        guard let window else {
-            return
-        }
-        
-        let onboardingComplete: Bool = UserDefaults.standard.bool(forKey: "folium.onboardingComplete")
-        
-        window.rootViewController = if onboardingComplete {
-            TabController(directoryManager: directoryManager, gamePopulationManager: gamePopulationManager)
-        } else {
-            FoliumOnboardingController(window.rootViewController ?? UIViewController(), { controller in
-                await onboardingFlow.cameraAuthorization(controller)
-            })
-        }
-        
-        window.tintColor = .systemIndigo
-        window.makeKeyAndVisible()
-        
         _ = Task {
             do {
                 try await directoryManager.initializeSystemDirectoriesForInitialLaunch()
@@ -125,6 +98,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 await mandarineSystem.initializePaths()
                 await mandarineSystem.initializeMemoryCards()
                 await mandarineSystem.initializeSystem()
+                await setSettingsForMandarine()
                 
                 await mangoSystem.initializePaths()
                 await mangoSystem.initializeSystem()
@@ -152,6 +126,36 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
         
+        initialize_folders(std.string(URL.documentsDirectory.appending(component: "Vion").path))
+        extractAndCopyResourcesFolder()
+        
+        guard let windowScene = scene as? UIWindowScene else {
+            return
+        }
+        
+        let gamePopulationManager = GamePopulationManager(cherrySystem, cytrusSystem, durianSystem, grapeSystem,
+                                                          guavaSystem, kiwiSystem, lycheeSystem, mandarineSystem,
+                                                          mangoSystem, plumSystem, tomatoSystem)
+        let onboardingFlow = OnboardingFlow(authorizationActors, directoryManager, gamePopulationManager)
+        
+        window = UIWindow(windowScene: windowScene)
+        guard let window else {
+            return
+        }
+        
+        let onboardingComplete: Bool = UserDefaults.standard.bool(forKey: "folium.onboardingComplete")
+        
+        window.rootViewController = if onboardingComplete {
+            TabController(directoryManager: directoryManager, gamePopulationManager: gamePopulationManager)
+        } else {
+            FoliumOnboardingController(window.rootViewController ?? UIViewController(), { controller in
+                await onboardingFlow.cameraAuthorization(controller)
+            })
+        }
+        
+        window.tintColor = .systemIndigo
+        window.makeKeyAndVisible()
+        
         initializeUserDefaultsWithDefaultValues()
     }
 
@@ -171,10 +175,36 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         NotificationCenter.default.post(name: .applicationStateDidChange, object: ApplicationState.backgrounded)
     }
     
+    fileprivate func extractAndCopyResourcesFolder() {
+        if let documentDirectoryURL: URL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+            let resourcesDirectoryURL: URL = documentDirectoryURL.appending(component: "Vion").appending(component: "static_assets").appending(component: "shaders-builtin")
+            if FileManager.default.fileExists(atPath: resourcesDirectoryURL.path) {
+                do {
+                    try FileManager.default.removeItem(at: resourcesDirectoryURL)
+                } catch {
+                    print(#file, #function, #line, error, error.localizedDescription)
+                }
+            }
+            
+            if let resourcesZipURL: URL = Bundle.main.url(forResource: "shaders-builtin", withExtension: "zip", subdirectory: "zips") {
+                unzip_file(resourcesZipURL.path, resourcesDirectoryURL.path)
+                
+                let macosxDirectoryURL: URL = resourcesDirectoryURL.appending(component: "__MACOSX")
+                if FileManager.default.fileExists(atPath: macosxDirectoryURL.path) {
+                    do {
+                        try FileManager.default.removeItem(at: macosxDirectoryURL)
+                    } catch {
+                        print(#file, #function, #line, error, error.localizedDescription)
+                    }
+                }
+            }
+        }
+    }
+    
     private func initializeUserDefaultsWithDefaultValues() {
-        if !userDefaults.bool(forKey: "folium.2.4.4.resetAllSettings"), let bundleIdentifier = Bundle.main.bundleIdentifier {
+        if !userDefaults.bool(forKey: "folium.2.6.2.resetAllSettings"), let bundleIdentifier = Bundle.main.bundleIdentifier {
             userDefaults.removePersistentDomain(forName: bundleIdentifier)
-            userDefaults.set(true, forKey: "folium.2.4.4.resetAllSettings")
+            userDefaults.set(true, forKey: "folium.2.6.2.resetAllSettings")
         }
         
         let systemsWithDefaultValues: [System : [String : Any]] = [
@@ -211,6 +241,42 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 "batteryCharging" : false,
                 
                 "skipBootScreen" : true
+            ],
+            .mandarine : [
+                "logBios" : 0,
+                "logCdrom" : 0,
+                "logController" : 0,
+                "logDma" : 0,
+                "logGpu" : 0,
+                "logGte" : 0,
+                "logMdec" : 0,
+                "logMemoryCard" : 0,
+                "logMemoryControl" : 0,
+                "logSpu" : 0,
+                "logSystem" : 1,
+                
+                "forceNTSC" : false,
+                "forceWidescreen" : false,
+                "nativeTextureFormat" : true,
+                "vsync" : false,
+                "widescreen" : false,
+                
+                "pgxpEnabled" : false,
+                "pgxpTextureCorrection" : true,
+                "pgxpColorCorrection" : false,
+                "pgxpCullingCorrection" : true,
+                "pgxpPreserveProjection" : false,
+                "pgxpCpuMode" : false,
+                "pgxpVertexCache" : false,
+                
+                "multiplier" : 0,
+                
+                "soundEnabled" : true,
+                
+                "cachedInterpeter" : true,
+                "extendedMemory" : false,
+                "preserveState" : true,
+                "timeTravel" : false
             ]
             
             /*
@@ -429,43 +495,69 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
          */
     }
     
-    func setSettingsForMandarine() {
-        /*
-        let settingsForMandarine: [MandarineSettingsItems : mandarine.SETTING] = [
-            .extendedMemory : mandarine.SETTING.EXTENDED_MEMORY,
-            .forceNTSC : mandarine.SETTING.FORCE_NTSC,
-            .forceWidescreen : mandarine.SETTING.FORCE_WIDESCREEN,
-            .logBios : mandarine.SETTING.LOG_BIOS,
-            .logCdrom : mandarine.SETTING.LOG_CDROM,
-            .logController : mandarine.SETTING.LOG_CONTROLLER,
-            .logDma : mandarine.SETTING.LOG_DMA,
-            .logGpu : mandarine.SETTING.LOG_GPU,
-            .logGte : mandarine.SETTING.LOG_GTE,
-            .logMdec : mandarine.SETTING.LOG_MDEC,
-            .logMemoryCard : mandarine.SETTING.LOG_MEMORY_CARD,
-            .logMemoryControl : mandarine.SETTING.LOG_MEMORY_CONTROL,
-            .logSpu : mandarine.SETTING.LOG_SPU,
-            .logSystem : mandarine.SETTING.LOG_SYSTEM,
-            .nativeTextureFormat : mandarine.SETTING.NATIVE_TEXTURE_FORMAT,
-            .preserveState : mandarine.SETTING.PRESERVE_STATE,
-            .soundEnabled : mandarine.SETTING.SOUND_ENABLED,
-            .timeTravel : mandarine.SETTING.TIME_TRAVEL,
-            .vsync : mandarine.SETTING.VSYNC,
-            .widescreen : mandarine.SETTING.WIDESCREEN
-        ]
-        
-        SettingsHeaders.mandarineHeaders.forEach { header in
-            MandarineSettingsItems.settings(header).forEach { item in
-                guard let settingForMandarine: mandarine.SETTING = settingsForMandarine[item] else {
-                    return
-                }
-                
-                Task {
-                    await mandarineSystem.setSetting(setting: settingForMandarine, value: UserDefaults.standard.value(forKey: item.rawValue))
-                }
+    func setSettingsForMandarine() async {
+        for setting in MandarineSettingsItems.allCases {
+            switch setting {
+            case .logBios:
+                await mandarineSystem.setSetting(setting: .LOG_BIOS, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logCdrom:
+                await mandarineSystem.setSetting(setting: .LOG_CDROM, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logController:
+                await mandarineSystem.setSetting(setting: .LOG_CONTROLLER, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logDma:
+                await mandarineSystem.setSetting(setting: .LOG_DMA, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logGpu:
+                await mandarineSystem.setSetting(setting: .LOG_GPU, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logGte:
+                await mandarineSystem.setSetting(setting: .LOG_GTE, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logMdec:
+                await mandarineSystem.setSetting(setting: .LOG_MDEC, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logMemoryCard:
+                await mandarineSystem.setSetting(setting: .LOG_MEMORY_CARD, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logMemoryControl:
+                await mandarineSystem.setSetting(setting: .LOG_MEMORY_CONTROL, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logSpu:
+                await mandarineSystem.setSetting(setting: .LOG_SPU, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .logSystem:
+                await mandarineSystem.setSetting(setting: .LOG_SYSTEM, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .forceNTSC:
+                await mandarineSystem.setSetting(setting: .FORCE_NTSC, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .forceWidescreen:
+                await mandarineSystem.setSetting(setting: .FORCE_WIDESCREEN, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .nativeTextureFormat:
+                await mandarineSystem.setSetting(setting: .NATIVE_TEXTURE_FORMAT, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .vsync:
+                await mandarineSystem.setSetting(setting: .VSYNC, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .widescreen:
+                await mandarineSystem.setSetting(setting: .WIDESCREEN, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .pgxpEnabled:
+                await mandarineSystem.setSetting(setting: .PGXP_ENABLED, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .pgxpTextureCorrection:
+                await mandarineSystem.setSetting(setting: .PGXP_TEXTURE_CORRECTION, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .pgxpColorCorrection:
+                await mandarineSystem.setSetting(setting: .PGXP_COLOR_CORRECTION, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .pgxpCullingCorrection:
+                await mandarineSystem.setSetting(setting: .PGXP_CULLING_CORRECTION, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .pgxpPreserveProjection:
+                await mandarineSystem.setSetting(setting: .PGXP_PRESERVE_PROJECTiON, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .pgxpCpuMode:
+                await mandarineSystem.setSetting(setting: .PGXP_CPU_MODE, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .pgxpVertexCache:
+                await mandarineSystem.setSetting(setting: .PGXP_VERTEX_CACHE, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .multiplier:
+                await mandarineSystem.setSetting(setting: .RESOLUTION, value: UserDefaults.standard.integer(forKey: setting.rawValue), index: 0)
+            case .soundEnabled:
+                await mandarineSystem.setSetting(setting: .SOUND_ENABLED, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .cachedInterpreter:
+                await mandarineSystem.setSetting(setting: .CACHED_INTERPRETER, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .extendedMemory:
+                await mandarineSystem.setSetting(setting: .EXTENDED_MEMORY, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .preserveState:
+                await mandarineSystem.setSetting(setting: .PRESERVE_STATE, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
+            case .timeTravel:
+                await mandarineSystem.setSetting(setting: .TIME_TRAVEL, value: UserDefaults.standard.bool(forKey: setting.rawValue), index: 0)
             }
         }
-         */
     }
     
     func setSettingsForTomato() async {

@@ -28,3 +28,10 @@
 [submodule "Tomato"]
 	path = Tomato
 	url = https://github.com/folium-app/Tomato
+[submodule "Vion/System"]
+	path = Vion/System
+	url = https://github.com/vion-app-org/Vion
+[submodule "externals/Vion"]
+	path = externals/Vion
+	url = https://github.com/vion-app-org/Vion
+	branch = apple-os-metal

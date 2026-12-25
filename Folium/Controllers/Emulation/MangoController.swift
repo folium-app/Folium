@@ -39,7 +39,7 @@ class MangoController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard let mangoGame: MangoGame = self.game as? MangoGame else {
+                                        guard case .mango(let item) = self.item else {
                                             completion([])
                                             return
                                         }
@@ -51,40 +51,40 @@ class MangoController : ControlsController {
                                             completion([
                                                 UIMenu(options: .displayInline, preferredElementSize: .medium, children: [
                                                     UIMenu(title: "Load", image: UIImage(systemName: "square.and.arrow.up"), children: await indexes.asyncMap  { index in
-                                                        UIAction.async(title: "State \(index + 1)", attributes: await mangoGame.mangoSystem.saveStateExists(for: index) ? [] : .disabled) { action in
-                                                            await mangoGame.mangoSystem.saveStateLoad(for: index)
+                                                        UIAction.async(title: "State \(index + 1)", attributes: await item.actorSystem.saveStateExists(for: index) ? [] : .disabled) { action in
+                                                            await item.actorSystem.saveStateLoad(for: index)
                                                             self.notifySuccess()
                                                         }
                                                     }.reversed()),
                                                     UIMenu(title: "Save", image: UIImage(systemName: "square.and.arrow.down"), children: await indexes.asyncMap { index in
                                                         UIAction.async(title: "State \(index + 1)") { action in
-                                                            if await mangoGame.mangoSystem.saveStateExists(for: index) {
+                                                            if await item.actorSystem.saveStateExists(for: index) {
                                                                 let alertController: UIAlertController = UIAlertController(title: "Overwrite Save State?",
                                                                                                                            message: "A save state already exists for this slot. Are you sure you want to overwrite it?",
                                                                                                                            preferredStyle: .alert)
                                                                 alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
                                                                 alertController.addAction(UIAlertAction(title: "Overwrite", style: .destructive) { action in
                                                                     Task {
-                                                                        await mangoGame.mangoSystem.saveStateSave(for: index)
+                                                                        await item.actorSystem.saveStateSave(for: index)
                                                                         self.notifySuccess()
                                                                     }
                                                                 })
                                                                 self.present(alertController, animated: true)
                                                             } else {
-                                                                await mangoGame.mangoSystem.saveStateSave(for: index)
+                                                                await item.actorSystem.saveStateSave(for: index)
                                                                 self.notifySuccess()
                                                             }
                                                         }
                                                     }.reversed()),
                                                     UIMenu(title: "Delete", image: UIImage(systemName: "trash"), options: .destructive, children: await indexes.asyncMap { index in
-                                                        UIAction.async(title: "State \(index + 1)", attributes: await mangoGame.mangoSystem.saveStateExists(for: index) ? .destructive : .disabled) { action in
+                                                        UIAction.async(title: "State \(index + 1)", attributes: await item.actorSystem.saveStateExists(for: index) ? .destructive : .disabled) { action in
                                                             let alertController: UIAlertController = UIAlertController(title: "Delete Save State?",
                                                                                                                        message: "Deleting this save state is destructive and cannot be undone",
                                                                                                                        preferredStyle: .alert)
                                                             alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
                                                             alertController.addAction(UIAlertAction(title: "Delete", style: .destructive) { action in
                                                                 _ = Task {
-                                                                    try FileManager.default.removeItem(atPath: mangoGame.mangoSystem.saveStatePath(for: index))
+                                                                    try FileManager.default.removeItem(atPath: item.actorSystem.saveStatePath(for: index))
                                                                     self.notifySuccess()
                                                                 }
                                                             })
@@ -93,21 +93,21 @@ class MangoController : ControlsController {
                                                     }.reversed())
                                                 ]),
                                                 UIMenu(options: .displayInline, preferredElementSize: .medium, children: [
-                                                    UIAction.async(title: await mangoGame.mangoSystem.paused ? "Resume" : "Pause",
-                                                                   image: UIImage(systemName: await mangoGame.mangoSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                       if await mangoGame.mangoSystem.paused {
-                                                                           await mangoGame.mangoSystem.set(change: true, isPaused: false)
+                                                    UIAction.async(title: await item.actorSystem.paused ? "Resume" : "Pause",
+                                                                   image: UIImage(systemName: await item.actorSystem.paused ? "play.fill" : "pause.fill")) { action in
+                                                                       if await item.actorSystem.paused {
+                                                                           await item.actorSystem.set(change: true, isPaused: false)
                                                                        } else {
-                                                                           await mangoGame.mangoSystem.set(change: true, isPaused: true)
+                                                                           await item.actorSystem.set(change: true, isPaused: true)
                                                                        }
                                                     },
                                                     UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                        await mangoGame.mangoSystem.stop()
+                                                        await item.actorSystem.stop()
                                                         
-                                                        self.game = nil
+                                                        self.item = nil
                                                         
                                                         if let tabController: TabController = self.tabBarController as? TabController {
-                                                            tabController.game = nil
+                                                            tabController.item = nil
                                                             
                                                             tabController.selectedIndex = .gamesController
                                                             tabController.switchEmulationController(with: NoEmulationController())
@@ -250,22 +250,22 @@ class MangoController : ControlsController {
     
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        guard let mangoGame: MangoGame = game as? MangoGame else {
+        guard case .mango(let item) = self.item else {
             return
         }
         
         _ = Task {
-            if await mangoGame.mangoSystem.running {
+            if await item.actorSystem.running {
                 return
             }
             
-            await mangoGame.mangoSystem.insertDisc(at: mangoGame.details.fileURL)
+            await item.actorSystem.insertDisc(at: item.fileDetails.url)
             
-            await mangoGame.mangoSystem.set(change: true, isRunning: true)
+            await item.actorSystem.set(change: true, isRunning: true)
             
-            await mangoGame.mangoSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
+            await item.actorSystem.setContext(context: Unmanaged.passUnretained(self).toOpaque())
             
-            mangoGame.mangoSystem.audioBuffer { context, pointer, samples in
+            item.actorSystem.audioBuffer { context, pointer, samples in
                 guard let context: UnsafeMutableRawPointer, let pointer: UnsafeMutablePointer<UInt32> else {
                     return
                 }
@@ -273,7 +273,7 @@ class MangoController : ControlsController {
                 let viewController: MangoController = Unmanaged<MangoController>.fromOpaque(context).takeUnretainedValue()
             }
             
-            mangoGame.mangoSystem.videoBuffer { context, pointer, _ in
+            item.actorSystem.videoBuffer { context, pointer, _ in
                 guard let context, let pointer else {
                     return
                 }
@@ -282,13 +282,13 @@ class MangoController : ControlsController {
                 
                 guard let imageView: UIImageView = viewController.primaryRenderingView as? UIImageView,
                       let secondaryImageView: UIImageView = viewController.primaryBackgroundRenderingView as? UIImageView,
-                      let game: MangoGame = viewController.game as? MangoGame else {
+                      case .mango(let item) = viewController.item else {
                     return
                 }
                 
                 Task { @MainActor in
-                    let height: Int32 = await game.mangoSystem.framebufferHeight
-                    let width: Int32 = await game.mangoSystem.framebufferWidth
+                    let height: Int32 = await item.actorSystem.framebufferHeight
+                    let width: Int32 = await item.actorSystem.framebufferWidth
                     
                     let cgImage: CGImage? = CGImage.from(rgba32: pointer, width: width, height: height)
                     
@@ -302,38 +302,38 @@ class MangoController : ControlsController {
                 }
             }
             
-            await mangoGame.mangoSystem.start()
+            await item.actorSystem.start()
         }
     }
     
     func press(button: MangoButton) {
-        guard let mangoGame: MangoGame = game as? MangoGame else {
+        guard case .mango(let item) = self.item else {
             return
         }
         
-        press(button: button, using: mangoGame.mangoSystem)
+        press(button: button, using: item.actorSystem)
     }
     
     func release(button: MangoButton) {
-        guard let mangoGame: MangoGame = game as? MangoGame else {
+        guard case .mango(let item) = self.item else {
             return
         }
         
-        release(button: button, using: mangoGame.mangoSystem)
+        release(button: button, using: item.actorSystem)
     }
     
     override func applicationStateDidChange(_ applicationState: ApplicationState) async {
-        guard let mangoGame: MangoGame = game as? MangoGame else {
+        guard case .mango(let item) = self.item else {
             return
         }
         
         switch applicationState {
         case .backgrounded,
                 .disconnected:
-            await mangoGame.mangoSystem.set(change: true, isPaused: true)
+            await item.actorSystem.set(change: true, isPaused: true)
         case .foregrounded:
             if UserDefaults.standard.bool(forKey: "folium.autoResumeOnForeground") {
-                await mangoGame.mangoSystem.set(change: true, isPaused: false)
+                await item.actorSystem.set(change: true, isPaused: false)
             }
         }
     }

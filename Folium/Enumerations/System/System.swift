@@ -20,6 +20,8 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
     case plum = "Plum"
     case tomato = "Tomato"
     
+    case vion = "Vion"
+    
     var console: String {
         switch self {
         case .cherry:
@@ -44,6 +46,9 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             "SEGA Genesis"
         case .tomato:
             "Game Boy Advance"
+            
+        case .vion:
+            "PlayStation Vita"
         }
     }
     
@@ -71,6 +76,9 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             "GEN & MD"
         case .tomato:
             "GBA"
+            
+        case .vion:
+            "PSV"
         }
     }
     
@@ -98,6 +106,9 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             Extension.plum
         case .tomato:
             Extension.tomato
+            
+        case .vion:
+            Extension.vion
         }
     }
     
@@ -113,7 +124,9 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
                 .mandarine,
                 .mango,
                 .plum,
-                .tomato:
+                .tomato,
+                
+                .vion:
             [
                 .gameController
             ]
@@ -126,7 +139,9 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
                 .durian,
                 .guava,
                 .mandarine,
-                .plum:
+                .plum,
+                
+                .vion:
             false
         case .cytrus,
                 .grape,

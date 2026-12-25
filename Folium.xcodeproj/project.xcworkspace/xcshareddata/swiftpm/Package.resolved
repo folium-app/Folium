@@ -1,6 +1,15 @@
 {
-  "originHash" : "9c236138debab20e206ca282545da650125ef8dc659696a5c7ed6eb4f2848ff9",
+  "originHash" : "e11512a05b84efa58562710e23e675adbea3191ec2923deef40f1de51f255d04",
   "pins" : [
+    {
+      "identity" : "antiquekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jarrodnorwell/AntiqueKit",
+      "state" : {
+        "branch" : "main",
+        "revision" : "bdb7cc388bc78133e9a0a8ddcc1e788ba4a3aabd"
+      }
+    },
     {
       "identity" : "openssl",
       "kind" : "remoteSourceControl",
@@ -17,15 +26,6 @@
       "state" : {
         "branch" : "master",
         "revision" : "321f199010d09d956bd27ba1454026801976a898"
-      }
-    },
-    {
-      "identity" : "shareddependencies",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/folium-app/SharedDependencies",
-      "state" : {
-        "branch" : "main",
-        "revision" : "7fd78a96a2d2710ef3dca93904f81a6bf83692d9"
       }
     },
     {

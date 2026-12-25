@@ -16,10 +16,6 @@ actor DirectoryManager {
     }
     
     func initializeSystemDirectoriesForInitialLaunch() async throws {
-        guard let documentDirectoryURL = await URL.documentDirectoryURL else {
-            return
-        }
-        
         let subfoldersForSystems: [System : [String : [String : SystemFile]]] = [
             .cherry: [
                 "artworks" : [:],
@@ -191,11 +187,22 @@ actor DirectoryManager {
                                                 priority: .required,
                                                 system: .tomato)
                 ]
+            ],
+            
+            .vion : [
+                "artworks" : [:],
+                "cache" : [:],
+                "config" : [:],
+                "fs" : [:],
+                "log" : [:],
+                "patch" : [:],
+                "shared" : [:],
+                "static_assets" : [:]
             ]
         ]
         
         for system in await SystemNames.array {
-            let systemDirectoryURL = documentDirectoryURL.appending(component: await system.string)
+            let systemDirectoryURL = URL.documentsDirectory.appending(component: await system.string)
             
             try createDirectoryIfNeeded(from: systemDirectoryURL)
             if system != .cytrus {
@@ -386,6 +393,17 @@ actor DirectoryManager {
                                                 priority: .required,
                                                 system: .tomato)
                 ]
+            ],
+            
+            .vion : [
+                "artworks" : [:],
+                "cache" : [:],
+                "config" : [:],
+                "fs" : [:],
+                "log" : [:],
+                "patch" : [:],
+                "shared" : [:],
+                "static_assets" : [:]
             ]
         ]
         

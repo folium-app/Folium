@@ -96,15 +96,14 @@ class ScreensController : UIViewController {
             }
         }
         
-        if let tabController: TabController = tabBarController as? TabController,
-           let game: Game = tabController.game {
-            switch game {
-            case is CherryGame:
+        if let tabController: TabController = tabBarController as? TabController, let item = tabController.item {
+            switch item {
+            case .cherry(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .cherry
-            case is CytrusGame:
+            case .cytrus(_):
                 primaryRenderingView = MTKView()
                 primaryBackgroundRenderingView = MTKView()
                 
@@ -112,12 +111,12 @@ class ScreensController : UIViewController {
                 secondaryBackgroundRenderingView = MTKView()
                 
                 system = .cytrus
-            case is DurianGame:
+            case .durian(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .durian
-            case is GrapeGame:
+            case .grape(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
@@ -125,43 +124,52 @@ class ScreensController : UIViewController {
                 secondaryBackgroundRenderingView = UIImageView()
                 
                 system = .grape
-            case is GuavaGame:
+            case .guava(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .guava
-            case is KiwiGame:
+            case .kiwi(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .kiwi
-            case is LycheeGame:
+            case .lychee(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .lychee
-            case is MandarineGame:
-                primaryRenderingView = UIImageView()
+            case .mandarine(_):
+                primaryRenderingView = MTKView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .mandarine
-            case is MangoGame:
+            case .mango(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .mango
-            case is PlumGame:
+            case .plum(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .plum
-            case is TomatoGame:
+            case .tomato(_):
                 primaryRenderingView = UIImageView()
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .tomato
-            default:
-                break
+            case .vion(_):
+                primaryRenderingView = MTKView()
+                primaryBackgroundRenderingView = UIView()
+                
+                if let primaryRenderingView = primaryRenderingView as? MTKView {
+                    primaryRenderingView.contentScaleFactor = 1
+                    primaryRenderingView.framebufferOnly = true
+                    primaryRenderingView.preferredFramesPerSecond = 60
+                }
+                
+                system = .vion
             }
         } else {
             switch system {
@@ -238,7 +246,11 @@ class ScreensController : UIViewController {
         default:
             break
         }
-        primaryVisualEffectView.contentView.addSubview(primaryRenderingView)
+        if type(of: primaryRenderingView) is UIImageView.Type {
+            primaryVisualEffectView.contentView.addSubview(primaryRenderingView)
+        } else {
+            view.addSubview(primaryRenderingView)
+        }
         
         // MARK: Secondary
         guard let secondaryBackgroundRenderingView: UIView else {
@@ -295,15 +307,19 @@ class ScreensController : UIViewController {
             break
         }
         secondaryRenderingView.isUserInteractionEnabled = true
-        secondaryVisualEffectView.contentView.addSubview(secondaryRenderingView)
+        if type(of: secondaryRenderingView) is UIImageView.Type {
+            secondaryVisualEffectView.contentView.addSubview(secondaryRenderingView)
+        } else {
+            view.addSubview(secondaryRenderingView)
+        }
     }
     
-    var game: Game? = nil
+    var item: LibraryItem? = nil
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         tabBarItem.badgeValue = nil
         if let tabController: TabController = tabBarController as? TabController {
-            game = tabController.game
+            item = tabController.item
         }
         
         guard let tabController: TabController = tabBarController as? TabController else {
@@ -973,6 +989,46 @@ extension ScreensController {
                 primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
                 primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
                                                                 multiplier: calculateAspectRatio(for: .tomato, isPortrait: false)),
+                primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
+            ])
+        }
+    }
+    
+    func configureConstraintsForVion() {
+        guard let primaryBackgroundRenderingView else {
+            return
+        }
+        
+        if traitCollection.userInterfaceIdiom == .pad {
+            constraints.pad.portrait.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
+                primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
+                primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -46.0),
+                primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
+                                                                 multiplier: calculateAspectRatio(for: .vion, isPortrait: true))
+            ])
+            
+            constraints.pad.landscape.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
+                primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
+                                                                multiplier: calculateAspectRatio(for: .vion, isPortrait: false)),
+                primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
+            ])
+        } else {
+            constraints.phone.portrait.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 26.0),
+                primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -26.0),
+                primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
+                                                                 multiplier: calculateAspectRatio(for: .vion, isPortrait: true))
+            ])
+            
+            constraints.phone.landscape.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
+                primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
+                                                                multiplier: calculateAspectRatio(for: .vion, isPortrait: false)),
                 primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
             ])
         }
