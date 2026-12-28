@@ -20,6 +20,8 @@ import Mango
 import Plum
 import Tomato
 
+@preconcurrency import LudaraCore
+@preconcurrency import PPSSPPKit
 import VionBridge
 
 struct FileDetails : Hashable & Identifiable & Sendable {
@@ -465,7 +467,65 @@ struct TomatoItem : Comparable, Hashable & Identifiable & Sendable {
     }
 }
 
-struct VionItem : Comparable, Hashable & Identifiable & Sendable {
+struct StrawberryItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: LudaraEmulator
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing StrawberryItem, rhs: borrowing StrawberryItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: LudaraEmulator, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+struct BananaItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: PSPEmulator
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing BananaItem, rhs: borrowing BananaItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: PSPEmulator, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+struct FigItem : Comparable, Hashable & Identifiable & Sendable {
     let id = UUID()
     
     let applicationEntryDetails: ApplicationEntryDetails
@@ -476,7 +536,7 @@ struct VionItem : Comparable, Hashable & Identifiable & Sendable {
         hasher.combine(id)
     }
     
-    static func == (lhs: borrowing VionItem, rhs: borrowing VionItem) -> Bool {
+    static func == (lhs: borrowing FigItem, rhs: borrowing FigItem) -> Bool {
         lhs.id == rhs.id
     }
     
@@ -515,8 +575,11 @@ enum LibraryItem : Hashable & Identifiable & Sendable {
             item.gameDetails.id.uuidString
         case .tomato(let item):
             item.gameDetails.id.uuidString
-            
-        case .vion(let item):
+        case .strawberry(let item):
+            item.gameDetails.id.uuidString
+        case .banana(let item):
+            item.gameDetails.id.uuidString
+        case .fig(let item):
             item.applicationEntryDetails.id.uuidString
         }
     }
@@ -540,6 +603,7 @@ enum LibraryItem : Hashable & Identifiable & Sendable {
     case mango(MangoItem)
     case plum(PlumItem)
     case tomato(TomatoItem)
-    
-    case vion(VionItem)
+    case strawberry(StrawberryItem)
+    case banana(BananaItem)
+    case fig(FigItem)
 }

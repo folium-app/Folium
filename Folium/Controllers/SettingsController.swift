@@ -48,7 +48,11 @@ final class SettingsController : UICollectionViewController {
                     nil
                 case .tomato:
                     nil
-                case .vion:
+                case .strawberry:
+                    nil
+                case .banana:
+                    nil
+                case .fig:
                     nil
                 }
                 
@@ -111,6 +115,9 @@ final class SettingsController : UICollectionViewController {
                 UIAction(title: "Nintendo Entertainment System", attributes: .disabled) { action in
                     self.selectedSnapshot = .mango
                 },
+                UIAction(title: "Nintendo Switch", attributes: .disabled) { action in
+                    self.selectedSnapshot = .strawberry
+                },
                 UIAction(title: "Super Nintendo Entertainment System", attributes: .disabled) { action in
                     self.selectedSnapshot = .lychee
                 }
@@ -124,8 +131,11 @@ final class SettingsController : UICollectionViewController {
                 UIAction(title: "PlayStation 1") { action in
                     self.selectedSnapshot = .mandarine
                 },
+                UIAction(title: "PlayStation Portable", attributes: .disabled) { action in
+                    self.selectedSnapshot = .banana
+                },
                 UIAction(title: "PlayStation Vita", attributes: .disabled) { action in
-                    self.selectedSnapshot = .vion
+                    self.selectedSnapshot = .fig
                 }
             ])
         ]))
@@ -252,12 +262,9 @@ final class SettingsController : UICollectionViewController {
                                                    object: nil,
                                                    queue: .main) { notification in
                 if let result = notification.object as? Bool {
-                    Task.detached {
+                    Task {
                         if let dataSource = await self.dataSource {
                             if case .tap(var setting) = await dataSource.itemIdentifier(for: IndexPath(item: 0, section: 0)) {
-                                setting.color = result ? .systemGreen : .tintColor
-                                setting.title = result ? "Purchased" : "Purchase"
-                                
                                 await self.update(setting: setting, newValue: result, indexPath: IndexPath(item: 0, section: 0))
                             }
                         }
@@ -639,6 +646,17 @@ extension SettingsController : SettingsDelegate {
             }
 
             settingsItem = .selection(selectionSetting)
+
+            snapshot.deleteItems([old])
+        case var tapSetting as TapSetting:
+            let old = items[indexPath.item]
+
+            if let bool = newValue as? Bool {
+                tapSetting.color = bool ? .systemGreen : .tintColor
+                tapSetting.title = bool ? "Purchased" : "Purchase"
+            }
+
+            settingsItem = .tap(tapSetting)
 
             snapshot.deleteItems([old])
         default:

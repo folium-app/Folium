@@ -19,9 +19,10 @@ enum SelectedSnapshot : Int {
          mandarine,
          mango,
          plum,
-         tomato
-    
-    case vion
+         tomato,
+         strawberry,
+         banana,
+         fig
     
     static func from(integer: Int) -> SelectedSnapshot? {
         switch integer {
@@ -48,7 +49,11 @@ enum SelectedSnapshot : Int {
         case 10:
             SelectedSnapshot.tomato
         case 11:
-            SelectedSnapshot.vion
+            SelectedSnapshot.strawberry
+        case 12:
+            SelectedSnapshot.banana
+        case 13:
+            SelectedSnapshot.fig
         default:
             nil
         }
@@ -80,8 +85,12 @@ enum SelectedSnapshot : Int {
             "Plum"
         case .tomato:
             "Tomato"
-        case .vion:
-            "Vion"
+        case .strawberry:
+            "Strawberry"
+        case .banana:
+            "Banana"
+        case .fig:
+            "Fig"
         }
     }
     
@@ -111,8 +120,12 @@ enum SelectedSnapshot : Int {
             System.plum
         case .tomato:
             System.tomato
-        case .vion:
-            System.vion
+        case .strawberry:
+            System.strawberry
+        case .banana:
+            System.banana
+        case .fig:
+            System.fig
         }
     }
     
@@ -142,8 +155,12 @@ enum SelectedSnapshot : Int {
             Array<UTType>.plum
         case .tomato:
             Array<UTType>.tomato
-        case .vion:
-            Array<UTType>.vion
+        case .strawberry:
+            Array<UTType>.strawberry
+        case .banana:
+            Array<UTType>.banana
+        case .fig:
+            Array<UTType>.fig
         }
     }
     

@@ -67,7 +67,7 @@ class WhatsNewController : OBControllerWithList {
         
         let buttons: [(UIButton.Configuration, @MainActor (UIViewController) async -> Void)] = [
             (UIButton.Configuration.configuration(.large, .capsule, nil, "Continue"), { controller in
-                UserDefaults.standard.set(true, forKey: "folium.2.6.2.whatsNewComplete")
+                UserDefaults.standard.set(true, forKey: "folium.2.6.10.whatsNewComplete")
                 
                 let presenting = controller.presentingViewController
                 controller.dismiss(animated: true) {
@@ -113,20 +113,94 @@ class WhatsNewController : OBControllerWithList {
                                            text: "Changed how cells and games are handled improving performance and significantly reducing code")
                     ))
             ],
-            "Systems" : [
-                CellConfiguration(image: WhatsNewStatus.updated.image, labels: (
+            "Emulation" : [
+                CellConfiguration(image: WhatsNewStatus.changed.image, labels: (
+                        LabelConfiguration(alignment: .left,
+                                           color: .label,
+                                           font: UIFont.regular(from: .headline),
+                                           text: "Nintendo 3DS"),
+                        LabelConfiguration(alignment: .left,
+                                           color: WhatsNewStatus.changed.color,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: WhatsNewStatus.changed.rawValue),
+                        LabelConfiguration(alignment: .left,
+                                           color: .secondaryLabel,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: "Changed the thumb-sticks to now use a more 3DS-esque circle boundary improving support")
+                    )),
+                CellConfiguration(image: WhatsNewStatus.fixed.image, labels: (
+                        LabelConfiguration(alignment: .left,
+                                           color: .label,
+                                           font: UIFont.regular(from: .headline),
+                                           text: "Nintendo 3DS"),
+                        LabelConfiguration(alignment: .left,
+                                           color: WhatsNewStatus.fixed.color,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: WhatsNewStatus.fixed.rawValue),
+                        LabelConfiguration(alignment: .left,
+                                           color: .secondaryLabel,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: "Fixed a crash caused by JIT defaulting to enabled after temporarily removing settings")
+                    ))
+            ],
+            "Settings" : [
+                CellConfiguration(image: WhatsNewStatus.changed.image, labels: (
                         LabelConfiguration(alignment: .left,
                                            color: .label,
                                            font: UIFont.regular(from: .headline),
                                            text: "PlayStation 1"),
                         LabelConfiguration(alignment: .left,
-                                           color: WhatsNewStatus.updated.color,
+                                           color: WhatsNewStatus.changed.color,
                                            font: UIFont.regular(from: .subheadline),
-                                           text: WhatsNewStatus.updated.rawValue),
+                                           text: WhatsNewStatus.changed.rawValue),
                         LabelConfiguration(alignment: .left,
                                            color: .secondaryLabel,
                                            font: UIFont.regular(from: .subheadline),
-                                           text: "Added a fully cached interpreter, PGXP support, Metal support and more")
+                                           text: "Added a plethora of new settings including logging levels, PGXP configuration and upscaling")
+                    ))
+            ],
+            "Systems" : [
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                        LabelConfiguration(alignment: .left,
+                                           color: .label,
+                                           font: UIFont.regular(from: .headline),
+                                           text: "Nintendo Switch"),
+                        LabelConfiguration(alignment: .left,
+                                           color: WhatsNewStatus.added.color,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: WhatsNewStatus.added.rawValue),
+                        LabelConfiguration(alignment: .left,
+                                           color: .secondaryLabel,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: "Added Switch support with a fully cached interpreter enabling JIT-less emulation")
+                    )),
+                CellConfiguration(image: WhatsNewStatus.changed.image, labels: (
+                        LabelConfiguration(alignment: .left,
+                                           color: .label,
+                                           font: UIFont.regular(from: .headline),
+                                           text: "PlayStation 1"),
+                        LabelConfiguration(alignment: .left,
+                                           color: WhatsNewStatus.changed.color,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: WhatsNewStatus.changed.rawValue),
+                        LabelConfiguration(alignment: .left,
+                                           color: .secondaryLabel,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: "Added a fully cached interpreter, PGXP enhancements and a new Metal renderer")
+                    )),
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                        LabelConfiguration(alignment: .left,
+                                           color: .label,
+                                           font: UIFont.regular(from: .headline),
+                                           text: "PlayStation Portable"),
+                        LabelConfiguration(alignment: .left,
+                                           color: WhatsNewStatus.added.color,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: WhatsNewStatus.added.rawValue),
+                        LabelConfiguration(alignment: .left,
+                                           color: .secondaryLabel,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: "Added PSP support")
                     )),
                 CellConfiguration(image: WhatsNewStatus.added.image, labels: (
                         LabelConfiguration(alignment: .left,
@@ -140,7 +214,7 @@ class WhatsNewController : OBControllerWithList {
                         LabelConfiguration(alignment: .left,
                                            color: .secondaryLabel,
                                            font: UIFont.regular(from: .subheadline),
-                                           text: "Added Vita3K support with a fully cached interpreter enabling JIT-less emulation and significantly improved thumb-stick support")
+                                           text: "Added Vita support with a fully cached interpreter and significantly improved thumb-stick support")
                     ))
             ]
         ]

@@ -20,6 +20,8 @@ import Mango
 import Plum
 import Tomato
 
+import LudaraCore
+import PPSSPPKit
 import VionBridge
 
 // MARK: Finished (3/10/2026)
@@ -38,10 +40,12 @@ actor GamePopulationManager {
     var mangoSystem: MangoSystem
     var plumSystem: PlumSystem
     var tomatoSystem: TomatoSystem
+    var strawberrySystem: LudaraEmulator
+    var bananaSystem: PSPEmulator
     
     init(_ cherrySystem: CherrySystem, _ cytrusSystem: CytrusSystem, _ durianSystem: DurianSystem, _ grapeSystem: GrapeSystem,
          _ guavaSystem: GuavaSystem, _ kiwiSystem: KiwiSystem, _ lycheeSystem: LycheeSystem, _ mandarineSystem: MandarineSystem,
-         _ mangoSystem: MangoSystem, _ plumSystem: PlumSystem, _ tomatoSystem: TomatoSystem) {
+         _ mangoSystem: MangoSystem, _ plumSystem: PlumSystem, _ tomatoSystem: TomatoSystem, _ strawberrySystem: LudaraEmulator, _ bananaSystem: PSPEmulator) {
         self.cherrySystem = cherrySystem
         self.cytrusSystem = cytrusSystem
         self.durianSystem = durianSystem
@@ -53,17 +57,45 @@ actor GamePopulationManager {
         self.mangoSystem = mangoSystem
         self.plumSystem = plumSystem
         self.tomatoSystem = tomatoSystem
+        self.strawberrySystem = strawberrySystem
+        self.bananaSystem = bananaSystem
     }
     
     func retrieveGames(for system: System, reinitializingSystem: Bool = false) async -> [LibraryItem] {
-        if system == .vion {
+        if system == .strawberry {
+            var games: [LibraryItem] = []
+            
+            for applicationEntry in await strawberrySystem.loadGames() {
+                let item = StrawberryItem(fileDetails: FileDetails(url: applicationEntry.url),
+                                      gameDetails: GameDetails(boxartData: applicationEntry.iconData,
+                                                               title: applicationEntry.title),
+                                      actorSystem: strawberrySystem,
+                                      system: system)
+                games.append(.strawberry(item))
+            }
+            
+            return games
+        } else if system == .banana {
+            var games: [LibraryItem] = []
+            
+            for applicationEntry in await bananaSystem.loadInstalledGames() {
+                let item = BananaItem(fileDetails: FileDetails(url: applicationEntry.url),
+                                      gameDetails: GameDetails(boxartData: applicationEntry.iconData,
+                                                               title: applicationEntry.title),
+                                      actorSystem: bananaSystem,
+                                      system: system)
+                games.append(.banana(item))
+            }
+            
+            return games
+        } else if system == .fig {
             var games: [LibraryItem] = []
             
             for applicationEntry in scan_and_get_apps() {
-                let item = VionItem(applicationEntryDetails: ApplicationEntryDetails(applicationEntry: applicationEntry),
+                let item = FigItem(applicationEntryDetails: ApplicationEntryDetails(applicationEntry: applicationEntry),
                                     system: system)
                 
-                games.append(.vion(item))
+                games.append(.fig(item))
             }
             
             return games
@@ -177,7 +209,7 @@ actor GamePopulationManager {
                                           actorSystem: tomatoSystem,
                                           system: system)
                     games.append(.tomato(item))
-                case .vion:
+                case .strawberry, .banana, .fig:
                     break
                 }
             }
@@ -185,201 +217,4 @@ actor GamePopulationManager {
             return games
         }
     }
-    
-    /*
-    func retrieveGames<T>(_ system: System, _ reinitializeSystem: Bool = false) async -> [T] {
-        if system == .vion {
-            var games: [T] = []
-            for app in scan_and_get_apps() {
-                let game = VionGame(details: Details(URL(filePath: String(app.title_id))),
-                                    vionSystem: vionSystem,
-                                    system: system,
-                                    boxartURLString: String(app.icon_path))
-                
-                if let game = game as? T {
-                    games.append(game)
-                }
-            }
-            return games
-        } else {
-            let empty: [T] = []
-            var games: [T] = []
-            
-            guard let documentDirectoryURL = await URL.documentDirectoryURL else {
-                return empty
-            }
-            
-            let systemDirectoryURL = documentDirectoryURL.appending(component: await system.string)
-            let gamesDirectoryURL = systemDirectoryURL.appending(component: "games")
-            
-            guard let directoryEnumerator = fileManager.enumerator(at: gamesDirectoryURL, includingPropertiesForKeys: [.fileSizeKey]) else {
-                return empty
-            }
-            
-            let filteredDirectoryEnumeration = directoryEnumerator.filter {
-                element in element is URL
-            }
-            
-            guard let filteredAsURLs = filteredDirectoryEnumeration as? [URL] else {
-                return empty
-            }
-            
-            let extensions = system.extensions
-            let extensionsAsStrings = extensions.map(\.string)
-            
-            let filteredURLs = filteredAsURLs.filter {
-                element in extensionsAsStrings.contains(element.lowercasedPathExtension)
-            }
-            
-            for url in filteredURLs {
-                switch T.self {
-                case is CherryGame.Type:
-                    let game = CherryGame(cherrySystem, url, system, cherrySystem.boxartURLString(for: url))
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await cherrySystem.initializeSystem()
-                    }
-                case is CytrusGame.Type:
-                    let game: CytrusGame = CytrusGame(details: Details(url),
-                                                      cytrusSystem: cytrusSystem,
-                                                      system: system,
-                                                      boxart: await cytrusSystem.boxart(for: url).data)
-                    game.details.fileName = await cytrusSystem.title(for: url)
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                case is DurianGame.Type:
-                    let game: DurianGame = DurianGame(details: Details(url),
-                                                      durianSystem: durianSystem,
-                                                      system: system,
-                                                      boxartURLString: durianSystem.boxartURLString(for: url))
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await durianSystem.initializeSystem()
-                    }
-                case is GrapeGame.Type:
-                    let game: GrapeGame = GrapeGame(details: Details(url),
-                                                    grapeSystem: grapeSystem,
-                                                    system: system,
-                                                    boxart: await grapeSystem.boxart(for: url).buffer)
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await grapeSystem.initializeSystem()
-                    }
-                case is GuavaGame.Type:
-                    let game: GuavaGame = GuavaGame(details: Details(url),
-                                                    guavaSystem: guavaSystem,
-                                                    system: system,
-                                                    boxartURLString: guavaSystem.boxartURLString(for: url))
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await guavaSystem.initializeSystem()
-                    }
-                case is KiwiGame.Type:
-                    let game: KiwiGame = KiwiGame(details: Details(url),
-                                                  kiwiSystem: kiwiSystem,
-                                                  system: system,
-                                                  boxartURLString: kiwiSystem.boxartURLString(for: url))
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await kiwiSystem.initializeSystem()
-                    }
-                case is LycheeGame.Type:
-                    let game: LycheeGame = LycheeGame(details: Details(url),
-                                                      lycheeSystem: lycheeSystem,
-                                                      system: system,
-                                                      boxartURLString: lycheeSystem.boxartURLString(for: url))
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await lycheeSystem.initializeSystem()
-                    }
-                case is MandarineGame.Type:
-                    let game: MandarineGame = MandarineGame(details: Details(url),
-                                                            mandarineSystem: mandarineSystem,
-                                                            system: system,
-                                                            boxartURLString: mandarineSystem.boxartURLString(for: url))
-                    if url.lowercasedPathExtension == "cue" {
-                        game.details.updateSize(mandarineSystem.totalSizeOfFiles(for: url))
-                    }
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await mandarineSystem.initializeSystem()
-                    }
-                case is MangoGame.Type:
-                    let game: MangoGame = MangoGame(details: Details(url),
-                                                    mangoSystem: mangoSystem,
-                                                    system: system,
-                                                    boxartURLString: mangoSystem.boxartURLString(for: url))
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await mangoSystem.initializeSystem()
-                    }
-                case is PlumGame.Type:
-                    let game: PlumGame = PlumGame(details: Details(url),
-                                                  plumSystem: plumSystem,
-                                                  system: system,
-                                                  boxartURLString: plumSystem.boxartURLString(for: url))
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await plumSystem.initializeSystem()
-                    }
-                case is TomatoGame.Type:
-                    let game: TomatoGame = TomatoGame(details: Details(url),
-                                                      tomatoSystem: tomatoSystem,
-                                                      system: system,
-                                                      boxartURLString: tomatoSystem.boxartURLString(for: url))
-                    
-                    if let game: T = game as? T {
-                        games.append(game)
-                    }
-                    
-                    if reinitializeSystem {
-                        await tomatoSystem.initializeSystem()
-                    }
-                default:
-                    break
-                }
-            }
-            
-            return games
-        }
-    }
-     */
 }

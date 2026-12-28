@@ -1,5 +1,5 @@
 //
-//  VionController.swift
+//  FigController.swift
 //  Folium
 //
 //  Created by Jarrod Norwell on 25/12/2026.
@@ -43,7 +43,7 @@ enum PSVButton : Int32 {
     }
 }
 
-final class VionController : ControlsController {
+final class FigController : ControlsController {
     var titleId: String
     init(titleId: String) {
         self.titleId = titleId
@@ -78,39 +78,26 @@ final class VionController : ControlsController {
         settingsButton = .button(with: settingsConfiguration,
                                  actions: ({ _ in }, { _ in }), UIMenu(preferredElementSize: .medium, children: [
                                     UIDeferredMenuElement.uncached { completion in
-                                        guard case .vion(let item) = self.item else {
+                                        guard case .fig(_) = self.item else {
                                             completion([])
                                             return
                                         }
-                                        /*
-                                        Task {
-                                            completion([
-                                                UIAction.async(title: await mandarineGame.mandarineSystem.paused ? "Resume" : "Pause",
-                                                               image: UIImage(systemName: await mandarineGame.mandarineSystem.paused ? "play.fill" : "pause.fill")) { action in
-                                                                   if await mandarineGame.mandarineSystem.paused {
-                                                                       await mandarineGame.mandarineSystem.set(change: true, isPaused: false)
-                                                                   } else {
-                                                                       await mandarineGame.mandarineSystem.set(change: true, isPaused: true)
-                                                                   }
-                                                },
-                                                UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
-                                                    await mandarineGame.mandarineSystem.stop()
-                                                    
-                                                    self.game = nil
-                                                    
-                                                    if let tabController: TabController = self.tabBarController as? TabController {
-                                                        tabController.game = nil
-                                                        
-                                                        tabController.selectedIndex = .gamesController
-                                                        tabController.switchEmulationController(with: NoEmulationController())
-                                                        tabController.switchSettingsSnapshot(for: .application)
-                                                    }
-                                                }
-                                             ])
-                                        }
-                                         */
                                         
-                                        completion([])
+                                        completion([
+                                            UIAction.async(title: "Stop & Exit", image: UIImage(systemName: "stop.fill"), attributes: .destructive) { action in
+                                                stop_game()
+                                                
+                                                self.item = nil
+                                                
+                                                if let tabController: TabController = self.tabBarController as? TabController {
+                                                    tabController.item = nil
+                                                    
+                                                    tabController.selectedIndex = .gamesController
+                                                    tabController.switchEmulationController(with: NoEmulationController())
+                                                    tabController.switchSettingsSnapshot(for: .application)
+                                                }
+                                            }
+                                         ])
                                     }
                                  ]))
         guard let settingsButton else {
@@ -336,9 +323,9 @@ final class VionController : ControlsController {
         stackView.addArrangedSubview(startButton)
         
         switch system {
-        case .vion:
-            configureConstraintsForVion()
-            reconfigureConstraintsForVion()
+        case .fig:
+            configureConstraintsForFig()
+            reconfigureConstraintsForFig()
         default:
             break
         }
@@ -361,7 +348,7 @@ final class VionController : ControlsController {
     var running: Bool = false
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        guard case .vion(let item) = self.item else {
+        guard case .fig(let item) = self.item else {
             return
         }
         
@@ -438,8 +425,8 @@ final class VionController : ControlsController {
     }
 }
 
-extension VionController {
-    func reconfigureConstraintsForVion() {
+extension FigController {
+    func reconfigureConstraintsForFig() {
         guard let stackView: UIStackView,
               let selectButton: UIButton, let startButton: UIButton,
               let leftThumbstickView: ThumbstickView, let rightThumbstickView: ThumbstickView,

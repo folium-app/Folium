@@ -17,10 +17,6 @@ import UIKit
 
 import VionBridge
 
-enum FileInstallType {
-    case pkg, vpk, firmware, license, unknown
-}
-
 enum HostingOrJoiningState {
     case disconnected,
          hosting,
@@ -32,8 +28,6 @@ typealias Snapshot = NSDiffableDataSourceSnapshot<String, LibraryItem>
 
 class GamesController : UICollectionViewController {
     var currentlyImportingSystemFile: String? = nil
-    var importFileType: ImportFileType = .game
-    var fileInstallType: FileInstallType = .unknown
     
     var hostingOrJoiningState: HostingOrJoiningState = .disconnected
     var selectedSnapshot: SelectedSnapshot = .durian {
@@ -115,14 +109,24 @@ class GamesController : UICollectionViewController {
                     }
                     
                     await dataSource.apply(tomatoSnapshot)
-                    
-                    
-                case .vion:
-                    guard let vionSnapshot else {
+                case .strawberry:
+                    guard let strawberrySnapshot else {
                         return
                     }
                     
-                    await dataSource.apply(vionSnapshot)
+                    await dataSource.apply(strawberrySnapshot)
+                case .banana:
+                    guard let bananaSnapshot else {
+                        return
+                    }
+                    
+                    await dataSource.apply(bananaSnapshot)
+                case .fig:
+                    guard let figSnapshot else {
+                        return
+                    }
+                    
+                    await dataSource.apply(figSnapshot)
                 default:
                     break
                 }
@@ -142,8 +146,9 @@ class GamesController : UICollectionViewController {
     var mangoSnapshot: Snapshot?
     var plumSnapshot: Snapshot?
     var tomatoSnapshot: Snapshot?
-    
-    var vionSnapshot: Snapshot?
+    var strawberrySnapshot: Snapshot?
+    var bananaSnapshot: Snapshot?
+    var figSnapshot: Snapshot?
     
     nonisolated(unsafe) var advertiser: MCNearbyServiceAdvertiser? = nil
     nonisolated(unsafe) var browser: MCNearbyServiceBrowser? = nil
@@ -166,19 +171,14 @@ class GamesController : UICollectionViewController {
             UIBarButtonItemGroup(barButtonItems: [
                 UIBarButtonItem(image: UIImage(systemName: "plus"),
                                 primaryAction: UIAction(image: UIImage(systemName: "opticaldisc")) { action in
-                                    if self.fileInstallType == .unknown {
-                                        self.importFileType = .game
-                                        
-                                        let documentPickerController: UIDocumentPickerViewController = UIDocumentPickerViewController(forOpeningContentTypes: self.selectedSnapshot.types, asCopy: true)
-                                        documentPickerController.allowsMultipleSelection = true
-                                        documentPickerController.delegate = self
-                                        self.present(documentPickerController, animated: true)
-                                    } else {
-                                        self.openDocumentPickerForInstall()
-                                    }
+                                    let documentPickerController = UIDocumentPickerViewController(forOpeningContentTypes: self.selectedSnapshot.types, asCopy: true)
+                                    documentPickerController.delegate = self
+                                    self.present(documentPickerController, animated: true)
                                 }),
                 UIBarButtonItem(image: UIImage(systemName: "ellipsis"), menu: UIMenu(children: [
                     UIDeferredMenuElement.uncached { completion in
+                        let result = UserDefaults.standard.bool(forKey: "extraFeaturesPurchased")
+                        
                         completion([
                             UIMenu(options: .displayInline, children: [
                                 UIMenu(title: "Bandai", image: UIImage(systemName: "cpu"), children: [
@@ -207,6 +207,15 @@ class GamesController : UICollectionViewController {
                                     UIAction(title: "Nintendo Entertainment System") { action in
                                         self.selectedSnapshot = .mango
                                     },
+                                    UIMenu(options: .displayInline, preferredElementSize: .automatic, children: [
+                                        UIDeferredMenuElement.uncached { completion in
+                                            completion([
+                                                UIAction(title: "Nintendo Switch", subtitle: result ? "Experimental" : "Extra Feature", image: result ? UIImage(systemName: "ladybug") : UIImage(systemName: "bag"), attributes: result ? [] : .disabled) { action in
+                                                    self.selectedSnapshot = .strawberry
+                                                }
+                                            ])
+                                        }
+                                    ]),
                                     UIAction(title: "Super Nintendo Entertainment System") { action in
                                         self.selectedSnapshot = .lychee
                                     }
@@ -223,8 +232,11 @@ class GamesController : UICollectionViewController {
                                     UIAction(title: "PlayStation 1") { action in
                                         self.selectedSnapshot = .mandarine
                                     },
+                                    UIAction(title: "PlayStation Portable") { action in
+                                        self.selectedSnapshot = .banana
+                                    },
                                     UIAction(title: "PlayStation Vita") { action in
-                                        self.selectedSnapshot = .vion
+                                        self.selectedSnapshot = .fig
                                     }
                                 ])
                             ]),
@@ -291,7 +303,7 @@ class GamesController : UICollectionViewController {
                             completion([UIMenu(options: .displayInline, preferredElementSize: .medium, children: children)])
                         } else {
                             completion([
-                                UIAction(title: "Extra Features", subtitle: "Requires Purchase", image: UIImage(systemName: "bag")) { action in
+                                UIAction(title: "P2P Multiplayer", subtitle: "Extra Feature", image: UIImage(systemName: "bag")) { action in
                                     if let tabController: TabController = self.tabBarController as? TabController {
                                         tabController.switchSettingsSnapshot(for: .application)
                                         tabController.selectedIndex = .settingsController
@@ -326,7 +338,9 @@ class GamesController : UICollectionViewController {
         let mangoCell = CellManager.Library.genericCell(viewController: self)
         let plumCell = CellManager.Library.genericCell(viewController: self)
         let tomatoCell = CellManager.Library.genericCell(viewController: self)
-        let vionCell = CellManager.Library.genericCell(viewController: self)
+        let strawberryCell = CellManager.Library.genericCell(viewController: self)
+        let bananaCell = CellManager.Library.genericCell(viewController: self)
+        let figCell = CellManager.Library.genericCell(viewController: self)
         
         let supplementaryCell: UICollectionView.SupplementaryRegistration<UICollectionViewListCell> = UICollectionView.SupplementaryRegistration(elementKind: .header) { supplementaryView, elementKind, indexPath in
             var contentConfiguration = UIListContentConfiguration.extraProminentInsetGroupedHeader()
@@ -360,8 +374,12 @@ class GamesController : UICollectionViewController {
                 collectionView.dequeueConfiguredReusableCell(using: plumCell, for: indexPath, item: .plum(item))
             case .tomato(let item):
                 collectionView.dequeueConfiguredReusableCell(using: tomatoCell, for: indexPath, item: .tomato(item))
-            case .vion(let item):
-                collectionView.dequeueConfiguredReusableCell(using: vionCell, for: indexPath, item: .vion(item))
+            case .strawberry(let item):
+                collectionView.dequeueConfiguredReusableCell(using: strawberryCell, for: indexPath, item: .strawberry(item))
+            case .banana(let item):
+                collectionView.dequeueConfiguredReusableCell(using: bananaCell, for: indexPath, item: .banana(item))
+            case .fig(let item):
+                collectionView.dequeueConfiguredReusableCell(using: figCell, for: indexPath, item: .fig(item))
             }
         }
         
@@ -377,6 +395,12 @@ class GamesController : UICollectionViewController {
             selectedSnapshot = ss
         }
         
+        if !UserDefaults.standard.bool(forKey: "folium.2.6.10.whatsNewComplete") {
+            let whatsNewController = WhatsNewController()
+            whatsNewController.modalPresentationStyle = .overFullScreen
+            present(whatsNewController, animated: true)
+        }
+        
         Task {
             await populateGames()
         }
@@ -390,15 +414,6 @@ class GamesController : UICollectionViewController {
             advertiser.delegate = self
             browser.delegate = self
             session.delegate = self
-        }
-    }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        if !UserDefaults.standard.bool(forKey: "folium.2.6.2.whatsNewComplete") {
-            let whatsNewController: WhatsNewController = WhatsNewController()
-            whatsNewController.modalPresentationStyle = .overFullScreen
-            present(whatsNewController, animated: true)
         }
     }
     
@@ -421,8 +436,9 @@ class GamesController : UICollectionViewController {
         func beginImporting(systemFile: String) {
             currentlyImportingSystemFile = systemFile
             
-            let documentPickerController: UIDocumentPickerViewController = UIDocumentPickerViewController(forOpeningContentTypes: [.item],
-                                                                                                          asCopy: true)
+            let documentPickerController = UIDocumentPickerViewController(forOpeningContentTypes: [
+                .item
+            ], asCopy: true)
             documentPickerController.delegate = self
             present(documentPickerController, animated: true)
         }
@@ -441,8 +457,6 @@ class GamesController : UICollectionViewController {
             case .cherry(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -470,8 +484,6 @@ class GamesController : UICollectionViewController {
             case .cytrus(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -489,8 +501,6 @@ class GamesController : UICollectionViewController {
             case .durian(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -508,8 +518,6 @@ class GamesController : UICollectionViewController {
             case .grape(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -527,8 +535,6 @@ class GamesController : UICollectionViewController {
             case .guava(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -546,8 +552,6 @@ class GamesController : UICollectionViewController {
             case .kiwi(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -565,8 +569,6 @@ class GamesController : UICollectionViewController {
             case .lychee(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -584,8 +586,6 @@ class GamesController : UICollectionViewController {
             case .mandarine(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -613,8 +613,6 @@ class GamesController : UICollectionViewController {
             case .mango(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -632,8 +630,6 @@ class GamesController : UICollectionViewController {
             case .plum(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -661,8 +657,6 @@ class GamesController : UICollectionViewController {
             case .tomato(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
-                    importFileType = .system
-                    
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
                             beginImporting(systemFile: systemFile.fileName)
@@ -677,13 +671,31 @@ class GamesController : UICollectionViewController {
                     tabController.switchEmulationController(with: tomatoController)
                     tabController.switchSettingsSnapshot(for: .tomato)
                 }
-            case .vion(let item):
-                if fonts_installed() && main_firmware_installed() && preins_installed() {
-                    tabController.item = LibraryItem.vion(item)
+            case .strawberry(let item):
+                let alertController = UIAlertController(title: "Warning", message: "Emulation of this system is limited, expect some games to not work and working games to be slow, this system is not perfected yet", preferredStyle: .alert)
+                alertController.addAction(UIAlertAction(title: "Play", style: .default) { action in
+                    tabController.item = LibraryItem.strawberry(item)
                     
-                    let vionController: VionController = VionController(titleId: item.applicationEntryDetails.titleIdentifier)
-                    tabController.switchEmulationController(with: vionController)
-                    tabController.switchSettingsSnapshot(for: .vion)
+                    let strawberryController = StrawberryController()
+                    tabController.switchEmulationController(with: strawberryController)
+                    tabController.switchSettingsSnapshot(for: .strawberry)
+                })
+                alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+                alertController.preferredAction = alertController.actions.first
+                present(alertController, animated: true)
+            case .banana(let item):
+                tabController.item = LibraryItem.banana(item)
+                
+                let bananaController = BananaController()
+                tabController.switchEmulationController(with: bananaController)
+                tabController.switchSettingsSnapshot(for: .banana)
+            case .fig(let item):
+                if fonts_installed() && main_firmware_installed() && preins_installed() {
+                    tabController.item = LibraryItem.fig(item)
+                    
+                    let figController = FigController(titleId: item.applicationEntryDetails.titleIdentifier)
+                    tabController.switchEmulationController(with: figController)
+                    tabController.switchSettingsSnapshot(for: .fig)
                 } else {
                     var actions: [UIAlertAction] = []
                     
@@ -740,7 +752,11 @@ class GamesController : UICollectionViewController {
                 item.gameDetails.id
             case .tomato(let item):
                 item.gameDetails.id
-            case .vion(let item):
+            case .strawberry(let item):
+                item.gameDetails.id
+            case .banana(let item):
+                item.gameDetails.id
+            case .fig(let item):
                 item.applicationEntryDetails.id
             }
         }
@@ -769,7 +785,11 @@ class GamesController : UICollectionViewController {
                 item.gameDetails.prefix
             case .tomato(let item):
                 item.gameDetails.prefix
-            case .vion(let item):
+            case .strawberry(let item):
+                item.gameDetails.prefix
+            case .banana(let item):
+                item.gameDetails.prefix
+            case .fig(let item):
                 item.applicationEntryDetails.prefix
             }
         }
@@ -869,13 +889,26 @@ class GamesController : UICollectionViewController {
             generateSnapshot(for: &tomatoSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .tomato))
             self.tomatoSnapshot = tomatoSnapshot
             
-            
-            vionSnapshot = Snapshot()
-            guard var vionSnapshot else {
+            strawberrySnapshot = Snapshot()
+            guard var strawberrySnapshot else {
                 return
             }
-            generateSnapshot(for: &vionSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .vion))
-            self.vionSnapshot = vionSnapshot
+            generateSnapshot(for: &strawberrySnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .strawberry))
+            self.strawberrySnapshot = strawberrySnapshot
+            
+            bananaSnapshot = Snapshot()
+            guard var bananaSnapshot else {
+                return
+            }
+            generateSnapshot(for: &bananaSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .banana))
+            self.bananaSnapshot = bananaSnapshot
+            
+            figSnapshot = Snapshot()
+            guard var figSnapshot else {
+                return
+            }
+            generateSnapshot(for: &figSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .fig))
+            self.figSnapshot = figSnapshot
             
             
             Task {
@@ -907,9 +940,12 @@ class GamesController : UICollectionViewController {
                     await dataSource.apply(plumSnapshot)
                 case .tomato:
                     await dataSource.apply(tomatoSnapshot)
-                    
-                case .vion:
-                    await dataSource.apply(vionSnapshot)
+                case .strawberry:
+                    await dataSource.apply(strawberrySnapshot)
+                case .banana:
+                    await dataSource.apply(bananaSnapshot)
+                case .fig:
+                    await dataSource.apply(figSnapshot)
                 default:
                     break
                 }
@@ -926,8 +962,9 @@ class GamesController : UICollectionViewController {
     }
     
     func openDocumentPickerForInstall() {
-        let documentPickerController: UIDocumentPickerViewController = UIDocumentPickerViewController(forOpeningContentTypes: [.item],
-                                                                                                      asCopy: true)
+        let documentPickerController = UIDocumentPickerViewController(forOpeningContentTypes: [
+            .item
+        ], asCopy: true)
         documentPickerController.delegate = self
         present(documentPickerController, animated: true)
     }
@@ -939,26 +976,26 @@ extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDele
     }
     
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        if let url = urls.first {
-            switch url.lowercasedPathExtension {
-            case "pkg":
-                fileInstallType = .pkg
-            case "pup":
-                fileInstallType = .firmware
-            case "vpk", "zip":
-                fileInstallType = .vpk
-            case "bin":
-                if url.lastPathComponent.lowercased() == "work.bin" {
-                    fileInstallType = .license
+        if let system = selectedSnapshot.system, system == .fig {
+            if let url = urls.first {
+                switch url.lowercasedPathExtension {
+                case "pkg":
+                    installPackagePKGs(urls)
+                case "pup":
+                    installFirmwarePUP(url)
+                case "vpk", "zip":
+                    installPackageZIPVPKs(urls)
+                case "bin":
+                    installBINRIFs(urls)
+                default:
+                    break
                 }
-            default:
-                fileInstallType = .unknown
             }
-        }
-        
-        if fileInstallType == .unknown {
-            var gamesDirectoryURL = URL.documentsDirectory
+        } else {
+            var systemDirectoryURL = URL.documentsDirectory
             switch selectedSnapshot {
+            case .application:
+                break
             case .cherry,
                     .cytrus,
                     .durian,
@@ -970,29 +1007,20 @@ extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDele
                     .mango,
                     .plum,
                     .tomato,
-                
-                    .vion:
-                gamesDirectoryURL.append(component: selectedSnapshot.string)
-            default:
+                    .strawberry,
+                    .banana:
+                systemDirectoryURL.append(component: selectedSnapshot.string)
+            case .fig:
                 break
             }
             
-            gamesDirectoryURL.append(component: importFileType.directory)
+            systemDirectoryURL.append(component: "games")
             
             Task {
                 await urls.asyncForEach { url in
-                    let toURL: URL = if importFileType == .game {
-                        gamesDirectoryURL.appending(component: url.lastPathComponent)
-                    } else {
-                        gamesDirectoryURL.appending(component: currentlyImportingSystemFile ?? url.lastPathComponent)
-                    }
-                    
                     do {
-                        try FileManager.default.copyItem(at: url, to: toURL)
-                        
-                        if let currentlyImportingSystemFile: String, let tabController: TabController = tabBarController as? TabController {
-                            await tabController.directoryManager.removeUnavailableSystemFile(currentlyImportingSystemFile)
-                        }
+                        try FileManager.default.copyItem(at: url,
+                                                         to: systemDirectoryURL.appending(component: url.lastPathComponent))
                     } catch {
                         print(error, error.localizedDescription)
                     }
@@ -1003,19 +1031,6 @@ extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDele
                         await self.populateGames()
                     }
                 }
-            }
-        } else {
-            switch fileInstallType {
-            case .pkg:
-                installPackagePKGs(urls)
-            case .vpk:
-                installPackageZIPVPKs(urls)
-            case .firmware:
-                installFirmwarePUP(urls.first)
-            case .license:
-                installBINRIFs(urls)
-            default:
-                break
             }
         }
     }
@@ -1165,7 +1180,6 @@ extension GamesController {
     }
     
     func installPackageFromPKG() {
-        fileInstallType = .pkg
         openDocumentPickerForInstall()
     }
     
@@ -1192,7 +1206,6 @@ extension GamesController {
                                                                                                preferredStyle: .alert)
                                     alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel) { action in
                                         Task { @MainActor in
-                                            gamesController.fileInstallType = .unknown
                                             await gamesController.populateGames()
                                         }
                                     })
@@ -1228,7 +1241,6 @@ extension GamesController {
     }
     
     func installPackageFromZIPVPK() {
-        fileInstallType = .vpk
         openDocumentPickerForInstall()
     }
     
@@ -1246,7 +1258,6 @@ extension GamesController {
                                                                                        preferredStyle: .alert)
                             alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel) { action in
                                 Task { @MainActor in
-                                    gamesController.fileInstallType = .unknown
                                     await gamesController.populateGames()
                                 }
                             })
@@ -1278,7 +1289,6 @@ extension GamesController {
     }
     
     func installFirmwareFromPUP() {
-        fileInstallType = .firmware
         openDocumentPickerForInstall()
     }
     
@@ -1331,11 +1341,7 @@ extension GamesController {
     }
     
     func installLicenseFromBINRIF() {
-        fileInstallType = .license
         openDocumentPickerForInstall()
-        if fileInstallType == .unknown {
-            fileInstallType = .pkg
-        }
     }
     
     func installBINRIFs(_ urls: [URL]) {
@@ -1352,7 +1358,5 @@ extension GamesController {
             alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
             present(alertController, animated: true)
         }
-        
-        fileInstallType = .unknown
     }
 }

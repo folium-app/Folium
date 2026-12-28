@@ -31,7 +31,6 @@ final class GenericGameCell : GameCell {
         
         var system: System
         
-        dump(item)
         switch item {
         case .cherry(let item):
             artworkDirectoryURL = URL.documentsDirectory.appending(component: item.system.string).appending(component: "artworks")
@@ -176,7 +175,33 @@ final class GenericGameCell : GameCell {
             system = item.system
             
             visualEffectView.height.constraint(equalTo: contentView.salg.width).isActive = true
-        case .vion(let item):
+        case .strawberry(let item):
+            artworkDirectoryURL = URL.documentsDirectory.appending(component: item.system.string).appending(component: "artworks")
+            customArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces)_custom.png")
+            defaultArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces).png")
+            
+            boxartData = item.gameDetails.boxartData
+            
+            text = item.gameDetails.title
+            secondaryText = "\(item.fileDetails.formattedSize) • \(item.fileDetails.uppercasedFileExtension)"
+            
+            system = item.system
+            
+            visualEffectView.height.constraint(equalTo: contentView.salg.width).isActive = true
+        case .banana(let item):
+            artworkDirectoryURL = URL.documentsDirectory.appending(component: item.system.string).appending(component: "artworks")
+            customArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces)_custom.png")
+            defaultArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces).png")
+            
+            boxartData = item.gameDetails.boxartData
+            
+            text = item.gameDetails.title
+            secondaryText = "\(item.fileDetails.formattedSize) • \(item.fileDetails.uppercasedFileExtension)"
+            
+            system = item.system
+            
+            visualEffectView.height.constraint(equalTo: contentView.salg.width, multiplier: 5 / 9).isActive = true
+        case .fig(let item):
             artworkDirectoryURL = URL.documentsDirectory.appending(component: item.system.string).appending(component: "artworks")
             customArtworkURL = artworkDirectoryURL.appending(component: "\(item.applicationEntryDetails.lowercasedTitleWithoutSpaces)_custom.png")
             defaultArtworkURL = artworkDirectoryURL.appending(component: "\(item.applicationEntryDetails.lowercasedTitleWithoutSpaces).png")
@@ -209,9 +234,14 @@ final class GenericGameCell : GameCell {
                         imageView.image = image
                         backgroundImageView.image = imageView.image
                     }
+                } else if system == .banana || system == .strawberry {
+                    if let image = UIImage(data: boxartData) {
+                        imageView.image = image
+                        backgroundImageView.image = image
+                    }
                 }
             } else if let boxartPath {
-                if system == .vion {
+                if system == .fig {
                     imageView.image = UIImage(contentsOfFile: boxartPath)
                     backgroundImageView.image = imageView.image
                 } else {
@@ -363,7 +393,21 @@ final class GenericGameCell : GameCell {
                                     if parentDirectoryURL.lastPathComponent != "games" {
                                         try self.fileManager.removeItem(at: parentDirectoryURL)
                                     }
-                                case .vion(let item):
+                                case .strawberry(let item):
+                                    let parentDirectoryURL: URL = item.fileDetails.url.deletingLastPathComponent()
+                                    try self.fileManager.removeItem(at: item.fileDetails.url)
+                                    
+                                    if parentDirectoryURL.lastPathComponent != "games" {
+                                        try self.fileManager.removeItem(at: parentDirectoryURL)
+                                    }
+                                case .banana(let item):
+                                    let parentDirectoryURL: URL = item.fileDetails.url.deletingLastPathComponent()
+                                    try self.fileManager.removeItem(at: item.fileDetails.url)
+                                    
+                                    if parentDirectoryURL.lastPathComponent != "games" {
+                                        try self.fileManager.removeItem(at: parentDirectoryURL)
+                                    }
+                                case .fig(let item):
                                     delete_app(std.string(item.applicationEntryDetails.path))
                                 }
                                 
@@ -445,7 +489,15 @@ extension GenericGameCell : UIImagePickerControllerDelegate, UINavigationControl
             let artworkDirectoryURL = URL.documentsDirectory.appending(component: item.system.string).appending(component: "artworks")
             customArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces)_custom.png")
             defaultArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces).png")
-        case .vion(let item):
+        case .strawberry(let item):
+            let artworkDirectoryURL = URL.documentsDirectory.appending(component: item.system.string).appending(component: "artworks")
+            customArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces)_custom.png")
+            defaultArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces).png")
+        case .banana(let item):
+            let artworkDirectoryURL = URL.documentsDirectory.appending(component: item.system.string).appending(component: "artworks")
+            customArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces)_custom.png")
+            defaultArtworkURL = artworkDirectoryURL.appending(component: "\(item.fileDetails.lowercasedFileNameWithoutSpaces).png")
+        case .fig(let item):
             let artworkDirectoryURL = URL.documentsDirectory.appending(component: item.system.string).appending(component: "artworks")
             customArtworkURL = artworkDirectoryURL.appending(component: "\(item.applicationEntryDetails.lowercasedTitleWithoutSpaces)_custom.png")
             defaultArtworkURL = artworkDirectoryURL.appending(component: "\(item.applicationEntryDetails.lowercasedTitleWithoutSpaces).png")

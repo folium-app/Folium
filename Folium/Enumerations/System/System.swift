@@ -19,8 +19,9 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
     case mango = "Mango"
     case plum = "Plum"
     case tomato = "Tomato"
-    
-    case vion = "Vion"
+    case strawberry = "Strawberry"
+    case banana = "Banana"
+    case fig = "Fig"
     
     var console: String {
         switch self {
@@ -46,8 +47,11 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             "SEGA Genesis"
         case .tomato:
             "Game Boy Advance"
-            
-        case .vion:
+        case .strawberry:
+            "Nintendo Switch"
+        case .banana:
+            "PlayStation Portable"
+        case .fig:
             "PlayStation Vita"
         }
     }
@@ -76,8 +80,11 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             "GEN & MD"
         case .tomato:
             "GBA"
-            
-        case .vion:
+        case .strawberry:
+            "NS"
+        case .banana:
+            "PSP"
+        case .fig:
             "PSV"
         }
     }
@@ -106,9 +113,12 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             Extension.plum
         case .tomato:
             Extension.tomato
-            
-        case .vion:
-            Extension.vion
+        case .strawberry:
+            Extension.strawberry
+        case .banana:
+            Extension.banana
+        case .fig:
+            Extension.fig
         }
     }
     
@@ -125,8 +135,9 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
                 .mango,
                 .plum,
                 .tomato,
-                
-                .vion:
+                .strawberry,
+                .banana,
+                .fig:
             [
                 .gameController
             ]
@@ -140,15 +151,16 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
                 .guava,
                 .mandarine,
                 .plum,
-                
-                .vion:
+                .banana,
+                .fig:
             false
         case .cytrus,
                 .grape,
                 .kiwi,
                 .lychee,
                 .mango,
-                .tomato:
+                .tomato,
+                .strawberry:
             true
         }
     }

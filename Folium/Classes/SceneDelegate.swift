@@ -26,6 +26,8 @@ import Mango
 import Plum
 import Tomato
 
+@preconcurrency import LudaraCore
+@preconcurrency import PPSSPPKit
 import VionBridge
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -47,6 +49,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private let mangoSystem = MangoSystem()
     private let plumSystem = PlumSystem()
     private let tomatoSystem = TomatoSystem()
+    
+    private let strawberrySystem = LudaraEmulator.shared
+    private let bananaSystem = PSPEmulator.shared
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         Task.detached(priority: .background) {
@@ -66,6 +71,83 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 await transaction.finish()
             }
         }
+        
+        func initializePaths() {
+            if let url = Bundle.main.url(forResource: "prod", withExtension: "keys", subdirectory: "system_files/nintendoswitch") {
+                let to = URL.documentsDirectory.appending(component: "Strawberry").appending(component: "keys").appending(component: "prod.keys")
+                if !FileManager.default.fileExists(atPath: to.path) {
+                    do {
+                        try FileManager.default.copyItem(at: url, to: to)
+                    } catch {
+                        print(#file, #function, #line, error, error.localizedDescription)
+                    }
+                }
+            }
+        }
+        
+        do {
+            initializePaths()
+            let strawberryDirectoryURL = URL.documentsDirectory.appending(component: "Strawberry")
+            try strawberrySystem.initialize(rootURL: strawberryDirectoryURL)
+            print("reload keys, ", strawberrySystem.reloadKeys())
+            
+            
+            let bananaDirectoryURL = URL.documentsDirectory.appending(component: "Banana")
+            
+            let configuration = PSPConfiguration()
+            configuration.memoryStickURL = bananaDirectoryURL
+            configuration.setURL(bananaDirectoryURL.appending(component: "cache"), for: .cache)
+            configuration.setURL(bananaDirectoryURL.appending(component: "cheats"), for: .cheats)
+            configuration.setURL(bananaDirectoryURL.appending(component: "games"), for: .games)
+            configuration.setURL(bananaDirectoryURL.appending(component: "homebrew"), for: .homebrew)
+            configuration.setURL(bananaDirectoryURL.appending(component: "overlays"), for: .overlays)
+            configuration.setURL(bananaDirectoryURL.appending(component: "plugins"), for: .plugins)
+            configuration.setURL(bananaDirectoryURL.appending(component: "save_states"), for: .saveStates)
+            configuration.setURL(bananaDirectoryURL.appending(component: "saves"), for: .saves)
+            configuration.setURL(bananaDirectoryURL.appending(component: "settings"), for: .settings)
+            configuration.setURL(bananaDirectoryURL.appending(component: "shaders"), for: .shaders)
+            configuration.setURL(bananaDirectoryURL.appending(component: "system_data"), for: .systemFiles)
+            configuration.setURL(bananaDirectoryURL.appending(component: "textures"), for: .textures)
+            
+            try bananaSystem.setUp(with: configuration)
+        } catch {
+            print(#file, #function, #line, error, error.localizedDescription)
+        }
+        
+        initialize_folders(std.string(URL.documentsDirectory.appending(component: "Fig").path))
+        extractAndCopyResourcesFolder()
+        
+        if !userDefaults.bool(forKey: "folium.2.6.6.resetAllSettings"), let bundleIdentifier = Bundle.main.bundleIdentifier {
+            userDefaults.removePersistentDomain(forName: bundleIdentifier)
+            userDefaults.set(true, forKey: "folium.2.6.6.resetAllSettings")
+        }
+        
+        guard let windowScene = scene as? UIWindowScene else {
+            return
+        }
+        
+        let gamePopulationManager = GamePopulationManager(cherrySystem, cytrusSystem, durianSystem, grapeSystem,
+                                                          guavaSystem, kiwiSystem, lycheeSystem, mandarineSystem,
+                                                          mangoSystem, plumSystem, tomatoSystem, strawberrySystem, bananaSystem)
+        let onboardingFlow = OnboardingFlow(authorizationActors, directoryManager, gamePopulationManager)
+        
+        window = UIWindow(windowScene: windowScene)
+        guard let window else {
+            return
+        }
+        
+        let onboardingComplete: Bool = userDefaults.bool(forKey: "folium.onboardingComplete")
+        
+        window.rootViewController = if onboardingComplete {
+            TabController(directoryManager: directoryManager, gamePopulationManager: gamePopulationManager)
+        } else {
+            FoliumOnboardingController(window.rootViewController ?? UIViewController(), { controller in
+                await onboardingFlow.cameraAuthorization(controller)
+            })
+        }
+        
+        window.tintColor = .systemIndigo
+        window.makeKeyAndVisible()
         
         _ = Task {
             do {
@@ -126,36 +208,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
         
-        initialize_folders(std.string(URL.documentsDirectory.appending(component: "Vion").path))
-        extractAndCopyResourcesFolder()
-        
-        guard let windowScene = scene as? UIWindowScene else {
-            return
-        }
-        
-        let gamePopulationManager = GamePopulationManager(cherrySystem, cytrusSystem, durianSystem, grapeSystem,
-                                                          guavaSystem, kiwiSystem, lycheeSystem, mandarineSystem,
-                                                          mangoSystem, plumSystem, tomatoSystem)
-        let onboardingFlow = OnboardingFlow(authorizationActors, directoryManager, gamePopulationManager)
-        
-        window = UIWindow(windowScene: windowScene)
-        guard let window else {
-            return
-        }
-        
-        let onboardingComplete: Bool = UserDefaults.standard.bool(forKey: "folium.onboardingComplete")
-        
-        window.rootViewController = if onboardingComplete {
-            TabController(directoryManager: directoryManager, gamePopulationManager: gamePopulationManager)
-        } else {
-            FoliumOnboardingController(window.rootViewController ?? UIViewController(), { controller in
-                await onboardingFlow.cameraAuthorization(controller)
-            })
-        }
-        
-        window.tintColor = .systemIndigo
-        window.makeKeyAndVisible()
-        
         initializeUserDefaultsWithDefaultValues()
     }
 
@@ -177,7 +229,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     
     fileprivate func extractAndCopyResourcesFolder() {
         if let documentDirectoryURL: URL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
-            let resourcesDirectoryURL: URL = documentDirectoryURL.appending(component: "Vion").appending(component: "static_assets").appending(component: "shaders-builtin")
+            let resourcesDirectoryURL: URL = documentDirectoryURL.appending(component: "Fig").appending(component: "static_assets").appending(component: "shaders-builtin")
             if FileManager.default.fileExists(atPath: resourcesDirectoryURL.path) {
                 do {
                     try FileManager.default.removeItem(at: resourcesDirectoryURL)
@@ -202,11 +254,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     private func initializeUserDefaultsWithDefaultValues() {
-        if !userDefaults.bool(forKey: "folium.2.6.2.resetAllSettings"), let bundleIdentifier = Bundle.main.bundleIdentifier {
-            userDefaults.removePersistentDomain(forName: bundleIdentifier)
-            userDefaults.set(true, forKey: "folium.2.6.2.resetAllSettings")
-        }
-        
         let systemsWithDefaultValues: [System : [String : Any]] = [
             .durian : [
                 "consoleModel" : 0,

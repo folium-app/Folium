@@ -35,3 +35,9 @@
 	path = externals/Vion
 	url = https://github.com/vion-app-org/Vion
 	branch = apple-os-metal
+[submodule "externals/PPSSPP"]
+	path = externals/PPSSPP
+	url = https://github.com/jarrodnorwell/ppsspp
+[submodule "externals/Ludara"]
+	path = externals/Ludara
+	url = https://github.com/ludara-emu/Ludara

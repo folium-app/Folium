@@ -188,8 +188,27 @@ actor DirectoryManager {
                                                 system: .tomato)
                 ]
             ],
-            
-            .vion : [
+            .strawberry : [
+                "artworks" : [:],
+                "games" : [:],
+                "keys" : [:]
+            ],
+            .banana : [
+                "artworks" : [:],
+                "cache" : [:],
+                "cheats" : [:],
+                "games" : [:],
+                "homebrew" : [:],
+                "overlays" : [:],
+                "plugins" : [:],
+                "save_states" : [:],
+                "saves" : [:],
+                "settings" : [:],
+                "shaders" : [:],
+                "system_data" : [:],
+                "textures" : [:],
+            ],
+            .fig : [
                 "artworks" : [:],
                 "cache" : [:],
                 "config" : [:],
@@ -394,8 +413,27 @@ actor DirectoryManager {
                                                 system: .tomato)
                 ]
             ],
-            
-            .vion : [
+            .strawberry : [
+                "artworks" : [:],
+                "games" : [:],
+                "keys" : [:]
+            ],
+            .banana : [
+                "artworks" : [:],
+                "cache" : [:],
+                "cheats" : [:],
+                "games" : [:],
+                "homebrew" : [:],
+                "overlays" : [:],
+                "plugins" : [:],
+                "save_states" : [:],
+                "saves" : [:],
+                "settings" : [:],
+                "shaders" : [:],
+                "system_data" : [:],
+                "textures" : [:],
+            ],
+            .fig : [
                 "artworks" : [:],
                 "cache" : [:],
                 "config" : [:],

@@ -9,6 +9,8 @@ import Foundation
 
 enum Extension : String {
     // Common
+    case bin = "bin"
+    
     case chd = "chd"
     case cue = "cue"
     case img = "img"
@@ -63,12 +65,21 @@ enum Extension : String {
     case gba = "gba"
     nonisolated static let tomato: [Extension] = [.gba]
     
+    // Strawberry (Nintendo - Nintendo Switch)
+    case nsp = "nsp"
+    case xci = "xci"
+    nonisolated static let strawberry: [Extension] = [.nsp, .xci]
     
-    // Vion (Sony - PlayStation Vita)
+    // Banana (Sony - PlayStation Portable)
+    case cso = "cso"
+    case psp = "psp"
+    nonisolated static let banana: [Extension] = [.chd, .cso, .psp, .iso]
+    
+    // Fig (Sony - PlayStation Vita)
     case pkg = "pkg"
     case pup = "pup"
     case vpk = "vpk"
-    nonisolated static let vion: [Extension] = [.pkg, .pup, .vpk]
+    nonisolated static let fig: [Extension] = [.bin, .pkg, .pup, .vpk]
     
     nonisolated var string: String { rawValue }
 }

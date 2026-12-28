@@ -54,8 +54,15 @@ extension UTType {
     // Tomato (Nintendo - Game Boy Advance)
     static let gba = UTType(filenameExtension: "gba")
     
+    // Strawberry (Nintendo - Nintendo Switch)
+    static let nsp = UTType(filenameExtension: "nsp")
+    static let xci = UTType(filenameExtension: "xci")
     
-    // Vion (Sony - PlayStation Vita)
+    // Banana (Sony - PlayStation Portable)
+    static let cso = UTType(filenameExtension: "cso")
+    static let pbp = UTType(filenameExtension: "pbp")
+    
+    // Fig (Sony - PlayStation Vita)
     static let pkg = UTType(filenameExtension: "pkg")
     static let pup = UTType(filenameExtension: "pup")
     static let vpk = UTType(filenameExtension: "vpk")
@@ -74,5 +81,7 @@ extension Array where Element == UTType {
     static let plum: [UTType] = [.gen, .md].compactMap(\.self)
     static let tomato: [UTType] = [.gba].compactMap(\.self)
     
-    static let vion: [UTType] = [.pkg, .pup, .vpk].compactMap(\.self)
+    static let strawberry: [UTType] = [.nsp, .xci].compactMap(\.self)
+    static let banana: [UTType] = [.chd, .cso, .pbp, .iso].compactMap(\.self)
+    static let fig: [UTType] = [.bin, .pkg, .pup, .vpk].compactMap(\.self)
 }

@@ -10,6 +10,8 @@
 		E60D403130DDC98900626F12 /* libVionBridge.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6DCA18830DC7EBF00BA973C /* libVionBridge.a */; };
 		E61859FE2FE4B17100D44932 /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E69CAA1D2FDC9FC200BCD2F9 /* SharedDependencies */; };
 		E61C017F3053FC5F00F3CE02 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
+		E64887B430E1030B00798B85 /* PPSSPPKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E648879330E1015A00798B85 /* PPSSPPKit.framework */; };
+		E64887B530E1030C00798B85 /* PPSSPPKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E648879330E1015A00798B85 /* PPSSPPKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		E656E9A83006F6D60061EA22 /* libseekable_format in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A73006F6D60061EA22 /* libseekable_format */; };
 		E656E9AA3006F6D60061EA22 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9A93006F6D60061EA22 /* libzstd */; };
 		E656E9AC3006F6D60061EA22 /* libzstdwrapper in Frameworks */ = {isa = PBXBuildFile; productRef = E656E9AB3006F6D60061EA22 /* libzstdwrapper */; };
@@ -88,6 +90,8 @@
 		E6DCA1B930DD2A0E00BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1B830DD2A0E00BA973C /* SharedDependencies */; };
 		E6DCA1BB30DD2A1400BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1BA30DD2A1400BA973C /* SharedDependencies */; };
 		E6DCA1BD30DD2A1C00BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1BC30DD2A1C00BA973C /* SharedDependencies */; };
+		E6E4B7A030E173EF0033744D /* LudaraCore.framework/LudaraCore in Frameworks */ = {isa = PBXBuildFile; fileRef = E6E4B78130E173960033744D /* LudaraCore.framework/LudaraCore */; };
+		E6E4B7A130E173EF0033744D /* LudaraCore.framework/LudaraCore in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E6E4B78130E173960033744D /* LudaraCore.framework/LudaraCore */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -111,6 +115,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = E69E5FD03050696400672845;
 			remoteInfo = MesenCE;
+		};
+		E648879230E1015A00798B85 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E648872330E1015800798B85 /* PPSSPPKit.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 58A4835017CB43DBA5D91E04;
+			remoteInfo = PPSSPPKit;
 		};
 		E66E89BD3082A6D800B75BDB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -210,6 +221,13 @@
 			remoteGlobalIDString = E69E5FD03050696400672845;
 			remoteInfo = MesenCE;
 		};
+		E6E4B78030E173960033744D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6E4B5C430E173950033744D /* yuzu.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 30BBC94185A6495EB5B49D89;
+			remoteInfo = LudaraCore;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -281,6 +299,8 @@
 			dstPath = "";
 			dstSubfolder = Frameworks;
 			files = (
+				E6E4B7A130E173EF0033744D /* LudaraCore.framework/LudaraCore in Embed Frameworks */,
+				E64887B530E1030C00798B85 /* PPSSPPKit.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 		};
@@ -292,12 +312,21 @@
 			);
 			name = "Copy PlayStation Vita Files";
 		};
-		E6DCA1CD30DDB0C800BA973C /* CopyFiles */ = {
+		E6DCA1CD30DDB0C800BA973C /* Copy PlayStation Vita Font Files */ = {
 			isa = PBXCopyFilesBuildPhase;
 			dstPath = fonts;
 			dstSubfolder = Resources;
 			files = (
 			);
+			name = "Copy PlayStation Vita Font Files";
+		};
+		E6E4B7A730E182DF0033744D /* Copy Nintendo Switch Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/nintendoswitch;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy Nintendo Switch Files";
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -307,6 +336,7 @@
 		E618158230C91EBB003E8A29 /* libGuava.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libGuava.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E62C749B2FFCE20100D6760E /* libCytrus.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCytrus.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E63619793048010100C93070 /* libMango.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMango.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		E648872330E1015800798B85 /* PPSSPPKit.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = PPSSPPKit.xcodeproj; path = externals/PPSSPP/PPSSPPKit/build/PPSSPPKit.xcodeproj; sourceTree = "<group>"; };
 		E655CB7A2FE73488003DCE2B /* libTomato.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libTomato.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E65A97A12FD0597F001DDEEE /* Folium.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Folium.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E67922CC30286E7700B556A8 /* libCherry.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCherry.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -317,6 +347,7 @@
 		E6DCA18830DC7EBF00BA973C /* libVionBridge.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libVionBridge.a; path = externals/Vion/build/VionBridge/iphoneos/lib/libVionBridge.a; sourceTree = "<group>"; };
 		E6DCA18A30DC80FB00BA973C /* CoreHaptics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreHaptics.framework; path = System/Library/Frameworks/CoreHaptics.framework; sourceTree = SDKROOT; };
 		E6DCA18C30DC810100BA973C /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
+		E6E4B5C430E173950033744D /* yuzu.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = yuzu.xcodeproj; path = externals/Ludara/build/yuzu.xcodeproj; sourceTree = "<group>"; };
 		E6F139CA2FF04DB700F30081 /* libGrape.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libGrape.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6F48FA82FF6C0700085C59B /* libKiwi.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libKiwi.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6F49CDE2FF6CB7D0085C59B /* libresolv.9.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libresolv.9.tbd; path = usr/lib/libresolv.9.tbd; sourceTree = SDKROOT; };
@@ -343,6 +374,7 @@
 				Resources/system_files/nintendods/biosnds9.bin,
 				Resources/system_files/nintendods/dsfirmware.bin,
 				Resources/system_files/nintendods/dsifirmware.bin,
+				Resources/system_files/nintendoswitch/prod.keys,
 				Resources/system_files/pcengine/gecard.pce,
 				Resources/system_files/pcengine/syscard3.pce,
 				Resources/system_files/playstation/bios.bin,
@@ -682,11 +714,18 @@
 				"Resources/shaders-builtin.zip",
 			);
 		};
-		E6DCA1D130DDB11C00BA973C /* Exceptions for "Folium" folder in "Copy Files" phase from "Folium" target */ = {
+		E6DCA1D130DDB11C00BA973C /* Exceptions for "Folium" folder in "Copy PlayStation Vita Font Files" phase from "Folium" target */ = {
 			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
-			buildPhase = E6DCA1CD30DDB0C800BA973C /* CopyFiles */;
+			buildPhase = E6DCA1CD30DDB0C800BA973C /* Copy PlayStation Vita Font Files */;
 			membershipExceptions = (
 				"Resources/Roboto-Regular.ttf",
+			);
+		};
+		E6E4B7A930E182F70033744D /* Exceptions for "Folium" folder in "Copy Nintendo Switch Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E6E4B7A730E182DF0033744D /* Copy Nintendo Switch Files */;
+			membershipExceptions = (
+				Resources/system_files/nintendoswitch/prod.keys,
 			);
 		};
 /* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
@@ -737,7 +776,8 @@
 				E69155D830CD3562000CF66B /* Exceptions for "Folium" folder in "Copy PlayStation 1 Files" phase from "Folium" target */,
 				E69155EC30CD3AFF000CF66B /* Exceptions for "Folium" folder in "Copy WonderSwan Files" phase from "Folium" target */,
 				E6DCA1CC30DDAD9F00BA973C /* Exceptions for "Folium" folder in "Copy PlayStation Vita Files" phase from "Folium" target */,
-				E6DCA1D130DDB11C00BA973C /* Exceptions for "Folium" folder in "Copy Files" phase from "Folium" target */,
+				E6DCA1D130DDB11C00BA973C /* Exceptions for "Folium" folder in "Copy PlayStation Vita Font Files" phase from "Folium" target */,
+				E6E4B7A930E182F70033744D /* Exceptions for "Folium" folder in "Copy Nintendo Switch Files" phase from "Folium" target */,
 			);
 			path = Folium;
 			sourceTree = "<group>";
@@ -822,6 +862,7 @@
 				E69B4B7F30D96BBA0086F367 /* FontKit in Frameworks */,
 				E69B4B7E30D96BBA0086F367 /* ExtensionsKit in Frameworks */,
 				E69B4B7D30D96BBA0086F367 /* ConstraintKit in Frameworks */,
+				E64887B430E1030B00798B85 /* PPSSPPKit.framework in Frameworks */,
 				E69B4B7C30D96BBA0086F367 /* ColourKit in Frameworks */,
 				E69B4B7B30D96BBA0086F367 /* AntiqueKit in Frameworks */,
 				E69B4B7A30D96BBA0086F367 /* SettingsKit in Frameworks */,
@@ -861,6 +902,7 @@
 				E6DCA1A930DD29C800BA973C /* SharedDependencies in Frameworks */,
 				E67F6C4930D9677A00E451A9 /* libresolv.9.tbd in Frameworks */,
 				E67F6C3C30D9677300E451A9 /* libCherry.a in Frameworks */,
+				E6E4B7A030E173EF0033744D /* LudaraCore.framework/LudaraCore in Frameworks */,
 				E67F6C3D30D9677300E451A9 /* libCytrus.a in Frameworks */,
 				E67F6C3E30D9677300E451A9 /* libDurian.a in Frameworks */,
 				E67F6C4C30D967E800E451A9 /* AntiqueKit in Frameworks */,
@@ -945,6 +987,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		E648872430E1015800798B85 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E648879330E1015A00798B85 /* PPSSPPKit.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		E65A97982FD0597F001DDEEE = {
 			isa = PBXGroup;
 			children = (
@@ -964,6 +1014,8 @@
 				E655CB7B2FE73488003DCE2B /* Tomato */,
 				E6F48FAF2FF6C0860085C59B /* Frameworks */,
 				E60D3F3A30DDC97300626F12 /* Vita3K.xcodeproj */,
+				E648872330E1015800798B85 /* PPSSPPKit.xcodeproj */,
+				E6E4B5C430E173950033744D /* yuzu.xcodeproj */,
 				E65A97A22FD0597F001DDEEE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -984,6 +1036,14 @@
 				E69E5FF330508B7B00672845 /* libLychee.a */,
 				E69E60113050A87D00672845 /* libDurian.a */,
 				E618158230C91EBB003E8A29 /* libGuava.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E6E4B5C530E173950033744D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E6E4B78130E173960033744D /* LudaraCore.framework/LudaraCore */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1102,7 +1162,8 @@
 				E6337D5230CD34C90013EAE4 /* Copy PlayStation 1 Files */,
 				E69155EA30CD3ACC000CF66B /* Copy WonderSwan Files */,
 				E6DCA1CA30DDAD8B00BA973C /* Copy PlayStation Vita Files */,
-				E6DCA1CD30DDB0C800BA973C /* CopyFiles */,
+				E6DCA1CD30DDB0C800BA973C /* Copy PlayStation Vita Font Files */,
+				E6E4B7A730E182DF0033744D /* Copy Nintendo Switch Files */,
 			);
 			buildRules = (
 			);
@@ -1421,8 +1482,16 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
+					ProductGroup = E648872430E1015800798B85 /* Products */;
+					ProjectRef = E648872330E1015800798B85 /* PPSSPPKit.xcodeproj */;
+				},
+				{
 					ProductGroup = E60D3F3B30DDC97300626F12 /* Products */;
 					ProjectRef = E60D3F3A30DDC97300626F12 /* Vita3K.xcodeproj */;
+				},
+				{
+					ProductGroup = E6E4B5C530E173950033744D /* Products */;
+					ProjectRef = E6E4B5C430E173950033744D /* yuzu.xcodeproj */;
 				},
 			);
 			projectRoot = "";
@@ -1443,6 +1512,24 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		E648879330E1015A00798B85 /* PPSSPPKit.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = PPSSPPKit.framework;
+			remoteRef = E648879230E1015A00798B85 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E6E4B78130E173960033744D /* LudaraCore.framework/LudaraCore */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			name = LudaraCore.framework/LudaraCore;
+			path = LudaraCore.framework;
+			remoteRef = E6E4B78030E173960033744D /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		E6337D4630CD303E0013EAE4 /* Resources */ = {
@@ -1856,8 +1943,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
+				CODE_SIGN_ENTITLEMENTS = Folium/Folium.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1875,6 +1963,7 @@
 				INFOPLIST_KEY_NSMotionUsageDescription = "Folium may require access to Motion where it is used for game and system functionality";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = "iphone-ipad-minimum-performance-a12";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
@@ -1912,8 +2001,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
+				CODE_SIGN_ENTITLEMENTS = Folium/Folium.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1931,6 +2021,7 @@
 				INFOPLIST_KEY_NSMotionUsageDescription = "Folium may require access to Motion where it is used for game and system functionality";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = "iphone-ipad-minimum-performance-a12";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";

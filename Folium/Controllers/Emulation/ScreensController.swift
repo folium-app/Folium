@@ -159,9 +159,9 @@ class ScreensController : UIViewController {
                 primaryBackgroundRenderingView = UIImageView()
                 
                 system = .tomato
-            case .vion(_):
+            case .strawberry(_):
                 primaryRenderingView = MTKView()
-                primaryBackgroundRenderingView = UIView()
+                primaryBackgroundRenderingView = MTKView()
                 
                 if let primaryRenderingView = primaryRenderingView as? MTKView {
                     primaryRenderingView.contentScaleFactor = 1
@@ -169,7 +169,29 @@ class ScreensController : UIViewController {
                     primaryRenderingView.preferredFramesPerSecond = 60
                 }
                 
-                system = .vion
+                system = .strawberry
+            case .banana(_):
+                primaryRenderingView = MTKView()
+                primaryBackgroundRenderingView = MTKView()
+                
+                if let primaryRenderingView = primaryRenderingView as? MTKView {
+                    primaryRenderingView.contentScaleFactor = 1
+                    primaryRenderingView.framebufferOnly = true
+                    primaryRenderingView.preferredFramesPerSecond = 60
+                }
+                
+                system = .banana
+            case .fig(_):
+                primaryRenderingView = MTKView()
+                primaryBackgroundRenderingView = MTKView()
+                
+                if let primaryRenderingView = primaryRenderingView as? MTKView {
+                    primaryRenderingView.contentScaleFactor = 1
+                    primaryRenderingView.framebufferOnly = true
+                    primaryRenderingView.preferredFramesPerSecond = 60
+                }
+                
+                system = .fig
             }
         } else {
             switch system {
@@ -994,7 +1016,7 @@ extension ScreensController {
         }
     }
     
-    func configureConstraintsForVion() {
+    func configureConstraintsForStrawberry() {
         guard let primaryBackgroundRenderingView else {
             return
         }
@@ -1005,14 +1027,14 @@ extension ScreensController {
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
                 primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -46.0),
                 primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
-                                                                 multiplier: calculateAspectRatio(for: .vion, isPortrait: true))
+                                                                 multiplier: calculateAspectRatio(for: .strawberry, isPortrait: true))
             ])
             
             constraints.pad.landscape.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
                 primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
                 primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
-                                                                multiplier: calculateAspectRatio(for: .vion, isPortrait: false)),
+                                                                multiplier: calculateAspectRatio(for: .strawberry, isPortrait: false)),
                 primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
             ])
         } else {
@@ -1021,14 +1043,94 @@ extension ScreensController {
                 primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 26.0),
                 primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -26.0),
                 primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
-                                                                 multiplier: calculateAspectRatio(for: .vion, isPortrait: true))
+                                                                 multiplier: calculateAspectRatio(for: .strawberry, isPortrait: true))
             ])
             
             constraints.phone.landscape.append(contentsOf: [
                 primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
                 primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
                 primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
-                                                                multiplier: calculateAspectRatio(for: .vion, isPortrait: false)),
+                                                                multiplier: calculateAspectRatio(for: .strawberry, isPortrait: false)),
+                primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
+            ])
+        }
+    }
+    
+    func configureConstraintsForBanana() {
+        guard let primaryBackgroundRenderingView else {
+            return
+        }
+        
+        if traitCollection.userInterfaceIdiom == .pad {
+            constraints.pad.portrait.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
+                primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
+                primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -46.0),
+                primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
+                                                                 multiplier: calculateAspectRatio(for: .banana, isPortrait: true))
+            ])
+            
+            constraints.pad.landscape.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
+                primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
+                                                                multiplier: calculateAspectRatio(for: .banana, isPortrait: false)),
+                primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
+            ])
+        } else {
+            constraints.phone.portrait.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 26.0),
+                primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -26.0),
+                primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
+                                                                 multiplier: calculateAspectRatio(for: .banana, isPortrait: true))
+            ])
+            
+            constraints.phone.landscape.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
+                primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
+                                                                multiplier: calculateAspectRatio(for: .banana, isPortrait: false)),
+                primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
+            ])
+        }
+    }
+    
+    func configureConstraintsForFig() {
+        guard let primaryBackgroundRenderingView else {
+            return
+        }
+        
+        if traitCollection.userInterfaceIdiom == .pad {
+            constraints.pad.portrait.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 46.0),
+                primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 46.0),
+                primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -46.0),
+                primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
+                                                                 multiplier: calculateAspectRatio(for: .fig, isPortrait: true))
+            ])
+            
+            constraints.pad.landscape.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
+                primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
+                                                                multiplier: calculateAspectRatio(for: .fig, isPortrait: false)),
+                primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
+            ])
+        } else {
+            constraints.phone.portrait.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.left.constraint(equalTo: view.salg.left, constant: 26.0),
+                primaryBackgroundRenderingView.right.constraint(equalTo: view.salg.right, constant: -26.0),
+                primaryBackgroundRenderingView.height.constraint(equalTo: primaryBackgroundRenderingView.salg.width,
+                                                                 multiplier: calculateAspectRatio(for: .fig, isPortrait: true))
+            ])
+            
+            constraints.phone.landscape.append(contentsOf: [
+                primaryBackgroundRenderingView.top.constraint(equalTo: view.salg.top, constant: 26.0),
+                primaryBackgroundRenderingView.bottom.constraint(equalTo: view.salg.bottom, constant: -26.0),
+                primaryBackgroundRenderingView.width.constraint(equalTo: primaryBackgroundRenderingView.salg.height,
+                                                                multiplier: calculateAspectRatio(for: .fig, isPortrait: false)),
                 primaryBackgroundRenderingView.centerX.constraint(equalTo: view.salg.centerX),
             ])
         }
