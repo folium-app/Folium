@@ -16,6 +16,12 @@ extension UTType {
     static let iso = UTType(filenameExtension: "iso")
     static let zip = UTType(filenameExtension: "zip")
     
+    // Apricot (Nintendo - Nintendo Wii-U)
+    static let wud = UTType(filenameExtension: "wud")
+    static let wux = UTType(filenameExtension: "wux")
+    static let wua = UTType(filenameExtension: "wua")
+    static let wuhb = UTType(filenameExtension: "wuhb")
+    
     // Cherry (Coleco - ColecoVision)
     static let col = UTType(filenameExtension: "col")
     static let rom = UTType(filenameExtension: "rom")
@@ -63,15 +69,22 @@ extension UTType {
     static let pbp = UTType(filenameExtension: "pbp")
     
     // Fig (Sony - PlayStation Vita)
+    static let vpk = UTType(filenameExtension: "vpk")
+    
+    // Fig (Sony - PlayStation Vita)
+    // Soursop (Sony - PlayStation 3)
     static let pkg = UTType(filenameExtension: "pkg")
     static let pup = UTType(filenameExtension: "pup")
-    static let vpk = UTType(filenameExtension: "vpk")
+    static let rap = UTType(filenameExtension: "rap")
 }
 
 extension Array where Element == UTType {
+    static let apricot: [UTType] = [.wud, .wux, .wua, .wuhb].compactMap(\.self)
+    static let banana: [UTType] = [.chd, .cso, .pbp, .iso].compactMap(\.self)
     static let cherry: [UTType] = [.col, .rom].compactMap(\.self)
     static let cytrus: [UTType] = [.`3ds`, .cci, .cxi].compactMap(\.self)
     static let durian: [UTType] = [.ws, .wsc].compactMap(\.self)
+    static let fig: [UTType] = [.bin, .pkg, .pup, .vpk].compactMap(\.self)
     static let grape: [UTType] = [.dsi, .nds].compactMap(\.self)
     static let guava: [UTType] = [.pce].compactMap(\.self)
     static let kiwi: [UTType] = [.gb, .gbc].compactMap(\.self)
@@ -79,9 +92,7 @@ extension Array where Element == UTType {
     static let mango: [UTType] = [.nes].compactMap(\.self)
     static let mandarine: [UTType] = [.bin, .chd, .cue, .img, .iso].compactMap(\.self)
     static let plum: [UTType] = [.gen, .md].compactMap(\.self)
-    static let tomato: [UTType] = [.gba].compactMap(\.self)
-    
+    static let soursop: [UTType] = [.pkg, .pup, .rap].compactMap(\.self)
     static let strawberry: [UTType] = [.nsp, .xci].compactMap(\.self)
-    static let banana: [UTType] = [.chd, .cso, .pbp, .iso].compactMap(\.self)
-    static let fig: [UTType] = [.bin, .pkg, .pup, .vpk].compactMap(\.self)
+    static let tomato: [UTType] = [.gba].compactMap(\.self)
 }

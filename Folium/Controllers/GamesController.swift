@@ -15,7 +15,12 @@ import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
 
+@preconcurrency import RPCS3Kit
 import VionBridge
+
+enum FileImportType {
+    case game, system(SystemFile), none
+}
 
 enum HostingOrJoiningState {
     case disconnected,
@@ -27,7 +32,7 @@ typealias DataSource = UICollectionViewDiffableDataSource<String, LibraryItem>
 typealias Snapshot = NSDiffableDataSourceSnapshot<String, LibraryItem>
 
 class GamesController : UICollectionViewController {
-    var currentlyImportingSystemFile: String? = nil
+    var fileImportType: FileImportType = .none
     
     var hostingOrJoiningState: HostingOrJoiningState = .disconnected
     var selectedSnapshot: SelectedSnapshot = .durian {
@@ -43,6 +48,18 @@ class GamesController : UICollectionViewController {
             
             Task {
                 switch selectedSnapshot {
+                case .apricot:
+                    guard let apricotSnapshot else {
+                        return
+                    }
+                    
+                    await dataSource.apply(apricotSnapshot)
+                case .banana:
+                    guard let bananaSnapshot else {
+                        return
+                    }
+                    
+                    await dataSource.apply(bananaSnapshot)
                 case .cherry:
                     guard let cherrySnapshot else {
                         return
@@ -61,6 +78,12 @@ class GamesController : UICollectionViewController {
                     }
                     
                     await dataSource.apply(durianSnapshot)
+                case .fig:
+                    guard let figSnapshot else {
+                        return
+                    }
+                    
+                    await dataSource.apply(figSnapshot)
                 case .grape:
                     guard let grapeSnapshot else {
                         return
@@ -103,30 +126,24 @@ class GamesController : UICollectionViewController {
                     }
                     
                     await dataSource.apply(plumSnapshot)
-                case .tomato:
-                    guard let tomatoSnapshot else {
+                case .soursop:
+                    guard let soursopSnapshot else {
                         return
                     }
                     
-                    await dataSource.apply(tomatoSnapshot)
+                    await dataSource.apply(soursopSnapshot)
                 case .strawberry:
                     guard let strawberrySnapshot else {
                         return
                     }
                     
                     await dataSource.apply(strawberrySnapshot)
-                case .banana:
-                    guard let bananaSnapshot else {
+                case .tomato:
+                    guard let tomatoSnapshot else {
                         return
                     }
                     
-                    await dataSource.apply(bananaSnapshot)
-                case .fig:
-                    guard let figSnapshot else {
-                        return
-                    }
-                    
-                    await dataSource.apply(figSnapshot)
+                    await dataSource.apply(tomatoSnapshot)
                 default:
                     break
                 }
@@ -135,9 +152,12 @@ class GamesController : UICollectionViewController {
     }
     
     var dataSource: DataSource?
+    var apricotSnapshot: Snapshot?
+    var bananaSnapshot: Snapshot?
     var cherrySnapshot: Snapshot?
     var cytrusSnapshot: Snapshot?
     var durianSnapshot: Snapshot?
+    var figSnapshot: Snapshot?
     var grapeSnapshot: Snapshot?
     var guavaSnapshot: Snapshot?
     var kiwiSnapshot: Snapshot?
@@ -145,10 +165,9 @@ class GamesController : UICollectionViewController {
     var mandarineSnapshot: Snapshot?
     var mangoSnapshot: Snapshot?
     var plumSnapshot: Snapshot?
-    var tomatoSnapshot: Snapshot?
+    var soursopSnapshot: Snapshot?
     var strawberrySnapshot: Snapshot?
-    var bananaSnapshot: Snapshot?
-    var figSnapshot: Snapshot?
+    var tomatoSnapshot: Snapshot?
     
     nonisolated(unsafe) var advertiser: MCNearbyServiceAdvertiser? = nil
     nonisolated(unsafe) var browser: MCNearbyServiceBrowser? = nil
@@ -171,6 +190,8 @@ class GamesController : UICollectionViewController {
             UIBarButtonItemGroup(barButtonItems: [
                 UIBarButtonItem(image: UIImage(systemName: "plus"),
                                 primaryAction: UIAction(image: UIImage(systemName: "opticaldisc")) { action in
+                                    self.fileImportType = .game
+                                    
                                     let documentPickerController = UIDocumentPickerViewController(forOpeningContentTypes: self.selectedSnapshot.types, asCopy: true)
                                     documentPickerController.delegate = self
                                     self.present(documentPickerController, animated: true)
@@ -212,6 +233,9 @@ class GamesController : UICollectionViewController {
                                             completion([
                                                 UIAction(title: "Nintendo Switch", subtitle: result ? "Experimental" : "Extra Feature", image: result ? UIImage(systemName: "ladybug") : UIImage(systemName: "bag"), attributes: result ? [] : .disabled) { action in
                                                     self.selectedSnapshot = .strawberry
+                                                },
+                                                UIAction(title: "Nintendo Wii-U", subtitle: result ? "Experimental" : "Extra Feature", image: result ? UIImage(systemName: "ladybug") : UIImage(systemName: "bag"), attributes: result ? [] : .disabled) { action in
+                                                    self.selectedSnapshot = .apricot
                                                 }
                                             ])
                                         }
@@ -232,6 +256,15 @@ class GamesController : UICollectionViewController {
                                     UIAction(title: "PlayStation 1") { action in
                                         self.selectedSnapshot = .mandarine
                                     },
+                                    UIMenu(options: .displayInline, preferredElementSize: .automatic, children: [
+                                        UIDeferredMenuElement.uncached { completion in
+                                            completion([
+                                                UIAction(title: "PlayStation 3", subtitle: result ? "Experimental" : "Extra Feature", image: result ? UIImage(systemName: "ladybug") : UIImage(systemName: "bag"), attributes: result ? [] : .disabled) { action in
+                                                    self.selectedSnapshot = .soursop
+                                                }
+                                            ])
+                                        }
+                                    ]),
                                     UIAction(title: "PlayStation Portable") { action in
                                         self.selectedSnapshot = .banana
                                     },
@@ -327,9 +360,12 @@ class GamesController : UICollectionViewController {
         refreshControl.addTarget(self, action: #selector(repopulate(_:)), for: .valueChanged)
         collectionView.refreshControl = refreshControl
         
+        let apricotCell = CellManager.Library.genericCell(viewController: self)
+        let bananaCell = CellManager.Library.genericCell(viewController: self)
         let cherryCell = CellManager.Library.genericCell(viewController: self)
         let cytrusCell = CellManager.Library.genericCell(viewController: self)
         let durianCell = CellManager.Library.genericCell(viewController: self)
+        let figCell = CellManager.Library.genericCell(viewController: self)
         let grapeCell = CellManager.Library.genericCell(viewController: self)
         let guavaCell = CellManager.Library.genericCell(viewController: self)
         let kiwiCell = CellManager.Library.genericCell(viewController: self)
@@ -337,10 +373,9 @@ class GamesController : UICollectionViewController {
         let mandarineCell = CellManager.Library.genericCell(viewController: self)
         let mangoCell = CellManager.Library.genericCell(viewController: self)
         let plumCell = CellManager.Library.genericCell(viewController: self)
-        let tomatoCell = CellManager.Library.genericCell(viewController: self)
+        let soursopCell = CellManager.Library.genericCell(viewController: self)
         let strawberryCell = CellManager.Library.genericCell(viewController: self)
-        let bananaCell = CellManager.Library.genericCell(viewController: self)
-        let figCell = CellManager.Library.genericCell(viewController: self)
+        let tomatoCell = CellManager.Library.genericCell(viewController: self)
         
         let supplementaryCell: UICollectionView.SupplementaryRegistration<UICollectionViewListCell> = UICollectionView.SupplementaryRegistration(elementKind: .header) { supplementaryView, elementKind, indexPath in
             var contentConfiguration = UIListContentConfiguration.extraProminentInsetGroupedHeader()
@@ -352,12 +387,18 @@ class GamesController : UICollectionViewController {
         
         dataSource = UICollectionViewDiffableDataSource(collectionView: collectionView) { collectionView, indexPath, itemIdentifier in
             switch itemIdentifier {
+            case .apricot(let item):
+                collectionView.dequeueConfiguredReusableCell(using: apricotCell, for: indexPath, item: .apricot(item))
+            case .banana(let item):
+                collectionView.dequeueConfiguredReusableCell(using: bananaCell, for: indexPath, item: .banana(item))
             case .cherry(let item):
                 collectionView.dequeueConfiguredReusableCell(using: cherryCell, for: indexPath, item: .cherry(item))
             case .cytrus(let item):
                 collectionView.dequeueConfiguredReusableCell(using: cytrusCell, for: indexPath, item: .cytrus(item))
             case .durian(let item):
                 collectionView.dequeueConfiguredReusableCell(using: durianCell, for: indexPath, item: .durian(item))
+            case .fig(let item):
+                collectionView.dequeueConfiguredReusableCell(using: figCell, for: indexPath, item: .fig(item))
             case .grape(let item):
                 collectionView.dequeueConfiguredReusableCell(using: grapeCell, for: indexPath, item: .grape(item))
             case .guava(let item):
@@ -372,14 +413,12 @@ class GamesController : UICollectionViewController {
                 collectionView.dequeueConfiguredReusableCell(using: mangoCell, for: indexPath, item: .mango(item))
             case .plum(let item):
                 collectionView.dequeueConfiguredReusableCell(using: plumCell, for: indexPath, item: .plum(item))
-            case .tomato(let item):
-                collectionView.dequeueConfiguredReusableCell(using: tomatoCell, for: indexPath, item: .tomato(item))
+            case .soursop(let item):
+                collectionView.dequeueConfiguredReusableCell(using: soursopCell, for: indexPath, item: .soursop(item))
             case .strawberry(let item):
                 collectionView.dequeueConfiguredReusableCell(using: strawberryCell, for: indexPath, item: .strawberry(item))
-            case .banana(let item):
-                collectionView.dequeueConfiguredReusableCell(using: bananaCell, for: indexPath, item: .banana(item))
-            case .fig(let item):
-                collectionView.dequeueConfiguredReusableCell(using: figCell, for: indexPath, item: .fig(item))
+            case .tomato(let item):
+                collectionView.dequeueConfiguredReusableCell(using: tomatoCell, for: indexPath, item: .tomato(item))
             }
         }
         
@@ -395,9 +434,9 @@ class GamesController : UICollectionViewController {
             selectedSnapshot = ss
         }
         
-        if !UserDefaults.standard.bool(forKey: "folium.2.6.10.whatsNewComplete") {
+        if !UserDefaults.standard.bool(forKey: "folium.2.6.16.whatsNewComplete") {
             let whatsNewController = WhatsNewController()
-            whatsNewController.modalPresentationStyle = .overFullScreen
+            whatsNewController.modalPresentationStyle = .fullScreen
             present(whatsNewController, animated: true)
         }
         
@@ -433,8 +472,8 @@ class GamesController : UICollectionViewController {
             return
         }
         
-        func beginImporting(systemFile: String) {
-            currentlyImportingSystemFile = systemFile
+        func beginImporting(systemFile: SystemFile) {
+            fileImportType = .system(systemFile)
             
             let documentPickerController = UIDocumentPickerViewController(forOpeningContentTypes: [
                 .item
@@ -454,56 +493,96 @@ class GamesController : UICollectionViewController {
         
         Task {
             switch item {
+            case .apricot(let item):
+                let libraryItem = LibraryItem.apricot(item)
+                tabController.item = libraryItem
+                
+                if UserDefaults.standard.integer(forKey: "folium.apricotExperimentalController") == 1 {
+                    let controller = GenericEmulationController(libraryItem: libraryItem)
+                    tabController.switchEmulationController(with: controller)
+                    tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                } else {
+                    let controller = ApricotController()
+                    tabController.switchEmulationController(with: controller)
+                    tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                }
+            case .banana(let item):
+                let libraryItem = LibraryItem.banana(item)
+                tabController.item = libraryItem
+                
+                if UserDefaults.standard.integer(forKey: "folium.bananaExperimentalController") == 1 {
+                    let controller = GenericEmulationController(libraryItem: libraryItem)
+                    tabController.switchEmulationController(with: controller)
+                    tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                } else {
+                    let controller = BananaController()
+                    tabController.switchEmulationController(with: controller)
+                    tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                }
             case .cherry(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
+                            beginImporting(systemFile: systemFile)
                         })
                     }
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.item = LibraryItem.cherry(item)
+                    let libraryItem = LibraryItem.cherry(item)
+                    tabController.item = libraryItem
                     
-                    let cherryController: CherryController = CherryController()
-                    tabController.switchEmulationController(with: cherryController)
-                    // tabController.switchSettingsSnapshot(for: .cherry)
-                    
-                    // let encoder: JSONEncoder = JSONEncoder()
-                    // do {
-                    //     let packet: P2P.Packet = P2P.Packet(data: Data(), dataType: .prepare(.cherry))
-                    //     if let session: MCSession, session.connectedPeers.count > 0 {
-                    //         try session.send(encoder.encode(packet), toPeers: session.connectedPeers, with: .reliable)
-                    //     }
-                    // } catch {
-                    //     print(error, error.localizedDescription)
-                    // }
+                    if UserDefaults.standard.integer(forKey: "folium.cherryExperimentalController") == 1 {
+                        let controller = GenericEmulationController(libraryItem: libraryItem)
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                    } else {
+                        let controller = CherryController()
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                        
+                        let encoder: JSONEncoder = JSONEncoder()
+                        do {
+                            let packet: P2P.Packet = P2P.Packet(data: Data(), dataType: .prepare(.cherry))
+                            if let session: MCSession, session.connectedPeers.count > 0 {
+                                try session.send(encoder.encode(packet), toPeers: session.connectedPeers, with: .reliable)
+                            }
+                        } catch {
+                            print(error, error.localizedDescription)
+                        }
+                    }
                 }
             case .cytrus(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
+                            beginImporting(systemFile: systemFile)
                         })
                     }
                     
                     present(alertController, animated: true)
                 } else {
-                    tabController.item = LibraryItem.cytrus(item)
+                    let libraryItem = LibraryItem.cytrus(item)
+                    tabController.item = libraryItem
                     
-                    let cytrusController: CytrusController = CytrusController()
-                    tabController.switchEmulationController(with: cytrusController)
-                    // tabController.switchSettingsSnapshot(for: .cytrus)
+                    if UserDefaults.standard.integer(forKey: "folium.cytrusExperimentalController") == 1 {
+                        let controller = GenericEmulationController(libraryItem: libraryItem)
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                    } else {
+                        let controller = CytrusController()
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                    }
                 }
             case .durian(let item):
                 let (result, systemFiles) = await requiresSystemFiles(for: item.system)
                 if result {
                     for systemFile in systemFiles {
                         alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
+                            beginImporting(systemFile: systemFile)
                         })
                     }
                     
@@ -515,180 +594,6 @@ class GamesController : UICollectionViewController {
                     tabController.switchEmulationController(with: durianController)
                     tabController.switchSettingsSnapshot(for: .durian)
                 }
-            case .grape(let item):
-                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
-                if result {
-                    for systemFile in systemFiles {
-                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
-                        })
-                    }
-                    
-                    present(alertController, animated: true)
-                } else {
-                    tabController.item = LibraryItem.grape(item)
-                    
-                    let grapeController: GrapeController = GrapeController()
-                    tabController.switchEmulationController(with: grapeController)
-                    tabController.switchSettingsSnapshot(for: .grape)
-                }
-            case .guava(let item):
-                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
-                if result {
-                    for systemFile in systemFiles {
-                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
-                        })
-                    }
-                    
-                    present(alertController, animated: true)
-                } else {
-                    tabController.item = LibraryItem.guava(item)
-                    
-                    let guavaController: GuavaController = GuavaController()
-                    tabController.switchEmulationController(with: guavaController)
-                    // tabController.switchSettingsSnapshot(for: .guava)
-                }
-            case .kiwi(let item):
-                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
-                if result {
-                    for systemFile in systemFiles {
-                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
-                        })
-                    }
-                    
-                    present(alertController, animated: true)
-                } else {
-                    tabController.item = LibraryItem.kiwi(item)
-                    
-                    let kiwiController: KiwiController = KiwiController()
-                    tabController.switchEmulationController(with: kiwiController)
-                    tabController.switchSettingsSnapshot(for: .kiwi)
-                }
-            case .lychee(let item):
-                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
-                if result {
-                    for systemFile in systemFiles {
-                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
-                        })
-                    }
-                    
-                    present(alertController, animated: true)
-                } else {
-                    tabController.item = LibraryItem.lychee(item)
-                    
-                    let lycheeController: LycheeController = LycheeController()
-                    tabController.switchEmulationController(with: lycheeController)
-                    // tabController.switchSettingsSnapshot(for: .lychee)
-                }
-            case .mandarine(let item):
-                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
-                if result {
-                    for systemFile in systemFiles {
-                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
-                        })
-                    }
-                    
-                    present(alertController, animated: true)
-                } else {
-                    tabController.item = LibraryItem.mandarine(item)
-                    
-                    let mandarineController: MandarineController = MandarineController()
-                    tabController.switchEmulationController(with: mandarineController)
-                    // tabController.switchSettingsSnapshot(for: .mandarine)
-                    
-                    let encoder: JSONEncoder = JSONEncoder()
-                    do {
-                        let packet: P2P.Packet = P2P.Packet(data: Data(), dataType: .prepare(.mandarine))
-                        if let session: MCSession, session.connectedPeers.count > 0 {
-                            try session.send(encoder.encode(packet), toPeers: session.connectedPeers, with: .reliable)
-                        }
-                    } catch {
-                        print(error, error.localizedDescription)
-                    }
-                }
-            case .mango(let item):
-                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
-                if result {
-                    for systemFile in systemFiles {
-                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
-                        })
-                    }
-                    
-                    present(alertController, animated: true)
-                } else {
-                    tabController.item = LibraryItem.mango(item)
-                    
-                    let mangoController: MangoController = MangoController()
-                    tabController.switchEmulationController(with: mangoController)
-                    // tabController.switchSettingsSnapshot(for: .mango)
-                }
-            case .plum(let item):
-                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
-                if result {
-                    for systemFile in systemFiles {
-                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
-                        })
-                    }
-                    
-                    present(alertController, animated: true)
-                } else {
-                    tabController.item = LibraryItem.plum(item)
-                    
-                    let plumController: PlumController = PlumController()
-                    tabController.switchEmulationController(with: plumController)
-                    // tabController.switchSettingsSnapshot(for: .plum)
-                    
-                    let encoder: JSONEncoder = JSONEncoder()
-                    do {
-                        let packet: P2P.Packet = P2P.Packet(data: Data(), dataType: .prepare(.plum))
-                        if let session: MCSession, session.connectedPeers.count > 0 {
-                            try session.send(encoder.encode(packet), toPeers: session.connectedPeers, with: .reliable)
-                        }
-                    } catch {
-                        print(error, error.localizedDescription)
-                    }
-                }
-            case .tomato(let item):
-                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
-                if result {
-                    for systemFile in systemFiles {
-                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
-                            beginImporting(systemFile: systemFile.fileName)
-                        })
-                    }
-                    
-                    present(alertController, animated: true)
-                } else {
-                    tabController.item = LibraryItem.tomato(item)
-                    
-                    let tomatoController: TomatoController = TomatoController()
-                    tabController.switchEmulationController(with: tomatoController)
-                    tabController.switchSettingsSnapshot(for: .tomato)
-                }
-            case .strawberry(let item):
-                let alertController = UIAlertController(title: "Warning", message: "Emulation of this system is limited, expect some games to not work and working games to be slow, this system is not perfected yet", preferredStyle: .alert)
-                alertController.addAction(UIAlertAction(title: "Play", style: .default) { action in
-                    tabController.item = LibraryItem.strawberry(item)
-                    
-                    let strawberryController = StrawberryController()
-                    tabController.switchEmulationController(with: strawberryController)
-                    tabController.switchSettingsSnapshot(for: .strawberry)
-                })
-                alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-                alertController.preferredAction = alertController.actions.first
-                present(alertController, animated: true)
-            case .banana(let item):
-                tabController.item = LibraryItem.banana(item)
-                
-                let bananaController = BananaController()
-                tabController.switchEmulationController(with: bananaController)
-                tabController.switchSettingsSnapshot(for: .banana)
             case .fig(let item):
                 if fonts_installed() && main_firmware_installed() && preins_installed() {
                     tabController.item = LibraryItem.fig(item)
@@ -723,6 +628,201 @@ class GamesController : UICollectionViewController {
                     
                     present(alertController, animated: true)
                 }
+            case .grape(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
+                if result {
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    tabController.item = LibraryItem.grape(item)
+                    
+                    let grapeController: GrapeController = GrapeController()
+                    tabController.switchEmulationController(with: grapeController)
+                    tabController.switchSettingsSnapshot(for: .grape)
+                }
+            case .guava(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
+                if result {
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    tabController.item = LibraryItem.guava(item)
+                    
+                    let guavaController: GuavaController = GuavaController()
+                    tabController.switchEmulationController(with: guavaController)
+                    tabController.switchSettingsSnapshot(for: .guava)
+                }
+            case .kiwi(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
+                if result {
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    tabController.item = LibraryItem.kiwi(item)
+                    
+                    let kiwiController: KiwiController = KiwiController()
+                    tabController.switchEmulationController(with: kiwiController)
+                    tabController.switchSettingsSnapshot(for: .kiwi)
+                }
+            case .lychee(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
+                if result {
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    tabController.item = LibraryItem.lychee(item)
+                    
+                    let lycheeController: LycheeController = LycheeController()
+                    tabController.switchEmulationController(with: lycheeController)
+                    tabController.switchSettingsSnapshot(for: .lychee)
+                }
+            case .mandarine(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
+                if result {
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    let libraryItem = LibraryItem.mandarine(item)
+                    tabController.item = libraryItem
+                    
+                    if UserDefaults.standard.integer(forKey: "folium.mandarineExperimentalController") == 1 {
+                        let controller = GenericEmulationController(libraryItem: libraryItem)
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                    } else {
+                        let controller = MandarineController()
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                        
+                        let encoder: JSONEncoder = JSONEncoder()
+                        do {
+                            let packet: P2P.Packet = P2P.Packet(data: Data(), dataType: .prepare(.mandarine))
+                            if let session: MCSession, session.connectedPeers.count > 0 {
+                                try session.send(encoder.encode(packet), toPeers: session.connectedPeers, with: .reliable)
+                            }
+                        } catch {
+                            print(error, error.localizedDescription)
+                        }
+                    }
+                }
+            case .mango(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
+                if result {
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    tabController.item = LibraryItem.mango(item)
+                    
+                    let mangoController: MangoController = MangoController()
+                    tabController.switchEmulationController(with: mangoController)
+                    tabController.switchSettingsSnapshot(for: .mango)
+                }
+            case .plum(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
+                if result {
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    tabController.item = LibraryItem.plum(item)
+                    
+                    let plumController: PlumController = PlumController()
+                    tabController.switchEmulationController(with: plumController)
+                    tabController.switchSettingsSnapshot(for: .plum)
+                    
+                    let encoder: JSONEncoder = JSONEncoder()
+                    do {
+                        let packet: P2P.Packet = P2P.Packet(data: Data(), dataType: .prepare(.plum))
+                        if let session: MCSession, session.connectedPeers.count > 0 {
+                            try session.send(encoder.encode(packet), toPeers: session.connectedPeers, with: .reliable)
+                        }
+                    } catch {
+                        print(error, error.localizedDescription)
+                    }
+                }
+            case .soursop(let item):
+                tabController.item = LibraryItem.soursop(item)
+                
+                let soursopController = SoursopController()
+                tabController.switchEmulationController(with: soursopController)
+                tabController.switchSettingsSnapshot(for: .soursop)
+            case .strawberry(let item):
+                let alertController = UIAlertController(title: "Warning", message: "Emulation of this system is limited, expect some games to not work and working games to be slow, this system is not perfected yet", preferredStyle: .alert)
+                alertController.addAction(UIAlertAction(title: "Play", style: .default) { action in
+                    let libraryItem = LibraryItem.strawberry(item)
+                    tabController.item = libraryItem
+                    
+                    if UserDefaults.standard.integer(forKey: "folium.strawberryExperimentalController") == 1 {
+                        let controller = GenericEmulationController(libraryItem: libraryItem)
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: self.selectedSnapshot)
+                    } else {
+                        let controller = StrawberryController()
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: self.selectedSnapshot)
+                    }
+                })
+                alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+                alertController.preferredAction = alertController.actions.first
+                present(alertController, animated: true)
+            case .tomato(let item):
+                let (result, systemFiles) = await requiresSystemFiles(for: item.system)
+                if result {
+                    for systemFile in systemFiles {
+                        alertController.addAction(UIAlertAction(title: systemFile.fileName, style: .default) { action in
+                            beginImporting(systemFile: systemFile)
+                        })
+                    }
+                    
+                    present(alertController, animated: true)
+                } else {
+                    let libraryItem = LibraryItem.tomato(item)
+                    tabController.item = libraryItem
+                    
+                    if UserDefaults.standard.integer(forKey: "folium.tomatoExperimentalController") == 1 {
+                        let controller = GenericEmulationController(libraryItem: libraryItem)
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                    } else {
+                        let controller = TomatoController()
+                        tabController.switchEmulationController(with: controller)
+                        tabController.switchSettingsSnapshot(for: selectedSnapshot)
+                    }
+                }
             }
         }
     }
@@ -730,12 +830,18 @@ class GamesController : UICollectionViewController {
     func generateSnapshot(for snapshot: inout Snapshot, for items: [LibraryItem]) {
         func identifier(for item: LibraryItem) -> UUID {
             switch item {
+            case .apricot(let item):
+                item.gameDetails.id
+            case .banana(let item):
+                item.gameDetails.id
             case .cherry(let item):
                 item.gameDetails.id
             case .cytrus(let item):
                 item.gameDetails.id
             case .durian(let item):
                 item.gameDetails.id
+            case .fig(let item):
+                item.applicationEntryDetails.id
             case .grape(let item):
                 item.gameDetails.id
             case .guava(let item):
@@ -750,25 +856,29 @@ class GamesController : UICollectionViewController {
                 item.gameDetails.id
             case .plum(let item):
                 item.gameDetails.id
-            case .tomato(let item):
+            case .soursop(let item):
                 item.gameDetails.id
             case .strawberry(let item):
                 item.gameDetails.id
-            case .banana(let item):
+            case .tomato(let item):
                 item.gameDetails.id
-            case .fig(let item):
-                item.applicationEntryDetails.id
             }
         }
 
         func prefix(for item: LibraryItem) -> String {
             switch item {
+            case .apricot(let item):
+                item.gameDetails.prefix
+            case .banana(let item):
+                item.gameDetails.prefix
             case .cherry(let item):
                 item.gameDetails.prefix
             case .cytrus(let item):
                 item.gameDetails.prefix
             case .durian(let item):
                 item.gameDetails.prefix
+            case .fig(let item):
+                item.applicationEntryDetails.prefix
             case .grape(let item):
                 item.gameDetails.prefix
             case .guava(let item):
@@ -783,14 +893,12 @@ class GamesController : UICollectionViewController {
                 item.gameDetails.prefix
             case .plum(let item):
                 item.gameDetails.prefix
-            case .tomato(let item):
+            case .soursop(let item):
                 item.gameDetails.prefix
             case .strawberry(let item):
                 item.gameDetails.prefix
-            case .banana(let item):
+            case .tomato(let item):
                 item.gameDetails.prefix
-            case .fig(let item):
-                item.applicationEntryDetails.prefix
             }
         }
 
@@ -812,6 +920,20 @@ class GamesController : UICollectionViewController {
     
     func populateGames(_ reinitialisingSystem: Bool = false) async {
         if let dataSource, let tabController: TabController = tabBarController as? TabController {
+            apricotSnapshot = Snapshot()
+            guard var apricotSnapshot else {
+                return
+            }
+            generateSnapshot(for: &apricotSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .apricot))
+            self.apricotSnapshot = apricotSnapshot
+            
+            bananaSnapshot = Snapshot()
+            guard var bananaSnapshot else {
+                return
+            }
+            generateSnapshot(for: &bananaSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .banana))
+            self.bananaSnapshot = bananaSnapshot
+            
             cherrySnapshot = Snapshot()
             guard var cherrySnapshot else {
                 return
@@ -832,6 +954,13 @@ class GamesController : UICollectionViewController {
             }
             generateSnapshot(for: &durianSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .durian))
             self.durianSnapshot = durianSnapshot
+            
+            figSnapshot = Snapshot()
+            guard var figSnapshot else {
+                return
+            }
+            generateSnapshot(for: &figSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .fig))
+            self.figSnapshot = figSnapshot
             
             grapeSnapshot = Snapshot()
             guard var grapeSnapshot else {
@@ -882,12 +1011,12 @@ class GamesController : UICollectionViewController {
             generateSnapshot(for: &plumSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .plum))
             self.plumSnapshot = plumSnapshot
             
-            tomatoSnapshot = Snapshot()
-            guard var tomatoSnapshot else {
+            soursopSnapshot = Snapshot()
+            guard var soursopSnapshot else {
                 return
             }
-            generateSnapshot(for: &tomatoSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .tomato))
-            self.tomatoSnapshot = tomatoSnapshot
+            generateSnapshot(for: &soursopSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .soursop))
+            self.soursopSnapshot = soursopSnapshot
             
             strawberrySnapshot = Snapshot()
             guard var strawberrySnapshot else {
@@ -896,19 +1025,12 @@ class GamesController : UICollectionViewController {
             generateSnapshot(for: &strawberrySnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .strawberry))
             self.strawberrySnapshot = strawberrySnapshot
             
-            bananaSnapshot = Snapshot()
-            guard var bananaSnapshot else {
+            tomatoSnapshot = Snapshot()
+            guard var tomatoSnapshot else {
                 return
             }
-            generateSnapshot(for: &bananaSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .banana))
-            self.bananaSnapshot = bananaSnapshot
-            
-            figSnapshot = Snapshot()
-            guard var figSnapshot else {
-                return
-            }
-            generateSnapshot(for: &figSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .fig))
-            self.figSnapshot = figSnapshot
+            generateSnapshot(for: &tomatoSnapshot, for: await tabController.gamePopulationManager.retrieveGames(for: .tomato))
+            self.tomatoSnapshot = tomatoSnapshot
             
             
             Task {
@@ -918,12 +1040,18 @@ class GamesController : UICollectionViewController {
                 }
                 
                 switch selectedSnapshot {
+                case .apricot:
+                    await dataSource.apply(apricotSnapshot)
+                case .banana:
+                    await dataSource.apply(bananaSnapshot)
                 case .cherry:
                     await dataSource.apply(cherrySnapshot)
                 case .cytrus:
                     await dataSource.apply(cytrusSnapshot)
                 case .durian:
                     await dataSource.apply(durianSnapshot)
+                case .fig:
+                    await dataSource.apply(figSnapshot)
                 case .grape:
                     await dataSource.apply(grapeSnapshot)
                 case .guava:
@@ -938,14 +1066,12 @@ class GamesController : UICollectionViewController {
                     await dataSource.apply(mangoSnapshot)
                 case .plum:
                     await dataSource.apply(plumSnapshot)
-                case .tomato:
-                    await dataSource.apply(tomatoSnapshot)
+                case .soursop:
+                    await dataSource.apply(soursopSnapshot)
                 case .strawberry:
                     await dataSource.apply(strawberrySnapshot)
-                case .banana:
-                    await dataSource.apply(bananaSnapshot)
-                case .fig:
-                    await dataSource.apply(figSnapshot)
+                case .tomato:
+                    await dataSource.apply(tomatoSnapshot)
                 default:
                     break
                 }
@@ -987,6 +1113,35 @@ extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDele
                     installPackageZIPVPKs(urls)
                 case "bin":
                     installBINRIFs(urls)
+                case "rap":
+                    installRAP(url)
+                default:
+                    break
+                }
+            }
+        } else if let system = selectedSnapshot.system, system == .soursop {
+            if let url = urls.first {
+                switch url.lowercasedPathExtension {
+                case "pkg":
+                    _ = Task {
+                        do {
+                            try await RPCS3Emulator.shared.installPackage(at: url, progress: { progress in
+                                print(progress)
+                            })
+                            await self.populateGames()
+                        } catch {
+                            print(#file, #function, #line, error, error.localizedDescription)
+                        }
+                    }
+                case "pup":
+                    _ = Task {
+                        try await RPCS3Emulator.shared.installFirmware(at: url, progress: { progress in
+                            print(progress)
+                        })
+                        await self.populateGames()
+                    }
+                case "rap":
+                    installRAP(url)
                 default:
                     break
                 }
@@ -996,7 +1151,9 @@ extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDele
             switch selectedSnapshot {
             case .application:
                 break
-            case .cherry,
+            case .apricot,
+                    .banana,
+                    .cherry,
                     .cytrus,
                     .durian,
                     .grape,
@@ -1006,21 +1163,34 @@ extension GamesController : UIDocumentPickerDelegate, UINavigationControllerDele
                     .mandarine,
                     .mango,
                     .plum,
-                    .tomato,
+                    .soursop,
                     .strawberry,
-                    .banana:
+                    .tomato:
                 systemDirectoryURL.append(component: selectedSnapshot.string)
             case .fig:
                 break
             }
             
-            systemDirectoryURL.append(component: "games")
+            switch fileImportType {
+            case .game:
+                systemDirectoryURL.append(component: "games")
+            case .system(let systemFile):
+                systemDirectoryURL.append(component: systemFile.path)
+            case .none:
+                systemDirectoryURL.append(component: "system_data")
+            }
             
             Task {
                 await urls.asyncForEach { url in
                     do {
                         try FileManager.default.copyItem(at: url,
                                                          to: systemDirectoryURL.appending(component: url.lastPathComponent))
+                        
+                        if case .system(let systemFile) = self.fileImportType, let tabController: TabController = tabBarController as? TabController {
+                            await tabController.directoryManager.removeUnavailableSystemFile(systemFile.fileName)
+                        }
+                        
+                        self.fileImportType = .none
                     } catch {
                         print(error, error.localizedDescription)
                     }
@@ -1070,6 +1240,10 @@ extension GamesController : MCNearbyServiceBrowserDelegate {
 
 extension GamesController : MCSessionDelegate {
     nonisolated func session(_ session: MCSession, peer peerID: MCPeerID, didChange state: MCSessionState) {
+        // MCSession/MCPeerID are thread-safe but not marked Sendable
+        nonisolated(unsafe) let session: MCSession = session
+        nonisolated(unsafe) let peerID: MCPeerID = peerID
+
         Task { @MainActor in
             switch state {
             case .notConnected:
@@ -1086,15 +1260,14 @@ extension GamesController : MCSessionDelegate {
                     .tintColor
                 }
             }
-        }
-        
-        if let tabController: TabController = tabBarController as? TabController {
-            if #available(iOS 18.0, *) {
-                if let emulationController: ScreensController = tabController.tabs[.emulationController].viewController as? ScreensController {
-                    emulationController.session(session, peer: peerID, didChange: state)
+
+            // Forward to the active emulation controller; the tab lookup must happen on the main actor
+            if let tabController: TabController = tabBarController as? TabController {
+                if #available(iOS 18.0, *) {
+                    if let emulationController: ScreensController = tabController.tabs[.emulationController].viewController as? ScreensController {
+                        emulationController.session(session, peer: peerID, didChange: state)
+                    }
                 }
-            } else {
-                
             }
         }
     }
@@ -1134,11 +1307,18 @@ extension GamesController : MCSessionDelegate {
         } catch {
             print(error, error.localizedDescription)
         }
-        
-        if let tabController: TabController = tabBarController as? TabController {
-            if #available(iOS 18.0, *) {
-                if let emulationController: ScreensController = tabController.tabs[.emulationController].viewController as? ScreensController {
-                    emulationController.session(session, didReceive: data, fromPeer: peerID)
+
+        // Forward to the active emulation controller; the tab lookup must happen on the main actor.
+        // MCSession/MCPeerID are thread-safe but not marked Sendable
+        nonisolated(unsafe) let session: MCSession = session
+        nonisolated(unsafe) let peerID: MCPeerID = peerID
+
+        Task { @MainActor in
+            if let tabController: TabController = tabBarController as? TabController {
+                if #available(iOS 18.0, *) {
+                    if let emulationController: ScreensController = tabController.tabs[.emulationController].viewController as? ScreensController {
+                        emulationController.session(session, didReceive: data, fromPeer: peerID)
+                    }
                 }
             }
         }
@@ -1358,5 +1538,50 @@ extension GamesController {
             alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
             present(alertController, animated: true)
         }
+    }
+}
+
+// MARK: RAP Install
+extension GamesController {
+    func alertForRAPInstallation() {
+        let alertController: UIAlertController = UIAlertController(title: "Install License",
+                                                                   message: "Select a RAP license file to allow for the associated game to be installed",
+                                                                   preferredStyle: .alert)
+        
+        alertController.addAction(UIAlertAction(title: "Select File", style: .default) { action in
+            self.installLicenseFromRAP()
+        })
+        
+        alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+        
+        alertController.preferredAction = alertController.actions.first
+        present(alertController, animated: true)
+    }
+    
+    func installLicenseFromRAP() {
+        openDocumentPickerForInstall()
+    }
+    
+    func installRAP(_ url: URL) {
+        do {
+            try installLicense(from: url)
+        } catch {
+            print(#file, #function, #line, error, error.localizedDescription)
+        }
+    }
+    
+    private func installLicense(from url: URL) throws {
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+
+        let exdata = URL.documentsDirectory
+            .appending(path: "Soursop/rpcs3/dev_hdd0/home/00000001/exdata")
+        try FileManager.default.createDirectory(at: exdata, withIntermediateDirectories: true)
+
+        // The extension has to be lowercase
+        let name = url.deletingPathExtension().lastPathComponent
+            + "." + url.pathExtension.lowercased()
+        let data = try Data(contentsOf: url)
+        try data.write(to: exdata.appending(path: name), options: .atomic)
     }
 }

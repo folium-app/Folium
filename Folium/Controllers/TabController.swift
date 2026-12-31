@@ -64,7 +64,7 @@ class TabController : UITabBarController {
                 controller
             }
             
-            if controller is ScreensController {
+            if controller is GenericEmulationController || controller is ScreensController {
                 old[.emulationController].badgeValue = "1"
             }
             
@@ -74,7 +74,7 @@ class TabController : UITabBarController {
             if var viewControllers {
                 viewControllers[.emulationController] = controller
                 
-                if controller is ScreensController {
+                if controller is GenericEmulationController || controller is ScreensController {
                     viewControllers[.emulationController].tabBarItem.badgeValue = "1"
                 }
             }

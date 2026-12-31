@@ -8,9 +8,12 @@
 import Foundation
 
 enum System : String, CaseIterable, Codable, Hashable, Sendable {
+    case apricot = "Apricot"
+    case banana = "Banana"
     case cherry = "Cherry"
     case cytrus = "Cytrus"
     case durian = "Durian"
+    case fig = "Fig"
     case grape = "Grape"
     case guava = "Guava"
     case kiwi = "Kiwi"
@@ -18,19 +21,24 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
     case mandarine = "Mandarine"
     case mango = "Mango"
     case plum = "Plum"
-    case tomato = "Tomato"
+    case soursop = "Soursop"
     case strawberry = "Strawberry"
-    case banana = "Banana"
-    case fig = "Fig"
+    case tomato = "Tomato"
     
     var console: String {
         switch self {
+        case .apricot:
+            "Nintendo Wii-U"
+        case .banana:
+            "PlayStation Portable"
         case .cherry:
             "ColecoVision"
         case .cytrus:
             "Nintendo 3DS"
         case .durian:
             "WonderSwan"
+        case .fig:
+            "PlayStation Vita"
         case .grape:
             "Nintendo DS"
         case .guava:
@@ -45,25 +53,29 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             "Nintendo Entertainment System"
         case .plum:
             "SEGA Genesis"
-        case .tomato:
-            "Game Boy Advance"
+        case .soursop:
+            "PlayStation 3"
         case .strawberry:
             "Nintendo Switch"
-        case .banana:
-            "PlayStation Portable"
-        case .fig:
-            "PlayStation Vita"
+        case .tomato:
+            "Game Boy Advance"
         }
     }
     
     var consoleShort: String {
         switch self {
+        case .apricot:
+            "WII-U"
+        case .banana:
+            "PSP"
         case .cherry:
             "CV"
         case .cytrus:
             "3DS"
         case .durian:
             "WS"
+        case .fig:
+            "PSV"
         case .grape:
             "NDS"
         case .guava:
@@ -78,25 +90,29 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             "NES"
         case .plum:
             "GEN & MD"
-        case .tomato:
-            "GBA"
+        case .soursop:
+            "PS3"
         case .strawberry:
             "NS"
-        case .banana:
-            "PSP"
-        case .fig:
-            "PSV"
+        case .tomato:
+            "GBA"
         }
     }
     
     nonisolated var extensions: [Extension] {
         switch self {
+        case .apricot:
+            Extension.apricot
+        case .banana:
+            Extension.banana
         case .cherry:
             Extension.cherry
         case .cytrus:
             Extension.cytrus
         case .durian:
             Extension.durian
+        case .fig:
+            Extension.fig
         case .grape:
             Extension.grape
         case .guava:
@@ -111,22 +127,23 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
             Extension.mango
         case .plum:
             Extension.plum
-        case .tomato:
-            Extension.tomato
+        case .soursop:
+            Extension.soursop
         case .strawberry:
             Extension.strawberry
-        case .banana:
-            Extension.banana
-        case .fig:
-            Extension.fig
+        case .tomato:
+            Extension.tomato
         }
     }
     
     var features: [Feature] {
         switch self {
-        case  .cherry,
+        case .apricot,
+                .banana,
+                .cherry,
                 .cytrus,
                 .durian,
+                .fig,
                 .grape,
                 .guava,
                 .kiwi,
@@ -134,10 +151,9 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
                 .mandarine,
                 .mango,
                 .plum,
-                .tomato,
+                .soursop,
                 .strawberry,
-                .banana,
-                .fig:
+                .tomato:
             [
                 .gameController
             ]
@@ -146,15 +162,17 @@ enum System : String, CaseIterable, Codable, Hashable, Sendable {
     
     var isNintendo: Bool {
         switch self {
-        case .cherry,
+        case .banana,
+                .cherry,
                 .durian,
+                .fig,
                 .guava,
                 .mandarine,
                 .plum,
-                .banana,
-                .fig:
+                .soursop:
             false
-        case .cytrus,
+        case .apricot,
+                .cytrus,
                 .grape,
                 .kiwi,
                 .lychee,

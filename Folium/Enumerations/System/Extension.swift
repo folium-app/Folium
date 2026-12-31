@@ -11,11 +11,17 @@ enum Extension : String {
     // Common
     case bin = "bin"
     
-    case chd = "chd"
-    case cue = "cue"
-    case img = "img"
-    case iso = "iso"
-    nonisolated static let mandarine: [Extension] = [.chd, .cue, .img, .iso]
+    // Apricot (Nintendo - Nintendo Wii-U)
+    case wud = "wud"
+    case wux = "wux"
+    case wua = "wua"
+    case wuhb = "wuhb"
+    nonisolated static let apricot: [Extension] = [.wud, .wux, .wua, .wuhb]
+    
+    // Banana (Sony - PlayStation Portable)
+    case cso = "cso"
+    case psp = "psp"
+    nonisolated static let banana: [Extension] = [.chd, .cso, .psp, .iso]
     
     // Cherry (Coleco - ColecoVision)
     case col = "col"
@@ -32,6 +38,10 @@ enum Extension : String {
     case ws = "ws"
     case wsc = "wsc"
     nonisolated static let durian: [Extension] = [.ws, .wsc]
+    
+    // Fig (Sony - PlayStation Vita)
+    case vpk = "vpk"
+    nonisolated static let fig: [Extension] = [.bin, .pkg, .pup, .vpk]
     
     // Grape (Nintendo - Nintendo DS)
     case dsi = "dsi"
@@ -56,30 +66,32 @@ enum Extension : String {
     case nes = "nes"
     nonisolated static let mango: [Extension] = [.nes]
     
+    case chd = "chd"
+    case cue = "cue"
+    case img = "img"
+    case iso = "iso"
+    nonisolated static let mandarine: [Extension] = [.chd, .cue, .img, .iso]
+    
     // Plum (SEGA - SEGA Genesis, SEGA - SEGA Mega Drive)
     case gen = "gen"
     case md = "md"
     nonisolated static let plum: [Extension] = [.gen, .md]
-    
-    // Tomato (Nintendo - Game Boy Advance)
-    case gba = "gba"
-    nonisolated static let tomato: [Extension] = [.gba]
     
     // Strawberry (Nintendo - Nintendo Switch)
     case nsp = "nsp"
     case xci = "xci"
     nonisolated static let strawberry: [Extension] = [.nsp, .xci]
     
-    // Banana (Sony - PlayStation Portable)
-    case cso = "cso"
-    case psp = "psp"
-    nonisolated static let banana: [Extension] = [.chd, .cso, .psp, .iso]
+    // Tomato (Nintendo - Game Boy Advance)
+    case gba = "gba"
+    nonisolated static let tomato: [Extension] = [.gba]
     
     // Fig (Sony - PlayStation Vita)
+    // Soursop (Sony - PlayStation 3)
     case pkg = "pkg"
     case pup = "pup"
-    case vpk = "vpk"
-    nonisolated static let fig: [Extension] = [.bin, .pkg, .pup, .vpk]
+    case rap = "rap"
+    nonisolated static let soursop: [Extension] = [.pkg, .pup, .rap]
     
     nonisolated var string: String { rawValue }
 }

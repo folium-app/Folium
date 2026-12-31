@@ -13,6 +13,44 @@ import SettingsKit
 import StoreKit
 import UIKit
 
+enum ExtraFeatureStatus : String {
+    case added = "Added"
+    case changed = "Changed"
+    case fixed = "Fixed"
+    case removed = "Removed"
+    case updated = "Updated"
+    
+    var color: UIColor {
+        switch self {
+        case .added:
+            UIColor.systemGreen
+        case .changed:
+            UIColor.systemIndigo
+        case .fixed:
+            UIColor.systemBlue
+        case .removed:
+            UIColor.systemRed
+        case .updated:
+            UIColor.systemOrange
+        }
+    }
+    
+    var image: UIImage? {
+        switch self {
+        case .added:
+            UIImage(systemName: "plus.circle")
+        case .changed:
+            UIImage(systemName: "arrow.right.circle")
+        case .fixed:
+            UIImage(systemName: "checkmark.circle")
+        case .removed:
+            UIImage(systemName: "xmark.circle")
+        case .updated:
+            UIImage(systemName: "arrow.up.circle")
+        }
+    }
+}
+
 struct Purchase {
     enum PurchaseError: Error {
         case failed
@@ -64,6 +102,14 @@ enum ApplicationSettingsItems : String, CaseIterable {
     
     case defaultSystemForLibrary = "folium.defaultSystemForLibrary"
     
+    case apricotExperimentalController = "folium.apricotExperimentalController"
+    case bananaExperimentalController = "folium.bananaExperimentalController"
+    case cherryExperimentalController = "folium.cherryExperimentalController"
+    case cytrusExperimentalController = "folium.cytrusExperimentalController"
+    case mandarineExperimentalController = "folium.mandarineExperimentalController"
+    case strawberryExperimentalController = "folium.strawberryExperimentalController"
+    case tomatoExperimentalController = "folium.tomatoExperimentalController"
+    
     var description: String? {
         switch self {
         case .purchaseExtraFeatures:
@@ -71,6 +117,20 @@ enum ApplicationSettingsItems : String, CaseIterable {
         case .restoreExtraFeatures:
             nil
         case .defaultSystemForLibrary:
+            nil
+        case .apricotExperimentalController:
+            nil
+        case .bananaExperimentalController:
+            nil
+        case .cherryExperimentalController:
+            nil
+        case .cytrusExperimentalController:
+            nil
+        case .mandarineExperimentalController:
+            nil
+        case .strawberryExperimentalController:
+            nil
+        case .tomatoExperimentalController:
             nil
         }
     }
@@ -83,6 +143,20 @@ enum ApplicationSettingsItems : String, CaseIterable {
             "Restore"
         case .defaultSystemForLibrary:
             "Default System"
+        case .apricotExperimentalController:
+            "Wii-U"
+        case .bananaExperimentalController:
+            "PlayStation Portable"
+        case .cherryExperimentalController:
+            "ColecoVision"
+        case .cytrusExperimentalController:
+            "Nintendo 3DS"
+        case .mandarineExperimentalController:
+            "PlayStation 1"
+        case .strawberryExperimentalController:
+            "Nintendo Switch"
+        case .tomatoExperimentalController:
+            "Game Boy Advance"
         }
     }
     
@@ -93,6 +167,20 @@ enum ApplicationSettingsItems : String, CaseIterable {
         case .restoreExtraFeatures:
             nil
         case .defaultSystemForLibrary:
+            nil
+        case .apricotExperimentalController:
+            nil
+        case .bananaExperimentalController:
+            nil
+        case .cherryExperimentalController:
+            nil
+        case .cytrusExperimentalController:
+            nil
+        case .mandarineExperimentalController:
+            nil
+        case .strawberryExperimentalController:
+            nil
+        case .tomatoExperimentalController:
             nil
         }
     }
@@ -112,11 +200,12 @@ enum ApplicationSettingsItems : String, CaseIterable {
                             _ = try await Purchase.purchase(productID: "00000003")
                             UserDefaults.standard.set(true, forKey: "extraFeaturesPurchased")
                             NotificationCenter.default.post(name: NSNotification.Name("extraFeaturesStatusDidChange"), object: true)
+                            completionHandler()
                         } catch {
                             UserDefaults.standard.set(false, forKey: "extraFeaturesPurchased")
                             NotificationCenter.default.post(name: NSNotification.Name("extraFeaturesStatusDidChange"), object: false)
+                            completionHandler()
                         }
-                        completionHandler()
                     }
                     
                     var viewController: OBControllerWithList {
@@ -152,30 +241,38 @@ enum ApplicationSettingsItems : String, CaseIterable {
                         
                         let cells: [String : [CellConfiguration]] = [
                             "Peer To Peer" : [
-                                CellConfiguration(image: UIImage(systemName: "house"),
-                                                  labels: (
-                                                    LabelConfiguration(alignment: .left,
-                                                                       color: .label,
-                                                                       font: UIFont.regular(from: .headline),
-                                                                       text: "Local"),
-                                                    nil,
-                                                    LabelConfiguration(alignment: .left,
-                                                                       color: .secondaryLabel,
-                                                                       font: UIFont.regular(from: .subheadline),
-                                                                       text: "Keep everything safe and secure with direct device-to-device transfers over the local area network")
-                                                  )),
-                                CellConfiguration(image: UIImage(systemName: "gauge.with.dots.needle.100percent"),
-                                                  labels: (
-                                                    LabelConfiguration(alignment: .left,
-                                                                       color: .label,
-                                                                       font: UIFont.regular(from: .headline),
-                                                                       text: "Performant"),
-                                                    nil,
-                                                    LabelConfiguration(alignment: .left,
-                                                                       color: .secondaryLabel,
-                                                                       font: UIFont.regular(from: .subheadline),
-                                                                       text: "Lag will never be an issue with the app only sending button input and image data between devices")
-                                                  ))
+                                CellConfiguration(image: UIImage(systemName: "house"), labels: (
+                                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "Local"),
+                                    nil,
+                                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline),
+                                                       text: "Keep everything safe and secure with direct device-to-device transfers over the local area network")
+                                )),
+                                CellConfiguration(image: UIImage(systemName: "gauge.with.dots.needle.100percent"), labels: (
+                                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "Performant"),
+                                    nil,
+                                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline),
+                                                       text: "Lag will never be an issue with the app only sending button input and image data between devices")
+                                ))
+                            ],
+                            "Systems" : [
+                                CellConfiguration(image: UIImage(systemName: "cpu"), labels: (
+                                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "Nintendo Switch"),
+                                    nil,
+                                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline),
+                                                       text: "Play all of your favourite Nintendo Switch games with this JIT-less, performant emulation system")
+                                )),
+                                CellConfiguration(image: UIImage(systemName: "cpu"), labels: (
+                                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "PlayStation 3"),
+                                    LabelConfiguration(alignment: .left, color: WhatsNewStatus.added.color, font: .regular(from: .subheadline), text: WhatsNewStatus.added.rawValue),
+                                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline),
+                                                       text: "Play all of your favourite PlayStation 3 games with this JIT-less emulation system. 2D games are recommended but simpler 3D games should work just fine as well")
+                                )),
+                                CellConfiguration(image: UIImage(systemName: "cpu"), labels: (
+                                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "Nintendo Wii U"),
+                                    nil,
+                                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline),
+                                                       text: "Play all of your favourite Nintendo Wii U games with this JIT-less, performant emulation system")
+                                ))
                             ]
                         ]
                         
@@ -227,9 +324,9 @@ enum ApplicationSettingsItems : String, CaseIterable {
                             break
                         }
                         
-                        let alertController: UIAlertController = await UIAlertController(title: title, message: message, preferredStyle: .alert)
-                        await alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
-                        await controller.present(alertController, animated: true)
+                        let alertController: UIAlertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+                        alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel))
+                        controller.present(alertController, animated: true)
                     }
                 },
                                 key: rawValue,
@@ -239,6 +336,23 @@ enum ApplicationSettingsItems : String, CaseIterable {
                 .selection(SelectionSetting(values: System.allCases.enumerated().map { index, system in
                     SelectionSetting.Selection(index: index, title: system.consoleShort)
                 },
+                                            value: UserDefaults.standard.integer(forKey: rawValue),
+                                            key: rawValue,
+                                            title: title,
+                                            description: description,
+                                            secondaryTitle: secondaryTitle,
+                                            delegate: delegate))
+        case .apricotExperimentalController,
+                .bananaExperimentalController,
+                .cherryExperimentalController,
+                .cytrusExperimentalController,
+                .mandarineExperimentalController,
+                .strawberryExperimentalController,
+                .tomatoExperimentalController:
+                .selection(SelectionSetting(values: [
+                    SelectionSetting.Selection(index: 0, title: "Default"),
+                    SelectionSetting.Selection(index: 1, title: "Experimental")
+                ],
                                             value: UserDefaults.standard.integer(forKey: rawValue),
                                             key: rawValue,
                                             title: title,
@@ -258,6 +372,16 @@ enum ApplicationSettingsItems : String, CaseIterable {
         case .applicationGeneral:
             [
                 .defaultSystemForLibrary
+            ]
+        case .emulationController:
+            [
+                .apricotExperimentalController,
+                .bananaExperimentalController,
+                .cherryExperimentalController,
+                .cytrusExperimentalController,
+                .mandarineExperimentalController,
+                .strawberryExperimentalController,
+                .tomatoExperimentalController
             ]
         default:
             []

@@ -13,7 +13,7 @@ import UIKit
 
 import VionBridge
 
-private struct SendablePointer: @unchecked Sendable {
+nonisolated private struct SendablePointer: @unchecked Sendable {
     let value: UnsafeMutableRawPointer
 }
 

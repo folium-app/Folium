@@ -67,7 +67,7 @@ class WhatsNewController : OBControllerWithList {
         
         let buttons: [(UIButton.Configuration, @MainActor (UIViewController) async -> Void)] = [
             (UIButton.Configuration.configuration(.large, .capsule, nil, "Continue"), { controller in
-                UserDefaults.standard.set(true, forKey: "folium.2.6.10.whatsNewComplete")
+                UserDefaults.standard.set(true, forKey: "folium.2.6.16.whatsNewComplete")
                 
                 let presenting = controller.presentingViewController
                 controller.dismiss(animated: true) {
@@ -75,7 +75,13 @@ class WhatsNewController : OBControllerWithList {
                         let fontPackageController = FontsPackageController(presenting, { controller in
                             let firmwarePackageController = FirmwarePackageController(presenting, { controller in
                                 let preinstallPackageController = PreInstallPackageController(presenting, { controller in
-                                    controller.dismiss(animated: true)
+                                    let firmwarePackageController = RPCS3FirmwarePackageController(presenting, { controller in
+                                        controller.dismiss(animated: true)
+                                    })
+                                    firmwarePackageController.modalPresentationStyle = .fullScreen
+                                    
+                                    controller.presentingViewController?.dismiss(animated: true)
+                                    presenting.present(firmwarePackageController, animated: true)
                                 })
                                 preinstallPackageController.modalPresentationStyle = .fullScreen
                                 
@@ -97,6 +103,50 @@ class WhatsNewController : OBControllerWithList {
         ]
         
         let cells: [String : [CellConfiguration]] = [
+            "Emulation" : [
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "On-Screen Controller"),
+                    LabelConfiguration(alignment: .left, color: WhatsNewStatus.added.color, font: .regular(from: .subheadline), text: WhatsNewStatus.added.rawValue),
+                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline),
+                                       text: "Added an all-new on-screen controller for a handful of systems providing a better gameplay experience\n\nGo to Settings to pick between the on-screen controller types")
+                ))
+            ],
+            "Systems" : [
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "Nintendo Switch"),
+                    LabelConfiguration(alignment: .left, color: WhatsNewStatus.added.color, font: .regular(from: .subheadline), text: WhatsNewStatus.added.rawValue),
+                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline), text: "Added JIT-less, performant Nintendo Switch emulation via a forked, modified and open-sourced version of Yuzu")
+                )),
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "PlayStation 3"),
+                    LabelConfiguration(alignment: .left, color: WhatsNewStatus.added.color, font: .regular(from: .subheadline), text: WhatsNewStatus.added.rawValue),
+                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline), text: "Added JIT-less, performant PlayStation 3 emulation via a forked, modified and open-sourced version of RPCS3")
+                )),
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "PlayStation Portable"),
+                    LabelConfiguration(alignment: .left, color: WhatsNewStatus.added.color, font: .regular(from: .subheadline), text: WhatsNewStatus.added.rawValue),
+                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline), text: "Added JIT-less, performant PlayStation Portable emulation via a forked, modified and open-sourced version of PPSSPP")
+                )),
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "PlayStation Vita"),
+                    LabelConfiguration(alignment: .left, color: WhatsNewStatus.added.color, font: .regular(from: .subheadline), text: WhatsNewStatus.added.rawValue),
+                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline), text: "Added JIT-less, performant PlayStation Vita emulation via a forked, modified and open-sourced version of Vita3K")
+                )),
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "Nintendo Wii U"),
+                    LabelConfiguration(alignment: .left, color: WhatsNewStatus.added.color, font: .regular(from: .subheadline), text: WhatsNewStatus.added.rawValue),
+                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline), text: "Added JIT-less, performant Wii U emulation via a forked, modified and open-sourced version of Cemu")
+                )),
+                CellConfiguration(image: WhatsNewStatus.updated.image, labels: (
+                    LabelConfiguration(alignment: .left, color: .label, font: .regular(from: .headline), text: "PlayStation 1"),
+                    LabelConfiguration(alignment: .left, color: WhatsNewStatus.updated.color, font: .regular(from: .subheadline), text: WhatsNewStatus.updated.rawValue),
+                    LabelConfiguration(alignment: .left, color: .secondaryLabel, font: .regular(from: .subheadline),
+                                       text: "Updated the PlayStation 1 emulation system to the latest version of Avocado which include an all-new Metal renderer, PGXP enhancements, upscaling support and more")
+                )),
+            ]
+            
+            
+            /*
             "Application" : [
                 CellConfiguration(image: WhatsNewStatus.changed.image, labels: (
                         LabelConfiguration(alignment: .left,
@@ -164,6 +214,20 @@ class WhatsNewController : OBControllerWithList {
                         LabelConfiguration(alignment: .left,
                                            color: .label,
                                            font: UIFont.regular(from: .headline),
+                                           text: "Nintendo Wii-U"),
+                        LabelConfiguration(alignment: .left,
+                                           color: WhatsNewStatus.added.color,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: WhatsNewStatus.added.rawValue),
+                        LabelConfiguration(alignment: .left,
+                                           color: .secondaryLabel,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: "Added Nintendo Wii-U emulation via Cemu with improvements to the shader compilation and interpreted CPU")
+                    )),
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                        LabelConfiguration(alignment: .left,
+                                           color: .label,
+                                           font: UIFont.regular(from: .headline),
                                            text: "Nintendo Switch"),
                         LabelConfiguration(alignment: .left,
                                            color: WhatsNewStatus.added.color,
@@ -187,6 +251,20 @@ class WhatsNewController : OBControllerWithList {
                                            color: .secondaryLabel,
                                            font: UIFont.regular(from: .subheadline),
                                            text: "Added a fully cached interpreter, PGXP enhancements and a new Metal renderer")
+                    )),
+                CellConfiguration(image: WhatsNewStatus.added.image, labels: (
+                        LabelConfiguration(alignment: .left,
+                                           color: .label,
+                                           font: UIFont.regular(from: .headline),
+                                           text: "PlayStation 3"),
+                        LabelConfiguration(alignment: .left,
+                                           color: WhatsNewStatus.added.color,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: WhatsNewStatus.added.rawValue),
+                        LabelConfiguration(alignment: .left,
+                                           color: .secondaryLabel,
+                                           font: UIFont.regular(from: .subheadline),
+                                           text: "Added PlayStation 3 emulation via RPCS3 with a fully cached interpreter")
                     )),
                 CellConfiguration(image: WhatsNewStatus.added.image, labels: (
                         LabelConfiguration(alignment: .left,
@@ -216,7 +294,7 @@ class WhatsNewController : OBControllerWithList {
                                            font: UIFont.regular(from: .subheadline),
                                            text: "Added Vita support with a fully cached interpreter and significantly improved thumb-stick support")
                     ))
-            ]
+             */
         ]
         
         let configuration: OBControllerWithListConfiguration = OBControllerWithListConfiguration(image: image,

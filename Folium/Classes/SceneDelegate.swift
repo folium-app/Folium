@@ -26,8 +26,10 @@ import Mango
 import Plum
 import Tomato
 
+@preconcurrency import CemuCore
 @preconcurrency import LudaraCore
 @preconcurrency import PPSSPPKit
+@preconcurrency import RPCS3Kit
 import VionBridge
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -38,6 +40,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var authorizationActors = AuthorizationActors()
     private var directoryManager = DirectoryManager()
     
+    private let apricotSystem = CemuEmulator.shared
+    private let bananaSystem = PSPEmulator.shared
     private let cherrySystem = CherrySystem()
     private let cytrusSystem = CytrusSystem()
     private let durianSystem = DurianSystem()
@@ -48,10 +52,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private let mandarineSystem = MandarineSystem()
     private let mangoSystem = MangoSystem()
     private let plumSystem = PlumSystem()
-    private let tomatoSystem = TomatoSystem()
-    
+    private let soursopSystem = RPCS3Emulator.shared
     private let strawberrySystem = LudaraEmulator.shared
-    private let bananaSystem = PSPEmulator.shared
+    private let tomatoSystem = TomatoSystem()
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         Task.detached(priority: .background) {
@@ -72,91 +75,54 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
         
-        func initializePaths() {
-            if let url = Bundle.main.url(forResource: "prod", withExtension: "keys", subdirectory: "system_files/nintendoswitch") {
-                let to = URL.documentsDirectory.appending(component: "Strawberry").appending(component: "keys").appending(component: "prod.keys")
-                if !FileManager.default.fileExists(atPath: to.path) {
-                    do {
-                        try FileManager.default.copyItem(at: url, to: to)
-                    } catch {
-                        print(#file, #function, #line, error, error.localizedDescription)
-                    }
-                }
-            }
-        }
-        
-        do {
-            initializePaths()
-            let strawberryDirectoryURL = URL.documentsDirectory.appending(component: "Strawberry")
-            try strawberrySystem.initialize(rootURL: strawberryDirectoryURL)
-            print("reload keys, ", strawberrySystem.reloadKeys())
-            
-            
-            let bananaDirectoryURL = URL.documentsDirectory.appending(component: "Banana")
-            
-            let configuration = PSPConfiguration()
-            configuration.memoryStickURL = bananaDirectoryURL
-            configuration.setURL(bananaDirectoryURL.appending(component: "cache"), for: .cache)
-            configuration.setURL(bananaDirectoryURL.appending(component: "cheats"), for: .cheats)
-            configuration.setURL(bananaDirectoryURL.appending(component: "games"), for: .games)
-            configuration.setURL(bananaDirectoryURL.appending(component: "homebrew"), for: .homebrew)
-            configuration.setURL(bananaDirectoryURL.appending(component: "overlays"), for: .overlays)
-            configuration.setURL(bananaDirectoryURL.appending(component: "plugins"), for: .plugins)
-            configuration.setURL(bananaDirectoryURL.appending(component: "save_states"), for: .saveStates)
-            configuration.setURL(bananaDirectoryURL.appending(component: "saves"), for: .saves)
-            configuration.setURL(bananaDirectoryURL.appending(component: "settings"), for: .settings)
-            configuration.setURL(bananaDirectoryURL.appending(component: "shaders"), for: .shaders)
-            configuration.setURL(bananaDirectoryURL.appending(component: "system_data"), for: .systemFiles)
-            configuration.setURL(bananaDirectoryURL.appending(component: "textures"), for: .textures)
-            
-            try bananaSystem.setUp(with: configuration)
-        } catch {
-            print(#file, #function, #line, error, error.localizedDescription)
-        }
-        
-        initialize_folders(std.string(URL.documentsDirectory.appending(component: "Fig").path))
-        extractAndCopyResourcesFolder()
-        
         if !userDefaults.bool(forKey: "folium.2.6.6.resetAllSettings"), let bundleIdentifier = Bundle.main.bundleIdentifier {
             userDefaults.removePersistentDomain(forName: bundleIdentifier)
             userDefaults.set(true, forKey: "folium.2.6.6.resetAllSettings")
         }
         
-        guard let windowScene = scene as? UIWindowScene else {
-            return
-        }
-        
-        let gamePopulationManager = GamePopulationManager(cherrySystem, cytrusSystem, durianSystem, grapeSystem,
-                                                          guavaSystem, kiwiSystem, lycheeSystem, mandarineSystem,
-                                                          mangoSystem, plumSystem, tomatoSystem, strawberrySystem, bananaSystem)
-        let onboardingFlow = OnboardingFlow(authorizationActors, directoryManager, gamePopulationManager)
-        
-        window = UIWindow(windowScene: windowScene)
-        guard let window else {
-            return
-        }
-        
-        let onboardingComplete: Bool = userDefaults.bool(forKey: "folium.onboardingComplete")
-        
-        window.rootViewController = if onboardingComplete {
-            TabController(directoryManager: directoryManager, gamePopulationManager: gamePopulationManager)
-        } else {
-            FoliumOnboardingController(window.rootViewController ?? UIViewController(), { controller in
-                await onboardingFlow.cameraAuthorization(controller)
-            })
-        }
-        
-        window.tintColor = .systemIndigo
-        window.makeKeyAndVisible()
-        
         _ = Task {
             do {
                 try await directoryManager.initializeSystemDirectoriesForInitialLaunch()
+                
+                transferApricotKeysToKeysFolder()
+                transferStrawberryKeysToKeysFolder()
+                
+                do {
+                    try apricotSystem.initializeFolders(at: URL.documentsDirectory.appending(component: "Apricot"))
+                    
+                    let bananaDirectoryURL = URL.documentsDirectory.appending(component: "Banana")
+                    
+                    let configuration = PSPConfiguration()
+                    configuration.memoryStickURL = bananaDirectoryURL
+                    configuration.setURL(bananaDirectoryURL.appending(component: "cache"), for: .cache)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "cheats"), for: .cheats)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "games"), for: .games)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "homebrew"), for: .homebrew)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "overlays"), for: .overlays)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "plugins"), for: .plugins)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "save_states"), for: .saveStates)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "saves"), for: .saves)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "settings"), for: .settings)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "shaders"), for: .shaders)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "system_data"), for: .systemFiles)
+                    configuration.setURL(bananaDirectoryURL.appending(component: "textures"), for: .textures)
+                    
+                    try bananaSystem.setUp(with: configuration)
+                    
+                    try strawberrySystem.initialize(rootURL: URL.documentsDirectory.appending(component: "Strawberry"))
+                    strawberrySystem.reloadKeys()
+                } catch {
+                    print(#file, #function, #line, error, error.localizedDescription)
+                }
+                
+                initialize_folders(std.string(URL.documentsDirectory.appending(component: "Fig").path))
+                extractAndCopyResourcesFolder()
                 
                 await cherrySystem.initializePaths()
                 await cherrySystem.initializeSystem()
                 
                 await cytrusSystem.initializeLogging()
+                await cytrusSystem.initializePaths()
                 await setSettingsForCytrus()
                 
                 await durianSystem.initializePaths()
@@ -194,21 +160,50 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 
                 try await directoryManager.scanSystemDirectoriesForInitialLaunch()
                 
-                let session: AVAudioSession = AVAudioSession.sharedInstance()
-                DispatchQueue.global(qos: .background).async {
-                    do {
-                        try session.setCategory(.playback, options: [.mixWithOthers])
-                        try session.setActive(true)
-                    } catch {
-                        print(error, error.localizedDescription)
-                    }
+                guard let windowScene = scene as? UIWindowScene else {
+                    return
                 }
+                
+                let gamePopulationManager = GamePopulationManager(apricotSystem,
+                                                                  bananaSystem,
+                                                                  cherrySystem,
+                                                                  cytrusSystem,
+                                                                  durianSystem,
+                                                                  grapeSystem,
+                                                                  guavaSystem,
+                                                                  kiwiSystem,
+                                                                  lycheeSystem,
+                                                                  mandarineSystem,
+                                                                  mangoSystem,
+                                                                  plumSystem,
+                                                                  soursopSystem,
+                                                                  strawberrySystem,
+                                                                  tomatoSystem)
+                let onboardingFlow = OnboardingFlow(authorizationActors, directoryManager, gamePopulationManager)
+                
+                window = UIWindow(windowScene: windowScene)
+                guard let window else {
+                    return
+                }
+                
+                let onboardingComplete: Bool = userDefaults.bool(forKey: "folium.onboardingComplete")
+                
+                window.rootViewController = if onboardingComplete {
+                    TabController(directoryManager: directoryManager, gamePopulationManager: gamePopulationManager)
+                } else {
+                    FoliumOnboardingController(window.rootViewController ?? UIViewController(), { controller in
+                        await onboardingFlow.cameraAuthorization(controller)
+                    })
+                }
+                
+                window.tintColor = .systemIndigo
+                window.makeKeyAndVisible()
+                
+                initializeUserDefaultsWithDefaultValues()
             } catch {
                 print(error.localizedDescription)
             }
         }
-        
-        initializeUserDefaultsWithDefaultValues()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
@@ -426,7 +421,15 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         ]
         
         let applicationDefaultValues : [String : Any] = [
-            "defaultSystemForLibrary" : 2
+            "defaultSystemForLibrary" : 2,
+            
+            "apricotExperimentalController" : 0,
+            "bananaExperimentalController" : 0,
+            "cherryExperimentalController" : 0,
+            "cytrusExperimentalController" : 0,
+            "mandarineExperimentalController" : 0,
+            "strawberryExperimentalController" : 0,
+            "tomatoExperimentalController" : 0
         ]
         
         for (system, defaultValues) in systemsWithDefaultValues {

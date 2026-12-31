@@ -17,6 +17,8 @@ enum SettingSection : String, Hashable, Sendable {
          soundGeneral,
          systemGeneral
     
+    case emulationController
+    
     case graphicsResolution
     
     case durianGraphicsBackgroundLayers,
@@ -38,6 +40,9 @@ enum SettingSection : String, Hashable, Sendable {
         case .coreGeneral,
                 .debuggingGeneral:
             "Core"
+            
+        case .emulationController:
+            "Emulation"
             
         case .filesystemGeneral:
             "Filesystem"
@@ -73,6 +78,9 @@ enum SettingSection : String, Hashable, Sendable {
                 .soundGeneral,
                 .systemGeneral:
             "General"
+            
+        case .emulationController:
+            "Controller"
             
         case .graphicsResolution:
             "Resolution"

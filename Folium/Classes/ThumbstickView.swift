@@ -80,7 +80,7 @@ class ThumbstickView : UIView {
 
         let imageView: UIImageView = UIImageView(image: UIImage(systemName: "app.background.dotted"))
         imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.tintColor = .secondarySystemBackground
+        imageView.tintColor = .tertiarySystemBackground.withAlphaComponent(1 / 3)
         addSubview(imageView)
 
         // Pinned to the view rather than the safe area so the artwork always matches

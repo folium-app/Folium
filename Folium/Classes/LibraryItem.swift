@@ -20,11 +20,36 @@ import Mango
 import Plum
 import Tomato
 
+@preconcurrency import CemuCore
 @preconcurrency import LudaraCore
 @preconcurrency import PPSSPPKit
+@preconcurrency import RPCS3Kit
 import VionBridge
 
-struct FileDetails : Hashable & Identifiable & Sendable {
+
+nonisolated struct CemuGameSnapshot : Sendable {
+    let titleID: UInt64
+    let titleIDString: String
+    let name: String
+    let fileURL: URL
+    let region: CemuGameRegion
+    let version: UInt
+    let hasUpdate: Bool
+    let hasDLC: Bool
+
+    init(_ game: CemuGame) {
+        titleID = game.titleID
+        titleIDString = game.titleIDString
+        name = game.name
+        fileURL = game.fileURL
+        region = game.region
+        version = game.version
+        hasUpdate = game.hasUpdate
+        hasDLC = game.hasDLC
+    }
+}
+
+nonisolated struct FileDetails : Hashable & Identifiable & Sendable {
     let id = UUID()
     
     let fileExtension,
@@ -75,13 +100,13 @@ struct FileDetails : Hashable & Identifiable & Sendable {
     var lowercasedFileNameWithoutSpaces: String { fileNameWithoutSpaces.lowercased() }
 }
 
-struct GameDetails : Hashable & Identifiable & Sendable {
+nonisolated struct GameDetails : Hashable & Identifiable & Sendable {
     let id = UUID()
     
     var boxartData: Data? // Cytrus
     var boxartPath: String?
     var cgImage: CGImage?
-    var title: String
+    var title, secondaryTitle: String
     
     func hash(into hasher: inout Hasher) {
         hasher.combine(id)
@@ -91,17 +116,18 @@ struct GameDetails : Hashable & Identifiable & Sendable {
         lhs.id == rhs.id
     }
     
-    init(boxartData: Data? = nil, boxartPath: String? = nil, cgImage: CGImage? = nil, title: String) {
+    init(boxartData: Data? = nil, boxartPath: String? = nil, cgImage: CGImage? = nil, title: String, secondaryTitle: String) {
         self.boxartData = boxartData
         self.boxartPath = boxartPath
         self.cgImage = cgImage
         self.title = title
+        self.secondaryTitle = secondaryTitle
     }
     
     var prefix: String { title.prefix(1).uppercased() }
 }
 
-struct ApplicationEntryDetails : Hashable & Identifiable & Sendable {
+nonisolated struct ApplicationEntryDetails : Hashable & Identifiable & Sendable {
     let id = UUID()
     
     let applicationVersion,
@@ -148,20 +174,22 @@ struct ApplicationEntryDetails : Hashable & Identifiable & Sendable {
     var prefix: String { title.prefix(1).uppercased() }
 }
 
-struct CherryItem : Comparable, Hashable & Identifiable & Sendable {
+nonisolated struct ApricotItem : Comparable, Hashable & Identifiable & Sendable {
     let id = UUID()
     
     let fileDetails: FileDetails
     let gameDetails: GameDetails
     
-    let actorSystem: CherrySystem
+    let game: CemuGame
+    
+    let actorSystem: CemuEmulator
     let system: System
     
     func hash(into hasher: inout Hasher) {
         hasher.combine(id)
     }
     
-    static func == (lhs: borrowing CherryItem, rhs: borrowing CherryItem) -> Bool {
+    static func == (lhs: borrowing ApricotItem, rhs: borrowing ApricotItem) -> Bool {
         lhs.id == rhs.id
     }
     
@@ -169,334 +197,16 @@ struct CherryItem : Comparable, Hashable & Identifiable & Sendable {
         lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
     }
     
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: CherrySystem, system: System) {
+    init(fileDetails: FileDetails, gameDetails: GameDetails, game: CemuGame, actorSystem: CemuEmulator, system: System) {
         self.fileDetails = fileDetails
         self.gameDetails = gameDetails
+        self.game = game
         self.actorSystem = actorSystem
         self.system = system
     }
 }
 
-struct CytrusItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    var gameDetails: GameDetails
-    
-    let actorSystem: CytrusSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing CytrusItem, rhs: borrowing CytrusItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: CytrusSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct DurianItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: DurianSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing DurianItem, rhs: borrowing DurianItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: DurianSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct GrapeItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: GrapeSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing GrapeItem, rhs: borrowing GrapeItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: GrapeSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct GuavaItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: GuavaSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing GuavaItem, rhs: borrowing GuavaItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: GuavaSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct KiwiItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: KiwiSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing KiwiItem, rhs: borrowing KiwiItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: KiwiSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct LycheeItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: LycheeSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing LycheeItem, rhs: borrowing LycheeItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: LycheeSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct MandarineItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    var fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: MandarineSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing MandarineItem, rhs: borrowing MandarineItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: MandarineSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct MangoItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: MangoSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing MangoItem, rhs: borrowing MangoItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: MangoSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct PlumItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: PlumSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing PlumItem, rhs: borrowing PlumItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: PlumSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct TomatoItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: TomatoSystem
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing TomatoItem, rhs: borrowing TomatoItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: TomatoSystem, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct StrawberryItem : Comparable, Hashable & Identifiable & Sendable {
-    let id = UUID()
-    
-    let fileDetails: FileDetails
-    let gameDetails: GameDetails
-    
-    let actorSystem: LudaraEmulator
-    let system: System
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-    
-    static func == (lhs: borrowing StrawberryItem, rhs: borrowing StrawberryItem) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
-    }
-    
-    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: LudaraEmulator, system: System) {
-        self.fileDetails = fileDetails
-        self.gameDetails = gameDetails
-        self.actorSystem = actorSystem
-        self.system = system
-    }
-}
-
-struct BananaItem : Comparable, Hashable & Identifiable & Sendable {
+nonisolated struct BananaItem : Comparable, Hashable & Identifiable & Sendable {
     let id = UUID()
     
     let fileDetails: FileDetails
@@ -525,7 +235,94 @@ struct BananaItem : Comparable, Hashable & Identifiable & Sendable {
     }
 }
 
-struct FigItem : Comparable, Hashable & Identifiable & Sendable {
+nonisolated struct CherryItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: CherrySystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing CherryItem, rhs: borrowing CherryItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: CherrySystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct CytrusItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    var gameDetails: GameDetails
+    
+    let actorSystem: CytrusSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing CytrusItem, rhs: borrowing CytrusItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: CytrusSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct DurianItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: DurianSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing DurianItem, rhs: borrowing DurianItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: DurianSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct FigItem : Comparable, Hashable & Identifiable & Sendable {
     let id = UUID()
     
     let applicationEntryDetails: ApplicationEntryDetails
@@ -550,15 +347,315 @@ struct FigItem : Comparable, Hashable & Identifiable & Sendable {
     }
 }
 
-enum LibraryItem : Hashable & Identifiable & Sendable {
+nonisolated struct GrapeItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: GrapeSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing GrapeItem, rhs: borrowing GrapeItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: GrapeSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct GuavaItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: GuavaSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing GuavaItem, rhs: borrowing GuavaItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: GuavaSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct KiwiItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: KiwiSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing KiwiItem, rhs: borrowing KiwiItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: KiwiSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct LycheeItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: LycheeSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing LycheeItem, rhs: borrowing LycheeItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: LycheeSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct MandarineItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    var fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: MandarineSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing MandarineItem, rhs: borrowing MandarineItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: MandarineSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct MangoItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: MangoSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing MangoItem, rhs: borrowing MangoItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: MangoSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct PlumItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: PlumSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing PlumItem, rhs: borrowing PlumItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: PlumSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct TomatoItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: TomatoSystem
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing TomatoItem, rhs: borrowing TomatoItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: TomatoSystem, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated struct SoursopItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    var fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let game: RPCS3Game
+    
+    let actorSystem: RPCS3Emulator
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing SoursopItem, rhs: borrowing SoursopItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, game: RPCS3Game, actorSystem: RPCS3Emulator, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.game = game
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+
+nonisolated struct StrawberryItem : Comparable, Hashable & Identifiable & Sendable {
+    let id = UUID()
+    
+    let fileDetails: FileDetails
+    let gameDetails: GameDetails
+    
+    let actorSystem: LudaraEmulator
+    let system: System
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    static func == (lhs: borrowing StrawberryItem, rhs: borrowing StrawberryItem) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.gameDetails.title.localizedCaseInsensitiveCompare(rhs.gameDetails.title) == .orderedAscending
+    }
+    
+    init(fileDetails: FileDetails, gameDetails: GameDetails, actorSystem: LudaraEmulator, system: System) {
+        self.fileDetails = fileDetails
+        self.gameDetails = gameDetails
+        self.actorSystem = actorSystem
+        self.system = system
+    }
+}
+
+nonisolated enum LibraryItem : Hashable & Identifiable & Sendable {
     var id: String {
         switch self {
+        case .apricot(let item):
+            item.gameDetails.id.uuidString
+        case .banana(let item):
+            item.gameDetails.id.uuidString
         case .cherry(let item):
             item.gameDetails.id.uuidString
         case .cytrus(let item):
             item.gameDetails.id.uuidString
         case .durian(let item):
             item.gameDetails.id.uuidString
+        case .fig(let item):
+            item.applicationEntryDetails.id.uuidString
         case .grape(let item):
             item.gameDetails.id.uuidString
         case .guava(let item):
@@ -573,14 +670,12 @@ enum LibraryItem : Hashable & Identifiable & Sendable {
             item.gameDetails.id.uuidString
         case .plum(let item):
             item.gameDetails.id.uuidString
-        case .tomato(let item):
+        case .soursop(let item):
             item.gameDetails.id.uuidString
         case .strawberry(let item):
             item.gameDetails.id.uuidString
-        case .banana(let item):
+        case .tomato(let item):
             item.gameDetails.id.uuidString
-        case .fig(let item):
-            item.applicationEntryDetails.id.uuidString
         }
     }
     
@@ -592,9 +687,12 @@ enum LibraryItem : Hashable & Identifiable & Sendable {
         lhs.id == rhs.id
     }
     
+    case apricot(ApricotItem)
+    case banana(BananaItem)
     case cherry(CherryItem)
     case cytrus(CytrusItem)
     case durian(DurianItem)
+    case fig(FigItem)
     case grape(GrapeItem)
     case guava(GuavaItem)
     case kiwi(KiwiItem)
@@ -602,8 +700,7 @@ enum LibraryItem : Hashable & Identifiable & Sendable {
     case mandarine(MandarineItem)
     case mango(MangoItem)
     case plum(PlumItem)
-    case tomato(TomatoItem)
+    case soursop(SoursopItem)
     case strawberry(StrawberryItem)
-    case banana(BananaItem)
-    case fig(FigItem)
+    case tomato(TomatoItem)
 }

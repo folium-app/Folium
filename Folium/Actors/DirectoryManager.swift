@@ -17,6 +17,30 @@ actor DirectoryManager {
     
     func initializeSystemDirectoriesForInitialLaunch() async throws {
         let subfoldersForSystems: [System : [String : [String : SystemFile]]] = [
+            .apricot : [
+                "artworks" : [:],
+                "controllerProfiles" : [:],
+                "gameProfiles" : [:],
+                "games" : [:],
+                "graphicPacks" : [:],
+                "memorySearcher" : [:],
+                "mlc01" : [:]
+            ],
+            .banana : [
+                "artworks" : [:],
+                "cache" : [:],
+                "cheats" : [:],
+                "games" : [:],
+                "homebrew" : [:],
+                "overlays" : [:],
+                "plugins" : [:],
+                "save_states" : [:],
+                "saves" : [:],
+                "settings" : [:],
+                "shaders" : [:],
+                "system_data" : [:],
+                "textures" : [:],
+            ],
             .cherry: [
                 "artworks" : [:],
                 "debugger" : [:],
@@ -67,6 +91,16 @@ actor DirectoryManager {
                 "save_states" : [:],
                 "screenshots" : [:],
                 "system_data" : [:]
+            ],
+            .fig : [
+                "artworks" : [:],
+                "cache" : [:],
+                "config" : [:],
+                "fs" : [:],
+                "log" : [:],
+                "patch" : [:],
+                "shared" : [:],
+                "static_assets" : [:]
             ],
             .grape : [
                 "artworks" : [:],
@@ -171,6 +205,43 @@ actor DirectoryManager {
                 "artworks" : [:],
                 "games" : [:]
             ],
+            .soursop : [
+                "artworks" : [:],
+                "custom_configs" : [:],
+                "dev_bdvd" : [:],
+                "dev_flash" : [:],
+                "dev_flash2" : [:],
+                "dev_flash3" : [:],
+                "dev_hdd0" : [:],
+                "dev_hdd1" : [:],
+                "dev_usb000" : [:],
+                "games" : [:],
+                "icons" : [:],
+                "input_configs" : [:],
+                "patches" : [:],
+                "savestates" : [:],
+            ],
+            .strawberry : [
+                "artworks" : [:],
+                "amiibo" : [:],
+                "cache" : [:],
+                "config" : [:],
+                "crash_dumps" : [:],
+                "dump" : [:],
+                "games" : [:],
+                "icons" : [:],
+                "keys" : [:],
+                "load" : [:],
+                "log" : [:],
+                "nand" : [:],
+                "play_time" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "sdmc" : [:],
+                "shader" : [:],
+                "states" : [:],
+                "tas" : [:],
+            ],
             .tomato : [
                 "artworks" : [:],
                 "debugger" : [:],
@@ -187,36 +258,6 @@ actor DirectoryManager {
                                                 priority: .required,
                                                 system: .tomato)
                 ]
-            ],
-            .strawberry : [
-                "artworks" : [:],
-                "games" : [:],
-                "keys" : [:]
-            ],
-            .banana : [
-                "artworks" : [:],
-                "cache" : [:],
-                "cheats" : [:],
-                "games" : [:],
-                "homebrew" : [:],
-                "overlays" : [:],
-                "plugins" : [:],
-                "save_states" : [:],
-                "saves" : [:],
-                "settings" : [:],
-                "shaders" : [:],
-                "system_data" : [:],
-                "textures" : [:],
-            ],
-            .fig : [
-                "artworks" : [:],
-                "cache" : [:],
-                "config" : [:],
-                "fs" : [:],
-                "log" : [:],
-                "patch" : [:],
-                "shared" : [:],
-                "static_assets" : [:]
             ]
         ]
         
@@ -242,6 +283,30 @@ actor DirectoryManager {
         }
         
         let subfoldersForSystems: [System : [String : [String : SystemFile]]] = [
+            .apricot : [
+                "artworks" : [:],
+                "controllerProfiles" : [:],
+                "gameProfiles" : [:],
+                "games" : [:],
+                "graphicPacks" : [:],
+                "memorySearcher" : [:],
+                "mlc01" : [:]
+            ],
+            .banana : [
+                "artworks" : [:],
+                "cache" : [:],
+                "cheats" : [:],
+                "games" : [:],
+                "homebrew" : [:],
+                "overlays" : [:],
+                "plugins" : [:],
+                "save_states" : [:],
+                "saves" : [:],
+                "settings" : [:],
+                "shaders" : [:],
+                "system_data" : [:],
+                "textures" : [:],
+            ],
             .cherry: [
                 "artworks" : [:],
                 "debugger" : [:],
@@ -292,6 +357,16 @@ actor DirectoryManager {
                 "save_states" : [:],
                 "screenshots" : [:],
                 "system_data" : [:]
+            ],
+            .fig : [
+                "artworks" : [:],
+                "cache" : [:],
+                "config" : [:],
+                "fs" : [:],
+                "log" : [:],
+                "patch" : [:],
+                "shared" : [:],
+                "static_assets" : [:]
             ],
             .grape : [
                 "artworks" : [:],
@@ -396,6 +471,43 @@ actor DirectoryManager {
                 "artworks" : [:],
                 "games" : [:]
             ],
+            .soursop : [
+                "artworks" : [:],
+                "custom_configs" : [:],
+                "dev_bdvd" : [:],
+                "dev_flash" : [:],
+                "dev_flash2" : [:],
+                "dev_flash3" : [:],
+                "dev_hdd0" : [:],
+                "dev_hdd1" : [:],
+                "dev_usb000" : [:],
+                "games" : [:],
+                "icons" : [:],
+                "input_configs" : [:],
+                "patches" : [:],
+                "savestates" : [:],
+            ],
+            .strawberry : [
+                "artworks" : [:],
+                "amiibo" : [:],
+                "cache" : [:],
+                "config" : [:],
+                "crash_dumps" : [:],
+                "dump" : [:],
+                "games" : [:],
+                "icons" : [:],
+                "keys" : [:],
+                "load" : [:],
+                "log" : [:],
+                "nand" : [:],
+                "play_time" : [:],
+                "save_states" : [:],
+                "screenshots" : [:],
+                "sdmc" : [:],
+                "shader" : [:],
+                "states" : [:],
+                "tas" : [:],
+            ],
             .tomato : [
                 "artworks" : [:],
                 "debugger" : [:],
@@ -412,36 +524,6 @@ actor DirectoryManager {
                                                 priority: .required,
                                                 system: .tomato)
                 ]
-            ],
-            .strawberry : [
-                "artworks" : [:],
-                "games" : [:],
-                "keys" : [:]
-            ],
-            .banana : [
-                "artworks" : [:],
-                "cache" : [:],
-                "cheats" : [:],
-                "games" : [:],
-                "homebrew" : [:],
-                "overlays" : [:],
-                "plugins" : [:],
-                "save_states" : [:],
-                "saves" : [:],
-                "settings" : [:],
-                "shaders" : [:],
-                "system_data" : [:],
-                "textures" : [:],
-            ],
-            .fig : [
-                "artworks" : [:],
-                "cache" : [:],
-                "config" : [:],
-                "fs" : [:],
-                "log" : [:],
-                "patch" : [:],
-                "shared" : [:],
-                "static_assets" : [:]
             ]
         ]
         
@@ -471,7 +553,7 @@ actor DirectoryManager {
         for (key, value) in replacementSubfolderNames {
             let oldDirectoryURL = systemDirectoryURL.appending(component: key)
             
-            if fileManager.fileExists(atPath: oldDirectoryURL.path) {
+            if fileManager.fileExists(atPath: oldDirectoryURL.path) && !fileManager.fileExists(atPath: systemDirectoryURL.appending(component: value).path) {
                 try fileManager.moveItem(at: oldDirectoryURL, to: systemDirectoryURL.appending(component: value))
             }
         }

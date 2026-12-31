@@ -1,15 +1,6 @@
 {
-  "originHash" : "e11512a05b84efa58562710e23e675adbea3191ec2923deef40f1de51f255d04",
+  "originHash" : "26609a8d037c366691c0b95fb7bf3fcdcbfb852fe7c7bd7385334290f4c26eed",
   "pins" : [
-    {
-      "identity" : "antiquekit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/jarrodnorwell/AntiqueKit",
-      "state" : {
-        "branch" : "main",
-        "revision" : "bdb7cc388bc78133e9a0a8ddcc1e788ba4a3aabd"
-      }
-    },
     {
       "identity" : "openssl",
       "kind" : "remoteSourceControl",

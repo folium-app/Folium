@@ -26,12 +26,18 @@ final class SettingsController : UICollectionViewController {
                 let snapshot: SettingsSnapshot? = switch selectedSnapshot {
                 case .application:
                     applicationSnapshot
+                case .apricot:
+                    nil
+                case .banana:
+                    nil
                 case .cherry:
                     nil
                 case .cytrus:
                     nil
                 case .durian:
                     durianSnapshot
+                case .fig:
+                    nil
                 case .grape:
                     grapeSnapshot
                 case .guava:
@@ -46,13 +52,11 @@ final class SettingsController : UICollectionViewController {
                     nil
                 case .plum:
                     nil
-                case .tomato:
+                case .soursop:
                     nil
                 case .strawberry:
                     nil
-                case .banana:
-                    nil
-                case .fig:
+                case .tomato:
                     nil
                 }
                 
@@ -118,6 +122,9 @@ final class SettingsController : UICollectionViewController {
                 UIAction(title: "Nintendo Switch", attributes: .disabled) { action in
                     self.selectedSnapshot = .strawberry
                 },
+                UIAction(title: "Nintendo Wii", attributes: .disabled) { action in
+                    self.selectedSnapshot = .apricot
+                },
                 UIAction(title: "Super Nintendo Entertainment System", attributes: .disabled) { action in
                     self.selectedSnapshot = .lychee
                 }
@@ -130,6 +137,9 @@ final class SettingsController : UICollectionViewController {
             UIMenu(title: "Sony", image: UIImage(systemName: "cpu"), children: [
                 UIAction(title: "PlayStation 1") { action in
                     self.selectedSnapshot = .mandarine
+                },
+                UIAction(title: "PlayStation 3") { action in
+                    self.selectedSnapshot = .soursop
                 },
                 UIAction(title: "PlayStation Portable", attributes: .disabled) { action in
                     self.selectedSnapshot = .banana
@@ -264,7 +274,7 @@ final class SettingsController : UICollectionViewController {
                 if let result = notification.object as? Bool {
                     Task {
                         if let dataSource = await self.dataSource {
-                            if case .tap(var setting) = await dataSource.itemIdentifier(for: IndexPath(item: 0, section: 0)) {
+                            if case .tap(let setting) = await dataSource.itemIdentifier(for: IndexPath(item: 0, section: 0)) {
                                 await self.update(setting: setting, newValue: result, indexPath: IndexPath(item: 0, section: 0))
                             }
                         }
@@ -288,7 +298,8 @@ extension SettingsController {
         
         generateSnapshot(for: &applicationSnapshot, with: [
             .premiumExtraFeatures,
-            .applicationGeneral
+            .applicationGeneral,
+            .emulationController
         ], type: ApplicationSettingsItems.self)
         self.applicationSnapshot = applicationSnapshot
         

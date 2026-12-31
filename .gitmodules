@@ -41,3 +41,9 @@
 [submodule "externals/Ludara"]
 	path = externals/Ludara
 	url = https://github.com/ludara-emu/Ludara
+[submodule "externals/RPCS3"]
+	path = externals/RPCS3
+	url = https://github.com/jarrodnorwell/rpcs3
+[submodule "externals/Cemu"]
+	path = externals/Cemu
+	url = https://github.com/jarrodnorwell/cemu

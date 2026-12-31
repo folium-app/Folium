@@ -9,9 +9,12 @@ import UniformTypeIdentifiers
 
 enum SelectedSnapshot : Int {
     case application,
+         apricot,
+         banana,
          cherry,
          cytrus,
          durian,
+         fig,
          grape,
          guava,
          kiwi,
@@ -19,41 +22,44 @@ enum SelectedSnapshot : Int {
          mandarine,
          mango,
          plum,
-         tomato,
+         soursop,
          strawberry,
-         banana,
-         fig
+         tomato
     
     static func from(integer: Int) -> SelectedSnapshot? {
         switch integer {
         case 0:
-            SelectedSnapshot.cherry
+            SelectedSnapshot.apricot
         case 1:
-            SelectedSnapshot.cytrus
-        case 2:
-            SelectedSnapshot.durian
-        case 3:
-            SelectedSnapshot.grape
-        case 4:
-            SelectedSnapshot.guava
-        case 5:
-            SelectedSnapshot.kiwi
-        case 6:
-            SelectedSnapshot.lychee
-        case 7:
-            SelectedSnapshot.mandarine
-        case 8:
-            SelectedSnapshot.mango
-        case 9:
-            SelectedSnapshot.plum
-        case 10:
-            SelectedSnapshot.tomato
-        case 11:
-            SelectedSnapshot.strawberry
-        case 12:
             SelectedSnapshot.banana
-        case 13:
+        case 2:
+            SelectedSnapshot.cherry
+        case 3:
+            SelectedSnapshot.cytrus
+        case 4:
+            SelectedSnapshot.durian
+        case 5:
             SelectedSnapshot.fig
+        case 6:
+            SelectedSnapshot.grape
+        case 7:
+            SelectedSnapshot.guava
+        case 8:
+            SelectedSnapshot.kiwi
+        case 9:
+            SelectedSnapshot.lychee
+        case 10:
+            SelectedSnapshot.mandarine
+        case 11:
+            SelectedSnapshot.mango
+        case 12:
+            SelectedSnapshot.plum
+        case 13:
+            SelectedSnapshot.soursop
+        case 14:
+            SelectedSnapshot.strawberry
+        case 15:
+            SelectedSnapshot.tomato
         default:
             nil
         }
@@ -63,12 +69,18 @@ enum SelectedSnapshot : Int {
         switch self {
         case .application:
             "Application"
+        case .apricot:
+            "Apricot"
+        case .banana:
+            "Banana"
         case .cherry:
             "Cherry"
         case .cytrus:
             "Cytrus"
         case .durian:
             "Durian"
+        case .fig:
+            "Fig"
         case .grape:
             "Grape"
         case .guava:
@@ -83,14 +95,12 @@ enum SelectedSnapshot : Int {
             "Mango"
         case .plum:
             "Plum"
-        case .tomato:
-            "Tomato"
+        case .soursop:
+            "Soursop"
         case .strawberry:
             "Strawberry"
-        case .banana:
-            "Banana"
-        case .fig:
-            "Fig"
+        case .tomato:
+            "Tomato"
         }
     }
     
@@ -98,12 +108,18 @@ enum SelectedSnapshot : Int {
         switch self {
         case .application:
             nil
+        case .apricot:
+            System.apricot
+        case .banana:
+            System.banana
         case .cherry:
             System.cherry
         case .cytrus:
             System.cytrus
         case .durian:
             System.durian
+        case .fig:
+            System.fig
         case .grape:
             System.grape
         case .guava:
@@ -118,14 +134,12 @@ enum SelectedSnapshot : Int {
             System.mango
         case .plum:
             System.plum
-        case .tomato:
-            System.tomato
+        case .soursop:
+            System.soursop
         case .strawberry:
             System.strawberry
-        case .banana:
-            System.banana
-        case .fig:
-            System.fig
+        case .tomato:
+            System.tomato
         }
     }
     
@@ -133,12 +147,18 @@ enum SelectedSnapshot : Int {
         switch self {
         case .application:
             []
+        case .apricot:
+            Array<UTType>.apricot
+        case .banana:
+            Array<UTType>.banana
         case .cherry:
             Array<UTType>.cherry
         case .cytrus:
             Array<UTType>.cytrus
         case .durian:
             Array<UTType>.durian
+        case .fig:
+            Array<UTType>.fig
         case .grape:
             Array<UTType>.grape
         case .guava:
@@ -153,14 +173,12 @@ enum SelectedSnapshot : Int {
             Array<UTType>.mango
         case .plum:
             Array<UTType>.plum
-        case .tomato:
-            Array<UTType>.tomato
+        case .soursop:
+            Array<UTType>.soursop
         case .strawberry:
             Array<UTType>.strawberry
-        case .banana:
-            Array<UTType>.banana
-        case .fig:
-            Array<UTType>.fig
+        case .tomato:
+            Array<UTType>.tomato
         }
     }
     

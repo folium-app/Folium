@@ -28,13 +28,8 @@
 		E67F6C4630D9677300E451A9 /* libPlum.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E6016A1D303FE0EA006F3A06 /* libPlum.a */; };
 		E67F6C4730D9677300E451A9 /* libTomato.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E655CB7A2FE73488003DCE2B /* libTomato.a */; };
 		E67F6C4930D9677A00E451A9 /* libresolv.9.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = E6F49CDE2FF6CB7D0085C59B /* libresolv.9.tbd */; };
-		E67F6C4C30D967E800E451A9 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C4B30D967E800E451A9 /* AntiqueKit */; };
-		E67F6C4E30D967E800E451A9 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C4D30D967E800E451A9 /* ColourKit */; };
-		E67F6C5030D967E800E451A9 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C4F30D967E800E451A9 /* ConstraintKit */; };
-		E67F6C5230D967E800E451A9 /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C5130D967E800E451A9 /* ExtensionsKit */; };
-		E67F6C5430D967E800E451A9 /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C5330D967E800E451A9 /* FontKit */; };
-		E67F6C5630D967E800E451A9 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C5530D967E800E451A9 /* OnboardingKit */; };
-		E67F6C5830D967E800E451A9 /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67F6C5730D967E800E451A9 /* SettingsKit */; };
+		E6898D9A30E59DE400A21263 /* CemuCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E6898D6B30E59DD500A21263 /* CemuCore.framework */; };
+		E6898D9B30E59DE400A21263 /* CemuCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E6898D6B30E59DD500A21263 /* CemuCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		E69B4B5930D96BBA0086F367 /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A482FE6ACA10055FA9D /* AntiqueKit */; };
 		E69B4B5A30D96BBA0086F367 /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A4A2FE6ACA10055FA9D /* ColourKit */; };
 		E69B4B5B30D96BBA0086F367 /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6979A4C2FE6ACA10055FA9D /* ConstraintKit */; };
@@ -79,6 +74,16 @@
 		E69E5FDD30506AAA00672845 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
 		E69E5FFA30508B9100672845 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
 		E69E601D3050A8EA00672845 /* libMesenCE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E69E5FD13050696400672845 /* libMesenCE.a */; };
+		E6AD13F830E6F119007B232F /* RPCS3Core.framework/RPCS3Core in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E654099930E4401A00779752 /* RPCS3Core.framework/RPCS3Core */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		E6AD13F930E6F119007B232F /* RPCS3Kit.framework/RPCS3Kit in Frameworks */ = {isa = PBXBuildFile; fileRef = E654099B30E4401A00779752 /* RPCS3Kit.framework/RPCS3Kit */; };
+		E6AD13FA30E6F119007B232F /* RPCS3Kit.framework/RPCS3Kit in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E654099B30E4401A00779752 /* RPCS3Kit.framework/RPCS3Kit */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		E6AD13FD30E707A6007B232F /* AntiqueKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6AD13FC30E707A6007B232F /* AntiqueKit */; };
+		E6AD13FF30E707A6007B232F /* ColourKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6AD13FE30E707A6007B232F /* ColourKit */; };
+		E6AD140130E707A6007B232F /* ConstraintKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6AD140030E707A6007B232F /* ConstraintKit */; };
+		E6AD140330E707A6007B232F /* ExtensionsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6AD140230E707A6007B232F /* ExtensionsKit */; };
+		E6AD140530E707A6007B232F /* FontKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6AD140430E707A6007B232F /* FontKit */; };
+		E6AD140730E707A6007B232F /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6AD140630E707A6007B232F /* OnboardingKit */; };
+		E6AD140930E707A6007B232F /* SettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6AD140830E707A6007B232F /* SettingsKit */; };
 		E6DCA1A930DD29C800BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1A830DD29C800BA973C /* SharedDependencies */; };
 		E6DCA1AB30DD29D700BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1AA30DD29D700BA973C /* SharedDependencies */; };
 		E6DCA1AD30DD29DE00BA973C /* SharedDependencies in Frameworks */ = {isa = PBXBuildFile; productRef = E6DCA1AC30DD29DE00BA973C /* SharedDependencies */; };
@@ -122,6 +127,20 @@
 			proxyType = 2;
 			remoteGlobalIDString = 58A4835017CB43DBA5D91E04;
 			remoteInfo = PPSSPPKit;
+		};
+		E654099830E4401A00779752 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E65407AB30E4401900779752 /* RPCS3-iOS.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = CE2D26592566404592312088;
+			remoteInfo = RPCS3Core;
+		};
+		E654099A30E4401A00779752 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E65407AB30E4401900779752 /* RPCS3-iOS.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 7AA508201BBB49868F6DCAAA;
+			remoteInfo = RPCS3Kit;
 		};
 		E66E89BD3082A6D800B75BDB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -200,6 +219,13 @@
 			remoteGlobalIDString = E655CB792FE73488003DCE2B;
 			remoteInfo = Tomato;
 		};
+		E6898D6A30E59DD500A21263 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6898D2830E59DD400A21263 /* CemuCore.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = CE3000000000000000000001;
+			remoteInfo = CemuCore;
+		};
 		E69E5FDE30506AAA00672845 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = E65A97992FD0597F001DDEEE /* Project object */;
@@ -231,6 +257,14 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		E6002E8230E3003100D8E5BA /* Copy Nintendo 3DS Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/nintendo3ds;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy Nintendo 3DS Files";
+		};
 		E618158030C91EBB003E8A29 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			dstPath = "include/$(PRODUCT_NAME)";
@@ -300,9 +334,20 @@
 			dstSubfolder = Frameworks;
 			files = (
 				E6E4B7A130E173EF0033744D /* LudaraCore.framework/LudaraCore in Embed Frameworks */,
+				E6AD13FA30E6F119007B232F /* RPCS3Kit.framework/RPCS3Kit in Embed Frameworks */,
+				E6AD13F830E6F119007B232F /* RPCS3Core.framework/RPCS3Core in Embed Frameworks */,
+				E6898D9B30E59DE400A21263 /* CemuCore.framework in Embed Frameworks */,
 				E64887B530E1030C00798B85 /* PPSSPPKit.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
+		};
+		E6C9776030E59313005E8844 /* Copy Nintendo Wii-U Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = system_files/nintendowiiu;
+			dstSubfolder = Resources;
+			files = (
+			);
+			name = "Copy Nintendo Wii-U Files";
 		};
 		E6DCA1CA30DDAD8B00BA973C /* Copy PlayStation Vita Files */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -337,9 +382,11 @@
 		E62C749B2FFCE20100D6760E /* libCytrus.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCytrus.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E63619793048010100C93070 /* libMango.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMango.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E648872330E1015800798B85 /* PPSSPPKit.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = PPSSPPKit.xcodeproj; path = externals/PPSSPP/PPSSPPKit/build/PPSSPPKit.xcodeproj; sourceTree = "<group>"; };
+		E65407AB30E4401900779752 /* RPCS3-iOS.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = "RPCS3-iOS.xcodeproj"; path = "externals/RPCS3/build/RPCS3-iOS.xcodeproj"; sourceTree = "<group>"; };
 		E655CB7A2FE73488003DCE2B /* libTomato.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libTomato.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E65A97A12FD0597F001DDEEE /* Folium.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Folium.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E67922CC30286E7700B556A8 /* libCherry.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCherry.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6898D2830E59DD400A21263 /* CemuCore.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = CemuCore.xcodeproj; path = externals/Cemu/build/CemuCore.xcodeproj; sourceTree = "<group>"; };
 		E69CA8F52FDC9EAF00BCD2F9 /* libMandarine.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMandarine.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E69E5FD13050696400672845 /* libMesenCE.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMesenCE.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		E69E5FF330508B7B00672845 /* libLychee.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLychee.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -368,6 +415,7 @@
 				Resources/system_files/gameboyadvance/gba_bios.bin,
 				Resources/system_files/mastersystem/bios.gg,
 				Resources/system_files/mastersystem/bios.sms,
+				Resources/system_files/nintendo3ds/aes_keys.txt,
 				Resources/system_files/nintendods/biosdsi7.bin,
 				Resources/system_files/nintendods/biosdsi9.bin,
 				Resources/system_files/nintendods/biosnds7.bin,
@@ -375,6 +423,7 @@
 				Resources/system_files/nintendods/dsfirmware.bin,
 				Resources/system_files/nintendods/dsifirmware.bin,
 				Resources/system_files/nintendoswitch/prod.keys,
+				Resources/system_files/nintendowiiu/keys.txt,
 				Resources/system_files/pcengine/gecard.pce,
 				Resources/system_files/pcengine/syscard3.pce,
 				Resources/system_files/playstation/bios.bin,
@@ -623,6 +672,13 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		E6002E8430E3003B00D8E5BA /* Exceptions for "Folium" folder in "Copy Nintendo 3DS Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E6002E8230E3003100D8E5BA /* Copy Nintendo 3DS Files */;
+			membershipExceptions = (
+				Resources/system_files/nintendo3ds/aes_keys.txt,
+			);
+		};
 		E6520A7E3065D1D600E9F3C7 /* Exceptions for "Dependencies" folder in "Embed Frameworks" phase from "Folium" target */ = {
 			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
 			attributesByRelativePath = {
@@ -707,6 +763,13 @@
 				Resources/system_files/nintendods/dsifirmware.bin,
 			);
 		};
+		E6C77AF930E5A81300112FB9 /* Exceptions for "Folium" folder in "Copy Nintendo Wii-U Files" phase from "Folium" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = E6C9776030E59313005E8844 /* Copy Nintendo Wii-U Files */;
+			membershipExceptions = (
+				Resources/system_files/nintendowiiu/keys.txt,
+			);
+		};
 		E6DCA1CC30DDAD9F00BA973C /* Exceptions for "Folium" folder in "Copy PlayStation Vita Files" phase from "Folium" target */ = {
 			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
 			buildPhase = E6DCA1CA30DDAD8B00BA973C /* Copy PlayStation Vita Files */;
@@ -771,13 +834,15 @@
 				E69155DF30CD385B000CF66B /* Exceptions for "Folium" folder in "Copy ColecoVision Files" phase from "Folium" target */,
 				E691561A30CD4215000CF66B /* Exceptions for "Folium" folder in "Copy Game Boy Files" phase from "Folium" target */,
 				E691562030CD4238000CF66B /* Exceptions for "Folium" folder in "Copy Game Boy Advance Files" phase from "Folium" target */,
+				E6002E8430E3003B00D8E5BA /* Exceptions for "Folium" folder in "Copy Nintendo 3DS Files" phase from "Folium" target */,
 				E691563930CD4529000CF66B /* Exceptions for "Folium" folder in "Copy Nintendo DS(i) Files" phase from "Folium" target */,
+				E6E4B7A930E182F70033744D /* Exceptions for "Folium" folder in "Copy Nintendo Switch Files" phase from "Folium" target */,
+				E6C77AF930E5A81300112FB9 /* Exceptions for "Folium" folder in "Copy Nintendo Wii-U Files" phase from "Folium" target */,
 				E69155F630CD3DF3000CF66B /* Exceptions for "Folium" folder in "Copy PC Engine Files" phase from "Folium" target */,
 				E69155D830CD3562000CF66B /* Exceptions for "Folium" folder in "Copy PlayStation 1 Files" phase from "Folium" target */,
-				E69155EC30CD3AFF000CF66B /* Exceptions for "Folium" folder in "Copy WonderSwan Files" phase from "Folium" target */,
 				E6DCA1CC30DDAD9F00BA973C /* Exceptions for "Folium" folder in "Copy PlayStation Vita Files" phase from "Folium" target */,
 				E6DCA1D130DDB11C00BA973C /* Exceptions for "Folium" folder in "Copy PlayStation Vita Font Files" phase from "Folium" target */,
-				E6E4B7A930E182F70033744D /* Exceptions for "Folium" folder in "Copy Nintendo Switch Files" phase from "Folium" target */,
+				E69155EC30CD3AFF000CF66B /* Exceptions for "Folium" folder in "Copy WonderSwan Files" phase from "Folium" target */,
 			);
 			path = Folium;
 			sourceTree = "<group>";
@@ -861,11 +926,13 @@
 				E69B4B8030D96BBA0086F367 /* OnboardingKit in Frameworks */,
 				E69B4B7F30D96BBA0086F367 /* FontKit in Frameworks */,
 				E69B4B7E30D96BBA0086F367 /* ExtensionsKit in Frameworks */,
+				E6AD13F930E6F119007B232F /* RPCS3Kit.framework/RPCS3Kit in Frameworks */,
 				E69B4B7D30D96BBA0086F367 /* ConstraintKit in Frameworks */,
 				E64887B430E1030B00798B85 /* PPSSPPKit.framework in Frameworks */,
 				E69B4B7C30D96BBA0086F367 /* ColourKit in Frameworks */,
 				E69B4B7B30D96BBA0086F367 /* AntiqueKit in Frameworks */,
 				E69B4B7A30D96BBA0086F367 /* SettingsKit in Frameworks */,
+				E6898D9A30E59DE400A21263 /* CemuCore.framework in Frameworks */,
 				E69B4B7930D96BBA0086F367 /* OnboardingKit in Frameworks */,
 				E69B4B7830D96BBA0086F367 /* FontKit in Frameworks */,
 				E69B4B7730D96BBA0086F367 /* ExtensionsKit in Frameworks */,
@@ -877,11 +944,13 @@
 				E69B4B7130D96BBA0086F367 /* FontKit in Frameworks */,
 				E69B4B7030D96BBA0086F367 /* ExtensionsKit in Frameworks */,
 				E69B4B6F30D96BBA0086F367 /* ConstraintKit in Frameworks */,
+				E6AD140930E707A6007B232F /* SettingsKit in Frameworks */,
 				E69B4B6E30D96BBA0086F367 /* ColourKit in Frameworks */,
 				E69B4B6D30D96BBA0086F367 /* AntiqueKit in Frameworks */,
 				E69B4B6C30D96BBA0086F367 /* SettingsKit in Frameworks */,
 				E69B4B6B30D96BBA0086F367 /* OnboardingKit in Frameworks */,
 				E69B4B6A30D96BBA0086F367 /* FontKit in Frameworks */,
+				E6AD140330E707A6007B232F /* ExtensionsKit in Frameworks */,
 				E69B4B6930D96BBA0086F367 /* ExtensionsKit in Frameworks */,
 				E69B4B6830D96BBA0086F367 /* ConstraintKit in Frameworks */,
 				E69B4B6730D96BBA0086F367 /* ColourKit in Frameworks */,
@@ -905,22 +974,20 @@
 				E6E4B7A030E173EF0033744D /* LudaraCore.framework/LudaraCore in Frameworks */,
 				E67F6C3D30D9677300E451A9 /* libCytrus.a in Frameworks */,
 				E67F6C3E30D9677300E451A9 /* libDurian.a in Frameworks */,
-				E67F6C4C30D967E800E451A9 /* AntiqueKit in Frameworks */,
-				E67F6C5230D967E800E451A9 /* ExtensionsKit in Frameworks */,
 				E67F6C3F30D9677300E451A9 /* libGrape.a in Frameworks */,
+				E6AD13FF30E707A6007B232F /* ColourKit in Frameworks */,
+				E6AD13FD30E707A6007B232F /* AntiqueKit in Frameworks */,
+				E6AD140730E707A6007B232F /* OnboardingKit in Frameworks */,
 				E67F6C4030D9677300E451A9 /* libGuava.a in Frameworks */,
 				E67F6C4130D9677300E451A9 /* libKiwi.a in Frameworks */,
-				E67F6C5430D967E800E451A9 /* FontKit in Frameworks */,
 				E67F6C4230D9677300E451A9 /* libLychee.a in Frameworks */,
-				E67F6C4E30D967E800E451A9 /* ColourKit in Frameworks */,
-				E67F6C5630D967E800E451A9 /* OnboardingKit in Frameworks */,
 				E67F6C4330D9677300E451A9 /* libMandarine.a in Frameworks */,
 				E67F6C4430D9677300E451A9 /* libMango.a in Frameworks */,
+				E6AD140530E707A6007B232F /* FontKit in Frameworks */,
 				E67F6C4530D9677300E451A9 /* libMesenCE.a in Frameworks */,
 				E67F6C4630D9677300E451A9 /* libPlum.a in Frameworks */,
+				E6AD140130E707A6007B232F /* ConstraintKit in Frameworks */,
 				E67F6C4730D9677300E451A9 /* libTomato.a in Frameworks */,
-				E67F6C5830D967E800E451A9 /* SettingsKit in Frameworks */,
-				E67F6C5030D967E800E451A9 /* ConstraintKit in Frameworks */,
 				E60D403130DDC98900626F12 /* libVionBridge.a in Frameworks */,
 			);
 		};
@@ -995,6 +1062,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		E65407AC30E4401900779752 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E654099930E4401A00779752 /* RPCS3Core.framework/RPCS3Core */,
+				E654099B30E4401A00779752 /* RPCS3Kit.framework/RPCS3Kit */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		E65A97982FD0597F001DDEEE = {
 			isa = PBXGroup;
 			children = (
@@ -1016,6 +1092,8 @@
 				E60D3F3A30DDC97300626F12 /* Vita3K.xcodeproj */,
 				E648872330E1015800798B85 /* PPSSPPKit.xcodeproj */,
 				E6E4B5C430E173950033744D /* yuzu.xcodeproj */,
+				E65407AB30E4401900779752 /* RPCS3-iOS.xcodeproj */,
+				E6898D2830E59DD400A21263 /* CemuCore.xcodeproj */,
 				E65A97A22FD0597F001DDEEE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -1036,6 +1114,14 @@
 				E69E5FF330508B7B00672845 /* libLychee.a */,
 				E69E60113050A87D00672845 /* libDurian.a */,
 				E618158230C91EBB003E8A29 /* libGuava.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E6898D2930E59DD400A21263 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E6898D6B30E59DD500A21263 /* CemuCore.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1157,13 +1243,15 @@
 				E69155DD30CD3850000CF66B /* Copy ColecoVision Files */,
 				E691561830CD41FD000CF66B /* Copy Game Boy Files */,
 				E691561E30CD4227000CF66B /* Copy Game Boy Advance Files */,
+				E6002E8230E3003100D8E5BA /* Copy Nintendo 3DS Files */,
 				E691562130CD424B000CF66B /* Copy Nintendo DS(i) Files */,
+				E6E4B7A730E182DF0033744D /* Copy Nintendo Switch Files */,
+				E6C9776030E59313005E8844 /* Copy Nintendo Wii-U Files */,
 				E69155F430CD3DE0000CF66B /* Copy PC Engine Files */,
 				E6337D5230CD34C90013EAE4 /* Copy PlayStation 1 Files */,
-				E69155EA30CD3ACC000CF66B /* Copy WonderSwan Files */,
 				E6DCA1CA30DDAD8B00BA973C /* Copy PlayStation Vita Files */,
 				E6DCA1CD30DDB0C800BA973C /* Copy PlayStation Vita Font Files */,
-				E6E4B7A730E182DF0033744D /* Copy Nintendo Switch Files */,
+				E69155EA30CD3ACC000CF66B /* Copy WonderSwan Files */,
 			);
 			buildRules = (
 			);
@@ -1228,14 +1316,14 @@
 				E631111D30D122B800C410C7 /* FontKit */,
 				E631111F30D122B800C410C7 /* OnboardingKit */,
 				E631112130D122B800C410C7 /* SettingsKit */,
-				E67F6C4B30D967E800E451A9 /* AntiqueKit */,
-				E67F6C4D30D967E800E451A9 /* ColourKit */,
-				E67F6C4F30D967E800E451A9 /* ConstraintKit */,
-				E67F6C5130D967E800E451A9 /* ExtensionsKit */,
-				E67F6C5330D967E800E451A9 /* FontKit */,
-				E67F6C5530D967E800E451A9 /* OnboardingKit */,
-				E67F6C5730D967E800E451A9 /* SettingsKit */,
 				E6DCA1A830DD29C800BA973C /* SharedDependencies */,
+				E6AD13FC30E707A6007B232F /* AntiqueKit */,
+				E6AD13FE30E707A6007B232F /* ColourKit */,
+				E6AD140030E707A6007B232F /* ConstraintKit */,
+				E6AD140230E707A6007B232F /* ExtensionsKit */,
+				E6AD140430E707A6007B232F /* FontKit */,
+				E6AD140630E707A6007B232F /* OnboardingKit */,
+				E6AD140830E707A6007B232F /* SettingsKit */,
 			);
 			productName = Folium;
 			productReference = E65A97A12FD0597F001DDEEE /* Folium.app */;
@@ -1474,16 +1562,24 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				E656E9A03006F6CC0061EA22 /* XCRemoteSwiftPackageReference "zstd" */,
-				E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */,
 				E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */,
+				E6AD13FB30E707A6007B232F /* XCLocalSwiftPackageReference "../AntiqueKit" */,
 			);
 			preferredProjectObjectVersion = 110;
 			productRefGroup = E65A97A22FD0597F001DDEEE /* Products */;
 			projectDirPath = "";
 			projectReferences = (
 				{
+					ProductGroup = E6898D2930E59DD400A21263 /* Products */;
+					ProjectRef = E6898D2830E59DD400A21263 /* CemuCore.xcodeproj */;
+				},
+				{
 					ProductGroup = E648872430E1015800798B85 /* Products */;
 					ProjectRef = E648872330E1015800798B85 /* PPSSPPKit.xcodeproj */;
+				},
+				{
+					ProductGroup = E65407AC30E4401900779752 /* Products */;
+					ProjectRef = E65407AB30E4401900779752 /* RPCS3-iOS.xcodeproj */;
 				},
 				{
 					ProductGroup = E60D3F3B30DDC97300626F12 /* Products */;
@@ -1519,6 +1615,29 @@
 			fileType = wrapper.framework;
 			path = PPSSPPKit.framework;
 			remoteRef = E648879230E1015A00798B85 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E654099930E4401A00779752 /* RPCS3Core.framework/RPCS3Core */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			name = RPCS3Core.framework/RPCS3Core;
+			path = RPCS3Core.framework;
+			remoteRef = E654099830E4401A00779752 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E654099B30E4401A00779752 /* RPCS3Kit.framework/RPCS3Kit */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			name = RPCS3Kit.framework/RPCS3Kit;
+			path = RPCS3Kit.framework;
+			remoteRef = E654099A30E4401A00779752 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E6898D6B30E59DD500A21263 /* CemuCore.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = CemuCore.framework;
+			remoteRef = E6898D6A30E59DD500A21263 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		E6E4B78130E173960033744D /* LudaraCore.framework/LudaraCore */ = {
@@ -1945,8 +2064,9 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
 				CODE_SIGN_ENTITLEMENTS = Folium/Folium.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
+				FRAMEWORK_SEARCH_PATHS = "$(RPCS3_BUILD)/Products";
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = "$(VION_SRC)/vita3k/any-apple-os/include";
@@ -1976,13 +2096,15 @@
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.antique.Folium-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				RPCS3_BUILD = "$(RPCS3_SRC)/build";
+				RPCS3_SRC = "$(SOURCE_ROOT)/externals/RPCS3";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_INCLUDE_PATHS = "$(VION_SRC)/vita3k/any-apple-os/include";
 				SWIFT_OBJC_BRIDGING_HEADER = "";
@@ -2003,8 +2125,9 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
 				CODE_SIGN_ENTITLEMENTS = Folium/Folium.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = Z3ZEABYY6P;
+				FRAMEWORK_SEARCH_PATHS = "$(RPCS3_BUILD)/Products";
 				GCC_C_LANGUAGE_STANDARD = gnu23;
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = "$(VION_SRC)/vita3k/any-apple-os/include";
@@ -2034,13 +2157,15 @@
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.antique.Folium-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				RPCS3_BUILD = "$(RPCS3_SRC)/build";
+				RPCS3_SRC = "$(SOURCE_ROOT)/externals/RPCS3";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_INCLUDE_PATHS = "$(VION_SRC)/vita3k/any-apple-os/include";
 				SWIFT_OBJC_BRIDGING_HEADER = "";
@@ -2830,6 +2955,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		E6AD13FB30E707A6007B232F /* XCLocalSwiftPackageReference "../AntiqueKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../AntiqueKit;
+		};
 		E6DCA1A730DD29C800BA973C /* XCLocalSwiftPackageReference "../SharedDependencies" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../SharedDependencies;
@@ -2842,14 +2971,6 @@
 			repositoryURL = "https://github.com/jarrodnorwell/zstd";
 			requirement = {
 				branch = dev;
-				kind = branch;
-			};
-		};
-		E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/jarrodnorwell/AntiqueKit";
-			requirement = {
-				branch = main;
 				kind = branch;
 			};
 		};
@@ -2982,41 +3103,6 @@
 			package = E656E9A03006F6CC0061EA22 /* XCRemoteSwiftPackageReference "zstd" */;
 			productName = libzstdwrapper;
 		};
-		E67F6C4B30D967E800E451A9 /* AntiqueKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = AntiqueKit;
-		};
-		E67F6C4D30D967E800E451A9 /* ColourKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = ColourKit;
-		};
-		E67F6C4F30D967E800E451A9 /* ConstraintKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = ConstraintKit;
-		};
-		E67F6C5130D967E800E451A9 /* ExtensionsKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = ExtensionsKit;
-		};
-		E67F6C5330D967E800E451A9 /* FontKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = FontKit;
-		};
-		E67F6C5530D967E800E451A9 /* OnboardingKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = OnboardingKit;
-		};
-		E67F6C5730D967E800E451A9 /* SettingsKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E67F6C4A30D967E800E451A9 /* XCRemoteSwiftPackageReference "AntiqueKit" */;
-			productName = SettingsKit;
-		};
 		E6979A482FE6ACA10055FA9D /* AntiqueKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AntiqueKit;
@@ -3074,6 +3160,34 @@
 			productName = OnboardingKit;
 		};
 		E6A0FEE93007D7FF006FB733 /* SettingsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SettingsKit;
+		};
+		E6AD13FC30E707A6007B232F /* AntiqueKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AntiqueKit;
+		};
+		E6AD13FE30E707A6007B232F /* ColourKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ColourKit;
+		};
+		E6AD140030E707A6007B232F /* ConstraintKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ConstraintKit;
+		};
+		E6AD140230E707A6007B232F /* ExtensionsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ExtensionsKit;
+		};
+		E6AD140430E707A6007B232F /* FontKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FontKit;
+		};
+		E6AD140630E707A6007B232F /* OnboardingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OnboardingKit;
+		};
+		E6AD140830E707A6007B232F /* SettingsKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SettingsKit;
 		};
